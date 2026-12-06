@@ -1,0 +1,10 @@
+metric,value,detail
+python,3.13.18,
+platform,Linux-6.1.189+-x86_64-with-glibc2.41,
+cpu_count,2,
+numpy,2.5.5,
+scikit_learn,1.9.1,
+pytest,9.2.0,
+brian2,2.11.0,
+gxx,/usr/bin/g++,
+blender_headless_seconds,1.281582659,BLENDER_OK 4.3.2 | Blender 4.3.2 |  | Blender quit
