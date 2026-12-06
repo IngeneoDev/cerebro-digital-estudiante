@@ -22,11 +22,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates curl xz-utils \
         libgl1 libegl1 libx11-6 libxfixes3 libxi6 libxrender1 \
-        libxkbcommon0 libxkbcommon-x11-0 libsm6 libxrandr6 libgomp1 \
+        libxkbcommon0 libxkbcommon-x11-0 libsm6 libxrandr2 libgomp1 \
         libxxf86vm1 libxcursor1 libxinerama1 libxshmfence1 \
-        libxcb1 libglib2.0-0 libnss3 libnspr4 libdbus-1-3 \
-        libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
-        libxcomposite1 libxdamage1 libxext6 libgbm1 libasound2 \
+        libxcb1 libglib2.0-0t64 libnss3 libnspr4 libdbus-1-3 \
+        libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 \
+        libxcomposite1 libxdamage1 libxext6 libgbm1 libasound2t64 \
         libpango-1.0-0 libcairo2 \
     && rm -rf /var/lib/apt/lists/*
 

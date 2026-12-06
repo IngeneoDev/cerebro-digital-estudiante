@@ -254,3 +254,7 @@
 - El primer build falló en la etapa `blender-builder` porque `tar -xJf` necesitaba
   `xz-utils` y solo estaba instalado en la etapa final.
 - Añadido `xz-utils` a la etapa que descarga y descomprime Blender 4.3.2.
+
+- Corregidos además los nombres de paquetes de Debian 13: `libxrandr2` y las
+  variantes `t64` de GLib, ATK, CUPS y ALSA. La lista completa se validó con
+  `apt-get -s install` sobre Debian 13.
