@@ -5,7 +5,7 @@ Repositorio de construcción y evaluación del Estudiante v0 descrito en el docu
 
 ## Estado
 
-- Fase actual: **F3 completada; F4 — memoria, protocolo y baselines** pendiente de inicio.
+- Fase actual: **F4 completada; F5 — entornos y verificadores** pendiente de inicio.
 - Solo CPU. No se instalan CUDA ni pesos de LLM.
 - Las métricas se generan con scripts reproducibles en `bench/` y se guardan en `results/`.
 
@@ -29,6 +29,10 @@ métricas quedan declarados en `results/f1_shiu_*.csv`. `make f2` mide castigo,
 recuperación y no contaminación del núcleo lite, y genera `results/f2_lite.png`.
 `make f3` construye el subcircuito FlyWire, elige empíricamente el compartimento
 DAN y verifica el núcleo spiking; genera `results/f3_spiking.png`.
+
+La API común está en `estudiante.api.Estudiante`: `consult`, `record`, `ask` y
+`correct`. El backend se elige con `C0`–`C4`; C1/C2 son las líneas base, C3 el
+núcleo lite y C4 el spiking. La memoria SQLite no admite cuerpos de correo.
 
 ## Estructura
 

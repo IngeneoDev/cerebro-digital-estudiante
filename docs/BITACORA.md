@@ -56,3 +56,15 @@
 - Latencia: primera consulta 4,855254 s por compilación; p95 cálida 328,158373 ms, dentro del presupuesto de 2 s.
 - `make check`: 19 pruebas aprobadas en 13,16 s. `make f3`: las cinco verificaciones PASAN.
 - Los resultados completos están en `results/f3_samples.csv`, `results/f3_subcircuit.csv`, `results/f3_spiking.csv`, `results/f3_verification.csv` y `results/f3_spiking.png`.
+
+## F4 — Memoria, protocolo, neuromoduladores y backends
+
+- Estado: completado.
+- Se implementó `protocol.py` con mensajes JSON `CONSULTA`, `RESPUESTA`, `REGISTRO`, `DUDA` y `CORRECCION`; valida rangos, presupuesto de respuesta y rechaza campos de cuerpo/HTML/carga privada.
+- Se implementó `memory.py` con el esquema SQLite de la sección 5: tareas, episodios, lecciones, neuromoduladores y runs; incluye índices por tarea y firma.
+- Se implementó `neuromod.py` con dopamina, serotonina, noradrenalina y acetilcolina como variables de control; effects de plasticidad, verificación, recuperación de evidencia y ganancia de escritura.
+- Se implementaron cinco backends detrás de `BaseBackend`: C0 maestro solo, C1 exacto + embedding, C2 Naive Bayes, C3 núcleo lite y C4 núcleo spiking.
+- La fachada `api.Estudiante` expone `consult`, `record`, `ask` y `correct`; cambiar de backend es el parámetro `backend="C0"`–`"C4"`.
+- Un registro sin `verified_by_retry=True` se guarda como hipótesis y no activa plasticidad; solo episodios verificados crean lecciones verificadas.
+- `make check`: 30 pruebas aprobadas en 12,50 s. El primer fallo fue un test que esperaba verificación tras una sola actualización HT5; se corrigió el escenario a una racha de cinco fallos.
+- Las pruebas de contrato cubren los cinco backends, serialización, privacidad, persistencia SQLite, corrección de causas y exclusión de plasticidad no verificada.

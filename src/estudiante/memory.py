@@ -1,0 +1,289 @@
+"""Memoria episódica SQLite del Estudiante."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from estudiante.protocol import ActionSignature, Registro
+
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS tasks(
+  id TEXT PRIMARY KEY,
+  family TEXT NOT NULL,
+  variant INTEGER NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS episodes(
+  id INTEGER PRIMARY KEY,
+  task_id TEXT NOT NULL,
+  ts TEXT NOT NULL,
+  action_signature TEXT NOT NULL,
+  features BLOB NOT NULL,
+  outcome TEXT NOT NULL,
+  error_class TEXT NOT NULL,
+  error_detail TEXT NOT NULL,
+  cause_hypothesis TEXT NOT NULL,
+  verified INTEGER NOT NULL,
+  reward REAL NOT NULL,
+  master_tokens INTEGER NOT NULL,
+  FOREIGN KEY(task_id) REFERENCES tasks(id)
+);
+CREATE TABLE IF NOT EXISTS lessons(
+  id INTEGER PRIMARY KEY,
+  episode_ids TEXT NOT NULL,
+  rule TEXT NOT NULL,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS neuromod(
+  ts TEXT NOT NULL,
+  da REAL NOT NULL,
+  ht5 REAL NOT NULL,
+  ne REAL NOT NULL,
+  ach REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS runs(
+  run_id TEXT NOT NULL,
+  condition TEXT NOT NULL,
+  task_id TEXT NOT NULL,
+  seed INTEGER NOT NULL,
+  success INTEGER NOT NULL,
+  attempts INTEGER NOT NULL,
+  repeated_errors INTEGER NOT NULL,
+  master_tokens INTEGER NOT NULL,
+  consult_ms REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_episodes_task ON episodes(task_id);
+CREATE INDEX IF NOT EXISTS idx_episodes_signature ON episodes(action_signature);
+"""
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+@dataclass(frozen=True)
+class Episode:
+    id: int
+    task_id: str
+    ts: str
+    action_signature: ActionSignature
+    features: np.ndarray
+    outcome: str
+    error_class: str
+    error_detail: str
+    cause_hypothesis: str
+    verified: bool
+    reward: float
+    master_tokens: int
+
+    @property
+    def failed(self) -> bool:
+        return self.outcome in {"fail", "partial"}
+
+
+@dataclass(frozen=True)
+class Lesson:
+    id: int
+    episode_ids: list[int]
+    rule: str
+    status: str
+    created_at: str
+
+
+@dataclass(frozen=True)
+class Run:
+    run_id: str
+    condition: str
+    task_id: str
+    seed: int
+    success: int
+    attempts: int
+    repeated_errors: int
+    master_tokens: int
+    consult_ms: float
+
+
+class Memory:
+    def __init__(self, path: str | Path) -> None:
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.connection = sqlite3.connect(self.path)
+        self.connection.row_factory = sqlite3.Row
+        self.connection.execute("PRAGMA foreign_keys = ON")
+        self.connection.executescript(SCHEMA)
+        self.connection.commit()
+
+    def close(self) -> None:
+        self.connection.close()
+
+    def add_task(self, task_id: str, family: str, variant: int = 1) -> None:
+        self.connection.execute(
+            "INSERT OR IGNORE INTO tasks(id, family, variant, created_at) VALUES (?, ?, ?, ?)",
+            (task_id, family, variant, utc_now()),
+        )
+        self.connection.commit()
+
+    def task_exists(self, task_id: str) -> bool:
+        row = self.connection.execute("SELECT 1 FROM tasks WHERE id = ?", (task_id,)).fetchone()
+        return row is not None
+
+    def add_episode(self, registro: Registro, features: np.ndarray) -> int:
+        if not self.task_exists(registro.task_id):
+            raise ValueError(f"Tarea no registrada: {registro.task_id}")
+        vector = np.asarray(features, dtype=np.float32)
+        cursor = self.connection.execute(
+            """
+            INSERT INTO episodes(
+              task_id, ts, action_signature, features, outcome, error_class,
+              error_detail, cause_hypothesis, verified, reward, master_tokens
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                registro.task_id,
+                utc_now(),
+                registro.action_signature.canonical_json(),
+                vector.tobytes(),
+                registro.outcome,
+                registro.error_class,
+                registro.error_detail,
+                registro.cause_hypothesis,
+                int(registro.verified_by_retry),
+                registro.reward,
+                registro.master_tokens,
+            ),
+        )
+        self.connection.commit()
+        return int(cursor.lastrowid)
+
+    @staticmethod
+    def _episode_from_row(row: sqlite3.Row) -> Episode:
+        return Episode(
+            id=int(row["id"]),
+            task_id=str(row["task_id"]),
+            ts=str(row["ts"]),
+            action_signature=ActionSignature.from_dict(json.loads(row["action_signature"])),
+            features=np.frombuffer(row["features"], dtype=np.float32).copy(),
+            outcome=str(row["outcome"]),
+            error_class=str(row["error_class"]),
+            error_detail=str(row["error_detail"]),
+            cause_hypothesis=str(row["cause_hypothesis"]),
+            verified=bool(row["verified"]),
+            reward=float(row["reward"]),
+            master_tokens=int(row["master_tokens"]),
+        )
+
+    def get_episode(self, episode_id: int) -> Episode | None:
+        row = self.connection.execute("SELECT * FROM episodes WHERE id = ?", (episode_id,)).fetchone()
+        return None if row is None else self._episode_from_row(row)
+
+    def list_episodes(self, *, task_id: str | None = None, limit: int = 1000) -> list[Episode]:
+        if task_id is None:
+            rows = self.connection.execute("SELECT * FROM episodes ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+        else:
+            rows = self.connection.execute(
+                "SELECT * FROM episodes WHERE task_id = ? ORDER BY id DESC LIMIT ?", (task_id, limit)
+            ).fetchall()
+        return [self._episode_from_row(row) for row in rows]
+
+    def find_by_signature(self, action_signature: ActionSignature) -> list[Episode]:
+        canonical = action_signature.canonical_json()
+        rows = self.connection.execute(
+            "SELECT * FROM episodes WHERE action_signature = ? ORDER BY id DESC", (canonical,)
+        ).fetchall()
+        return [self._episode_from_row(row) for row in rows]
+
+    def add_lesson(self, episode_ids: list[int], rule: str, status: str) -> int:
+        if status not in {"hipotesis", "verificada", "refutada"}:
+            raise ValueError("Estado de lección inválido")
+        cursor = self.connection.execute(
+            "INSERT INTO lessons(episode_ids, rule, status, created_at) VALUES (?, ?, ?, ?)",
+            (json.dumps(episode_ids), rule, status, utc_now()),
+        )
+        self.connection.commit()
+        return int(cursor.lastrowid)
+
+    def list_lessons(self) -> list[Lesson]:
+        rows = self.connection.execute("SELECT * FROM lessons ORDER BY id DESC").fetchall()
+        return [
+            Lesson(
+                id=int(row["id"]),
+                episode_ids=json.loads(row["episode_ids"]),
+                rule=str(row["rule"]),
+                status=str(row["status"]),
+                created_at=str(row["created_at"]),
+            )
+            for row in rows
+        ]
+
+    def update_lesson_status(self, lesson_id: int, status: str) -> None:
+        if status not in {"hipotesis", "verificada", "refutada"}:
+            raise ValueError("Estado de lección inválido")
+        self.connection.execute("UPDATE lessons SET status = ? WHERE id = ?", (status, lesson_id))
+        self.connection.commit()
+
+    def correct_episode(self, episode_id: int, new_cause: str) -> None:
+        self.connection.execute(
+            "UPDATE episodes SET cause_hypothesis = ? WHERE id = ?", (new_cause, episode_id)
+        )
+        self.connection.commit()
+
+    def log_neuromod(self, values: dict[str, float]) -> None:
+        self.connection.execute(
+            "INSERT INTO neuromod(ts, da, ht5, ne, ach) VALUES (?, ?, ?, ?, ?)",
+            (utc_now(), values["da"], values["ht5"], values["ne"], values["ach"]),
+        )
+        self.connection.commit()
+
+    def latest_neuromod(self) -> dict[str, float] | None:
+        row = self.connection.execute("SELECT da, ht5, ne, ach FROM neuromod ORDER BY rowid DESC LIMIT 1").fetchone()
+        return None if row is None else {key: float(row[key]) for key in ("da", "ht5", "ne", "ach")}
+
+    def add_run(
+        self,
+        *,
+        run_id: str,
+        condition: str,
+        task_id: str,
+        seed: int,
+        success: int,
+        attempts: int,
+        repeated_errors: int,
+        master_tokens: int,
+        consult_ms: float,
+    ) -> None:
+        self.connection.execute(
+            """
+            INSERT INTO runs(
+              run_id, condition, task_id, seed, success, attempts,
+              repeated_errors, master_tokens, consult_ms
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (run_id, condition, task_id, seed, success, attempts, repeated_errors, master_tokens, consult_ms),
+        )
+        self.connection.commit()
+
+    def list_runs(self) -> list[Run]:
+        rows = self.connection.execute("SELECT * FROM runs ORDER BY rowid").fetchall()
+        return [
+            Run(
+                run_id=str(row["run_id"]),
+                condition=str(row["condition"]),
+                task_id=str(row["task_id"]),
+                seed=int(row["seed"]),
+                success=int(row["success"]),
+                attempts=int(row["attempts"]),
+                repeated_errors=int(row["repeated_errors"]),
+                master_tokens=int(row["master_tokens"]),
+                consult_ms=float(row["consult_ms"]),
+            )
+            for row in rows
+        ]
