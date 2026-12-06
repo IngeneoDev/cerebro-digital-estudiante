@@ -196,3 +196,13 @@
   episodio del Estudiante.
 - La imagen conceptual previa del maestro queda como recurso visual, no como
   resultado de una ejecución LLM.
+
+### Edición directa de CR7 por el agente maestro
+
+- Reeditada T12 por el agente maestro sin API externa: 88 objetos y 17 materiales.
+- Añadidos rostro con mandíbula, ojos e iris, labios, cejas, cabello y orejas;
+  torso y extremidades con loft/subdivisión, tejido con bump, escudo detallado,
+  puños, calcetas blancas con banda roja, botas con suela y tacos.
+- La pose de brazos cruzados y la paleta se mantienen alineadas con el retrato.
+- La similitud de paleta HSV subió a 0,70; sigue sin ser una verificación de
+  identidad facial.

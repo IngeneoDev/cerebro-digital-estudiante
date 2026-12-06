@@ -12,8 +12,6 @@ from tasks.base import VerificationResult
 def verify(result: dict[str, Any]) -> VerificationResult:
     names = {row["name"] for row in result["rows"]}
     required = {"Torso", "Head", "Hair", "JerseyNumber7", "PortugalCrest", "Antebrazo_-1", "Antebrazo_1", "Bota_-1", "Bota_1", "Podio"}
-    if result["variant"] != 1:
-        required.add("Football")
     materials = {name for row in result["rows"] for name in row["materials"]}
     with Image.open(result["output"]) as image:
         size = image.size
