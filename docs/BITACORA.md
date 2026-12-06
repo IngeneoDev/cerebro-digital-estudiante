@@ -134,3 +134,14 @@
 - La consola principal y `/cortex3d` ahora enlazan directamente a la clase y
   muestran el avatar.
 - Corregido un cierre de función que impedía validar el JavaScript de `/cortex3d`.
+
+### Consola en modo docente en vivo
+
+- La consola principal abre con la tarea de Thor asignada, de solo lectura, y
+  con el botón de ejecución manual desactivado.
+- La primera visita de cada pestaña ejecuta automáticamente T11 en C3; las
+  recargas posteriores conservan el resultado sin duplicar episodios.
+- Nuevo panel “Resultado del Estudiante”: PNG real, estado, episodio, objetos,
+  materiales, resolución, latencia, verificaciones y descargas.
+- El panel muestra espera durante Blender y se rellena con el entregable real al
+  terminar; el flujo docente→cerebro→entorno y las métricas se mantienen.

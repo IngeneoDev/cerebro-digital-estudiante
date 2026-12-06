@@ -54,7 +54,13 @@ def test_flask_console_routes(tmp_path, monkeypatch):
 
     monkeypatch.setattr(webapp, "service", BrainService(tmp_path / "web"))
     client = webapp.app.test_client()
-    assert client.get("/").status_code == 200
+    home = client.get("/")
+    assert home.status_code == 200
+    html = home.get_data(as_text=True)
+    assert 'id="liveResult"' in html
+    assert 'id="runBtn" disabled' in html
+    assert 'Construye un clon digital en 3D de Thor' in html
+    assert 'Resultado del Estudiante' in html
     assert client.get("/brain3d").status_code == 200
     assert client.get("/cortex3d").status_code == 200
     assert client.get("/thor").status_code == 200
