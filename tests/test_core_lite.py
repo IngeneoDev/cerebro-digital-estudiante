@@ -32,6 +32,18 @@ def test_punishment_moves_valence_negative_and_recovers():
     assert abs(core.valence(punished) - 0.5) < 0.02
 
 
+def test_verified_reward_reinforces_pattern_and_decays():
+    core = LiteCore()
+    rewarded, _ = patterns()
+    assert np.isclose(core.valence(rewarded), 0.5)
+
+    after_reward = core.reinforce(rewarded, compartment=0)
+    assert after_reward > 0.55
+
+    core.decay(25_000.0)
+    assert abs(core.valence(rewarded) - 0.5) < 0.02
+
+
 def test_punishment_does_not_contaminate_distinct_pattern():
     core = LiteCore()
     punished, other = patterns()

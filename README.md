@@ -148,6 +148,23 @@ significa usar su ejecución aprobada como referencia y registro, no copiar sus
 pesos ni afirmar que comprende como un humano. Las ejecuciones y calificaciones
 se guardan en SQLite para inspección y reproducción.
 
+### Calidad del retrato y aprendizaje verificable
+
+La variante 1 de T12 no acepta un render solo porque contenga los objetos
+obligatorios. El verificador exige además:
+
+- similitud de paleta HSV con la foto **≥ 0,72**;
+- cobertura roja de la camiseta **≥ 8 %**;
+- cobertura verde **≥ 3 %**.
+
+La edición anterior cubría 2,4 % de rojo y 2,1 % de verde, con paleta 0,70. El
+Estudiante registró ese resultado como **fallo real** (episodio #22). Tras
+corregir encuadre, colores, cabeza adulta, brazos cruzados y detalles, la nueva
+edición obtuvo paleta **0,8503**, rojo **13,17 %** y verde **9,45 %** (episodio
+#23). El núcleo C3 aplica castigo ante el fallo verificado y refuerzo positivo
+ante el éxito verificado; después de la corrección el riesgo de la firma bajó a
+**0,379**. La comparación visual está en `results/cr7_foto_antes_despues.png`.
+
 ## T13 · Investigación web real del Estudiante
 
 La tarea **T13** enseña al mismo cerebro digital del Estudiante a investigar con
@@ -167,8 +184,9 @@ La consola muestra la captura, extractos relevantes, enlaces y descarga de
 evidencia. La selección de extractos es determinista por coincidencia de
 términos: **no es una síntesis de LLM** y no garantiza la veracidad de la fuente.
 El episodio se registra en la memoria SQLite, consulta el núcleo C3 y aparece en
-la línea temporal y el córtex. Las lecciones de fallo pueden modificar KC→MBON y
-se reproducen al reiniciar el servicio.
+la línea temporal y el córtex. Las lecciones de fallo deprimen KC→MBON y los
+éxitos verificados aplican un refuerzo positivo menor; ambos se reproducen al
+reiniciar el servicio.
 
 ### Seguridad y límites
 

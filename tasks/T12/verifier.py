@@ -50,6 +50,12 @@ def verify(result: dict[str, Any]) -> VerificationResult:
         "blend_exists": result["blend"].endswith(".blend"),
         "reference_present": reference_path.is_file(),
     }
+    if result["variant"] == 1:
+        # Lección aprendida de episodios previos: no basta con que exista una
+        # camiseta roja; debe tener presencia y paleta semejantes al retrato.
+        checks["reference_palette"] = palette_similarity >= 0.72
+        checks["red_kit_coverage"] = out_red >= 0.08
+        checks["green_kit_coverage"] = out_green >= 0.03
     metrics = {
         "objects": result["object_count"],
         "size": list(size),

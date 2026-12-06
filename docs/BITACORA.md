@@ -233,3 +233,18 @@
   `https://example.com`, episodio #21, HTTP 200, 911 caracteres, 8 KC activas,
   riesgo 0,500 y evidencia JSON visible. No se observaron errores de JavaScript.
 - Captura de la consola guardada en `results/t13_consola.png`.
+
+### CR7 · lección de calidad y refuerzo positivo del Estudiante
+
+- El episodio #22 fue un fallo real, no simulado: paleta 0,70, rojo 2,4 % y
+  verde 2,1 %. El núcleo C3 deprimió las KC→MBON de la firma.
+- Añadidas puertas de calidad para T12 v1: paleta ≥0,72, rojo ≥8 % y verde ≥3 %.
+- Reeditada la escena: cámara de retrato cercano, cabeza adulta, mejillas sin
+  volúmenes infantiles, cabello con mechones, brazos cruzados a distintas alturas,
+  cuello en V, colores calibrados con la foto y gestión de color Standard.
+- El episodio #23 pasó con paleta 0,8503, rojo 13,17 % y verde 9,45 %; 91 objetos
+  y 18 materiales. Maestro y Estudiante se renderizaron de forma independiente.
+- Añadido `LiteCore.reinforce`: el éxito verificado potencia KC→MBON con una
+  ganancia menor que el castigo. Tras la corrección, el riesgo de la firma bajó
+  a 0,379 y se modificaron 252 sinapsis respecto de un núcleo virgen.
+- Comparativa guardada en `results/cr7_foto_antes_despues.png`.

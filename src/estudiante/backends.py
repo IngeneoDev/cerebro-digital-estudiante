@@ -124,6 +124,8 @@ class LiteBackend(BaseBackend):
     def record(self, episode: Episode) -> None:
         if episode.verified and episode.reward < 0:
             self.core.punish(episode.action_signature.feature_vector(), compartment=0)
+        elif episode.verified and episode.reward > 0:
+            self.core.reinforce(episode.action_signature.feature_vector(), compartment=0)
         else:
             self.core.decay(100.0)
 

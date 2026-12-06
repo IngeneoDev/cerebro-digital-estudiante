@@ -48,7 +48,9 @@ class LiteCore:
 
     La valencia es una regresión logística fija sobre la tasa media de MBON.
     El sesgo se calibra para que el peso inicial ``w0`` produzca neutralidad
-    (0,5) cuando se activa exactamente ``kc_per_pattern`` células.
+    (0,5) cuando se activa exactamente ``kc_per_pattern`` células. Los fallos
+    verificados deprimen KC→MBON; los éxitos verificados aplican un refuerzo
+    positivo más pequeño. El olvido retorna gradualmente a ``w0``.
     """
 
     def __init__(self, config: LiteConfig | None = None) -> None:
@@ -132,6 +134,20 @@ class LiteCore:
         target_weights = self.mbon_weights[np.ix_(target_mbon, active)]
         target_weights *= 1.0 - self.config.eta * dan * trace
         self.mbon_weights[np.ix_(target_mbon, active)] = target_weights
+        return self.valence(pattern)
+
+    def reinforce(self, pattern: np.ndarray, *, compartment: int = 0, dt_ms: float = 1.0) -> float:
+        """Potencia KC→MBON tras una recompensa verificada, con ganancia menor."""
+
+        active = self.active_kc(pattern)
+        self._update_trace(active, dt_ms)
+        if compartment < 0 or compartment >= self.config.n_dan:
+            raise ValueError("Compartimento DAN fuera de rango")
+        target_mbon = np.flatnonzero(self.mbon_compartment == compartment)
+        trace = self.kc_trace[active]
+        target_weights = self.mbon_weights[np.ix_(target_mbon, active)]
+        target_weights *= 1.0 + 0.5 * self.config.eta * trace
+        self.mbon_weights[np.ix_(target_mbon, active)] = np.clip(target_weights, 0.01, 1.5)
         return self.valence(pattern)
 
     def decay(self, dt_ms: float) -> None:

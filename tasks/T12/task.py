@@ -7,8 +7,8 @@ from tasks.base import BaseTask
 
 
 PARAMS = {
-    1: ((0.62, 0.012, 0.025, 1.0), (0.01, 0.26, 0.11, 1.0), (0.01, 0.23, 0.095, 1.0), "CR7 retrato Portugal"),
-    2: ((0.86, 0.87, 0.84, 1.0), (0.01, 0.26, 0.11, 1.0), (0.42, 0.01, 0.02, 1.0), "CR7 Portugal visitante"),
+    1: ((0.55, 0.004, 0.010, 1.0), (0.004, 0.075, 0.022, 1.0), (0.005, 0.090, 0.025, 1.0), "CR7 retrato Portugal"),
+    2: ((0.86, 0.87, 0.84, 1.0), (0.004, 0.075, 0.022, 1.0), (0.42, 0.004, 0.008, 1.0), "CR7 Portugal visitante"),
     3: ((0.025, 0.04, 0.075, 1.0), (0.72, 0.46, 0.06, 1.0), (0.02, 0.025, 0.045, 1.0), "CR7 entrenamiento"),
 }
 
@@ -69,9 +69,9 @@ def material(name, color, metallic=0.0, roughness=0.5, fabric=False, skin=False,
 jersey = material('Camiseta', {jersey_color!r}, 0.02, 0.66, fabric=True)
 trim = material('Detalle seleccion', {trim_color!r}, 0.03, 0.52, fabric=True)
 shorts = material('Pantalon', {shorts_color!r}, 0.02, 0.68, fabric=True)
-skin = material('Piel', (0.58, 0.36, 0.24, 1), 0.0, 0.52, skin=True)
-skin_shadow = material('Piel sombra', (0.43, 0.23, 0.15, 1), 0.0, 0.6, skin=True)
-hair = material('Cabello', (0.018, 0.012, 0.009, 1), 0.0, 0.72)
+skin = material('Piel', (0.64, 0.41, 0.29, 1), 0.0, 0.48, skin=True)
+skin_shadow = material('Piel sombra', (0.46, 0.25, 0.17, 1), 0.0, 0.56, skin=True)
+hair = material('Cabello', (0.028, 0.017, 0.011, 1), 0.0, 0.66)
 black = material('Negro', (0.008, 0.01, 0.012, 1), 0.05, 0.42)
 white = material('Blanco', (0.92, 0.93, 0.91, 1), 0.0, 0.38)
 sock_white = material('Calceta blanca', (0.88, 0.89, 0.86, 1), 0.0, 0.62, fabric=True)
@@ -159,9 +159,9 @@ def shield(name, loc, scale=1.0):
     cube(name + 'Cruz', (loc[0],loc[1]-0.019,loc[2]-0.015*scale), (0.018*scale,0.008,0.055*scale), trim, 0.002)
 
 # Estudio y podio.
-cube('Ground', (0,0,-0.16), (10,8,0.12), material('Suelo', (0.12,0.13,0.145,1),0.0,0.82))
+cube('Ground', (0,0,-0.16), (10,8,0.12), material('Suelo', (0.48,0.50,0.53,1),0.0,0.82))
 bpy.ops.mesh.primitive_cylinder_add(vertices=80, radius=1.22, depth=0.09, location=(0,0,-0.07))
-podium = bpy.context.object; podium.name = 'Podio'; podium.data.materials.append(material('Podio', (0.075,0.085,0.10,1),0.25,0.42)); smooth(podium)
+podium = bpy.context.object; podium.name = 'Podio'; podium.data.materials.append(material('Podio', (0.30,0.32,0.35,1),0.15,0.48)); smooth(podium)
 
 # Piernas, calcetas blancas con banda roja y botas.
 for side in (-1,1):
@@ -191,72 +191,84 @@ cylinder_between('Cuello', (0,0,2.12), (0,0,2.31), 0.115, skin, 0.12)
 # Cuello y puños con detalles verde y negro.
 tube('Cuerello', [(-0.17,-0.02,2.15),(-0.12,-0.15,2.17),(0,-0.18,2.18),(0.12,-0.15,2.17),(0.17,-0.02,2.15)], 0.025, black)
 tube('CuerelloVerde', [(-0.15,-0.025,2.16),(-0.1,-0.16,2.18),(0,-0.185,2.19),(0.1,-0.16,2.18),(0.15,-0.025,2.16)], 0.012, trim)
+tube('CuelloV', [(-0.14,-0.165,2.15),(0,-0.225,2.015),(0.14,-0.165,2.15)], 0.014, trim)
 
-# Brazos cruzados, con músculo y manos.
+# Brazos cruzados: un antebrazo delante del otro, manos apoyadas en el bícepe.
 for side in (-1,1):
     shoulder = (side*0.43,0,2.04)
-    sleeve_end = (side*0.55,-0.015,1.79)
-    elbow = (side*0.56,-0.04,1.72)
-    wrist = (-side*0.27,-0.43,1.56 + side*0.035)
-    capsule(f'Manga_{{side}}', shoulder, sleeve_end, 0.155, jersey, 0.125)
-    cylinder_between(f'Puño_{{side}}', (side*0.55,-0.015,1.80), (side*0.56,-0.02,1.74), 0.13, black)
-    cylinder_between(f'PuñoVerde_{{side}}', (side*0.55,-0.015,1.81), (side*0.555,-0.017,1.78), 0.133, trim)
-    capsule(f'Brazo_{{side}}', sleeve_end, elbow, 0.112, skin, 0.10)
-    capsule(f'Antebrazo_{{side}}', elbow, wrist, 0.098, skin, 0.072)
-    sphere(f'Mano_{{side}}', (-side*0.3,-0.445,1.57 + side*0.035), (0.12,0.07,0.085), skin)
+    sleeve_end = (side*0.53,-0.02,1.82)
+    elbow = (side*0.52,-0.055,1.69 + side*0.025)
+    wrist = (-side*0.255,-0.405,1.61 + side*0.055)
+    capsule(f'Manga_{{side}}', shoulder, sleeve_end, 0.158, jersey, 0.128)
+    cylinder_between(f'Puño_{{side}}', (side*0.53,-0.02,1.83), (side*0.525,-0.025,1.77), 0.132, black)
+    cylinder_between(f'PuñoVerde_{{side}}', (side*0.53,-0.02,1.84), (side*0.528,-0.022,1.80), 0.135, trim)
+    capsule(f'Brazo_{{side}}', sleeve_end, elbow, 0.112, skin, 0.101)
+    capsule(f'Antebrazo_{{side}}', elbow, wrist, 0.096, skin, 0.071)
+    hand = (-side*0.30,-0.425,1.64 + side*0.055)
+    sphere(f'Mano_{{side}}', hand, (0.115,0.066,0.078), skin)
     for finger in range(4):
-        x = -side*(0.22 + finger*0.035)
-        tube(f'Dedo_{{side}}_{{finger}}', [(x,-0.475,1.58 + side*0.035),(x-side*0.02,-0.49,1.55 + side*0.035)], 0.014, skin)
+        x = -side*(0.245 + finger*0.030)
+        z = 1.65 + side*0.055 - finger*0.008
+        tube(f'Dedo_{{side}}_{{finger}}', [(x,-0.455,z),(x-side*0.035,-0.47,z-0.025)], 0.013, skin)
+    tube(f'Pulgar_{{side}}', [(-side*0.34,-0.43,1.68 + side*0.055),(-side*0.29,-0.47,1.70 + side*0.055)], 0.016, skin)
 
-# Cabeza con mandíbula definida y rasgos finos.
-bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=1, location=(0,-0.005,2.52))
-head = bpy.context.object; head.name = 'Head'; head.data.materials.append(skin)
-for vertex in head.data.vertices:
-    z = vertex.co.z
-    if z < -0.05:
-        factor = 0.74 + 0.26 * max(0.0, 1.0 + z)
-        vertex.co.x *= factor
-        vertex.co.y *= 0.92
-head.scale = (0.235,0.205,0.275); smooth(head)
-sphere('Menton', (0,-0.09,2.31), (0.12,0.105,0.075), skin)
-sphere('NarizPuente', (0,-0.215,2.49), (0.038,0.045,0.085), skin)
-sphere('NarizPunta', (0,-0.25,2.44), (0.05,0.055,0.04), skin)
+# Cabeza adulta: cráneo, pómulos y mandíbula definidos, no una esfera infantil.
+loft('Head', [
+    (2.245,0.055,0.065,-0.005),(2.27,0.105,0.09,-0.005),
+    (2.33,0.145,0.125,0.0),(2.42,0.175,0.150,0.0),
+    (2.52,0.190,0.165,0.0),(2.60,0.195,0.170,0.005),
+    (2.67,0.170,0.155,0.015),(2.72,0.100,0.100,0.020),
+    (2.745,0.020,0.020,0.020)
+], skin, segments=48, subdivision=2)
+sphere('Menton', (0,-0.105,2.285), (0.090,0.070,0.055), skin)
 for side in (-1,1):
-    sphere(f'Oreja_{{side}}', (side*0.235,-0.005,2.5), (0.042,0.035,0.07), skin)
-    sphere(f'OjoBlanco_{{side}}', (side*0.082,-0.196,2.535), (0.043,0.019,0.024), eye_white)
-    sphere(f'Iris_{{side}}', (side*0.082,-0.214,2.535), (0.018,0.008,0.019), iris)
-    sphere(f'Pupila_{{side}}', (side*0.082,-0.221,2.535), (0.008,0.004,0.010), black)
-    tube(f'Parpado_{{side}}', [(side*0.04,-0.208,2.54),(side*0.082,-0.222,2.558),(side*0.125,-0.205,2.54)], 0.008, skin_shadow)
-    tube(f'Ceja_{{side}}', [(side*0.035,-0.205,2.585),(side*0.085,-0.215,2.60),(side*0.135,-0.195,2.585)], 0.012, hair)
-# Boca y sonrisa.
-tube('LabioSuperior', [(-0.07,-0.203,2.385),(0,-0.225,2.395),(0.07,-0.203,2.385)], 0.010, lip)
-tube('LabioInferior', [(-0.06,-0.205,2.375),(0,-0.22,2.365),(0.06,-0.205,2.375)], 0.009, lip)
-tube('Sonrisa', [(-0.065,-0.213,2.38),(0,-0.226,2.372),(0.065,-0.213,2.38)], 0.004, skin_shadow)
-# Cabello con corte corto y entradas.
-sphere('Hair', (0,0.025,2.70), (0.245,0.215,0.145), hair)
-cube('Flequillo', (0,-0.175,2.73), (0.36,0.075,0.085), hair, 0.035)
+    sphere(f'Oreja_{{side}}', (side*0.190,-0.005,2.50), (0.034,0.030,0.058), skin)
+    sphere(f'OjoBlanco_{{side}}', (side*0.072,-0.153,2.525), (0.032,0.014,0.018), eye_white)
+    sphere(f'Iris_{{side}}', (side*0.072,-0.166,2.525), (0.014,0.006,0.014), iris)
+    sphere(f'Pupila_{{side}}', (side*0.072,-0.171,2.525), (0.006,0.003,0.008), black)
+    sphere(f'Brillo_{{side}}', (side*0.068,-0.174,2.531), (0.003,0.002,0.003), white)
+    tube(f'Parpado_{{side}}', [(side*0.038,-0.160,2.527),(side*0.072,-0.174,2.543),(side*0.108,-0.158,2.527)], 0.006, skin_shadow)
+    tube(f'Ceja_{{side}}', [(side*0.032,-0.158,2.570),(side*0.075,-0.170,2.582),(side*0.122,-0.150,2.568)], 0.009, hair)
+sphere('NarizPuente', (0,-0.158,2.500), (0.030,0.038,0.072), skin)
+sphere('NarizPunta', (0,-0.198,2.455), (0.040,0.043,0.030), skin)
 for side in (-1,1):
-    sphere(f'Patilla_{{side}}', (side*0.215,-0.015,2.61), (0.035,0.06,0.11), hair)
-    tube(f'Mechon_{{side}}', [(side*0.05,-0.19,2.76),(side*0.14,-0.16,2.74),(side*0.21,-0.08,2.70)], 0.018, hair)
+    sphere(f'FosaNasal_{{side}}', (side*0.026,-0.194,2.442), (0.010,0.008,0.006), skin_shadow)
+# Boca discreta, ligeramente asimétrica.
+tube('LabioSuperior', [(-0.058,-0.151,2.375),(-0.020,-0.170,2.382),(0,-0.174,2.378),(0.020,-0.170,2.382),(0.058,-0.151,2.375)], 0.007, lip)
+tube('LabioInferior', [(-0.052,-0.154,2.365),(0,-0.171,2.357),(0.052,-0.154,2.365)], 0.007, lip)
+tube('Sonrisa', [(-0.055,-0.160,2.372),(0,-0.176,2.365),(0.055,-0.160,2.372)], 0.003, skin_shadow)
+# Corte de cabello corto, degradado lateral y mechones peinados hacia un lado.
+loft('Hair', [
+    (2.580,0.190,0.170,0.045),(2.630,0.200,0.175,0.040),
+    (2.690,0.185,0.160,0.035),(2.740,0.120,0.105,0.030),
+    (2.770,0.020,0.020,0.030)
+], hair, segments=40, subdivision=2)
+for side in (-1,1):
+    sphere(f'Patilla_{{side}}', (side*0.182,-0.020,2.585), (0.026,0.040,0.078), hair)
+    tube(f'Mechon_{{side}}', [(side*0.040,-0.130,2.725),(side*0.120,-0.125,2.710),(side*0.180,-0.070,2.665)], 0.014, hair)
+    tube(f'Degradado_{{side}}', [(side*0.185,-0.030,2.640),(side*0.190,-0.020,2.600),(side*0.176,-0.015,2.560)], 0.010, hair)
+for index, x in enumerate((-0.12,-0.08,-0.04,0.0,0.04,0.08,0.12)):
+    tube(f'MechonFrontal_{{index}}', [(x,-0.125,2.700),(x+0.025,-0.145,2.665),(x+0.045,-0.135,2.625)], 0.010, hair)
 
 # Escudo, número y detalles de camiseta.
-shield('PortugalCrest', (0.205,-0.255,1.98), 0.9)
-front_text('JerseyNumber7', '7', (0,-0.265,1.73), 0.31, number_mat)
-front_text('JerseyLabel', 'PORTUGAL', (0,-0.245,2.03), 0.058, number_mat)
+shield('PortugalCrest', (0.215,-0.250,2.005), 0.82)
+front_text('JerseyNumber7', '7', (0,-0.258,1.885), 0.27, number_mat)
+front_text('JerseyLabel', 'PORTUGAL', (0,-0.238,2.055), 0.052, number_mat)
 # Pliegues sutiles de tejido.
 for side in (-1,1):
     tube(f'Pliegue_{{side}}', [(side*0.28,-0.20,1.48),(side*0.33,-0.22,1.60),(side*0.30,-0.21,1.70)], 0.006, jersey)
 
-# Cámara de retrato y luces de estudio.
-bpy.ops.object.camera_add(location=(2.2,-8.6,2.75))
-camera = bpy.context.object; camera.name = 'Camera'; camera.rotation_euler = (Vector((0,0,1.43))-camera.location).to_track_quat('-Z','Y').to_euler(); camera.data.lens = 70; bpy.context.scene.camera = camera
-bpy.ops.object.light_add(type='AREA', location=(-3.5,-4.5,5.5)); bpy.context.object.name = 'KeyLight'; bpy.context.object.data.energy = 850; bpy.context.object.data.shape = 'DISK'; bpy.context.object.data.size = 4
-bpy.ops.object.light_add(type='AREA', location=(4,-2,3.5)); bpy.context.object.name = 'FillLight'; bpy.context.object.data.energy = 450; bpy.context.object.data.size = 3
-bpy.ops.object.light_add(type='AREA', location=(1,4,4.5)); bpy.context.object.name = 'RimLight'; bpy.context.object.data.energy = 1000; bpy.context.object.data.size = 3
+# Cámara de retrato cercano, alineada con el encuadre de busto de la foto.
+bpy.ops.object.camera_add(location=(0.50,-3.90,2.48))
+camera = bpy.context.object; camera.name = 'Camera'; camera.rotation_euler = (Vector((0,0,1.93))-camera.location).to_track_quat('-Z','Y').to_euler(); camera.data.lens = 72; bpy.context.scene.camera = camera
+bpy.ops.object.light_add(type='AREA', location=(-3.0,-4.0,5.0)); bpy.context.object.name = 'KeyLight'; bpy.context.object.data.energy = 700; bpy.context.object.data.shape = 'DISK'; bpy.context.object.data.size = 4
+bpy.ops.object.light_add(type='AREA', location=(3.5,-1.5,3.2)); bpy.context.object.name = 'FillLight'; bpy.context.object.data.energy = 350; bpy.context.object.data.size = 3
+bpy.ops.object.light_add(type='AREA', location=(1.0,3.5,4.2)); bpy.context.object.name = 'RimLight'; bpy.context.object.data.energy = 800; bpy.context.object.data.size = 3
 world = bpy.data.worlds.new('World') if not bpy.data.worlds else bpy.data.worlds[0]
-world.use_nodes = True; world.node_tree.nodes['Background'].inputs[0].default_value = (0.18,0.19,0.21,1); world.node_tree.nodes['Background'].inputs[1].default_value = 0.45; bpy.context.scene.world = world
+world.use_nodes = True; world.node_tree.nodes['Background'].inputs[0].default_value = (0.65,0.67,0.70,1); world.node_tree.nodes['Background'].inputs[1].default_value = 0.55; bpy.context.scene.world = world
 scene = bpy.context.scene
-scene.render.engine = 'CYCLES'; scene.cycles.samples = 32; scene.cycles.use_denoising = False
+scene.render.engine = 'CYCLES'; scene.cycles.samples = 48; scene.cycles.use_denoising = False
+scene.view_settings.view_transform = 'Standard'; scene.view_settings.look = 'None'; scene.view_settings.exposure = -0.15
 scene.render.resolution_x = 640; scene.render.resolution_y = 720; scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = 'PNG'; scene.render.filepath = {str(output)!r}
 bpy.ops.wm.save_as_mainfile(filepath={str(blend)!r})
