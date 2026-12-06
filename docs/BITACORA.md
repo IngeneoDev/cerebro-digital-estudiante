@@ -112,3 +112,14 @@
 - La vista 3D usa Canvas 2D con proyección 3D propia y no depende de recursos externos, por lo que funciona dentro de la vista previa sandbox.
 - Se detectó y corrigió un error de concurrencia: SQLite quedaba ligado al hilo de la primera petición. `Memory` ahora usa `check_same_thread=False` bajo el bloqueo del servicio; 12 peticiones HTTP concurrentes devolvieron 200.
 - `make check`: 41 pruebas aprobadas en 13,48 s.
+
+## T11 · Thor y córtex digital hipotético
+
+- Añadida T11: avatar nórdico procedural con tres variantes, materiales PBR,
+  cámara, luces, capa con espesor y verificador de malla/render.
+- Añadido `cortical_hypothesis.py`: seis regiones virtuales con crecimiento
+  condicionado a evidencia verificada y avisos explícitos de no validación
+  biológica ni equivalencia anatómica.
+- Añadida `/cortex3d`: visualización interactiva, eventos docentes y descargas
+  del PNG y `.blend`; la consola principal incorpora T11 y enlace.
+- Documentadas fuentes y límites en `docs/CORTEX_T11.md`.

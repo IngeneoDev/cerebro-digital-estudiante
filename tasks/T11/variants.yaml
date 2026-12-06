@@ -1,0 +1,13 @@
+variants:
+  - variant: 1
+    cape: [0.55, 0.03, 0.04, 1.0]
+    hammer: [0.55, 0.58, 0.62, 1.0]
+    name: Thor clasico
+  - variant: 2
+    cape: [0.03, 0.16, 0.55, 1.0]
+    hammer: [0.75, 0.48, 0.08, 1.0]
+    name: Thor real
+  - variant: 3
+    cape: [0.02, 0.02, 0.03, 1.0]
+    hammer: [0.05, 0.55, 0.95, 1.0]
+    name: Thor tormenta

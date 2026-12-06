@@ -1,0 +1,31 @@
+from __future__ import annotations
+
+from estudiante.cortical_hypothesis import observe
+from estudiante.tasks import run_task
+
+
+def test_thor_has_three_deterministic_visual_variants(tmp_path):
+    results = [run_task("T11", variant=variant, workspace=tmp_path) for variant in (1, 2, 3)]
+    assert all(result.passed for result in results), [result.exception or result.checks for result in results]
+    assert {tuple(result.metrics["size"]) for result in results} == {(640, 720)}
+    for result in results:
+        assert result.metrics["objects"] >= 18
+        assert result.metrics["materials"] >= 8
+
+
+def test_cortical_model_disclaims_biology_and_grows_only_with_evidence(tmp_path):
+    service_dir = tmp_path / "web"
+    from estudiante.web_service import BrainService
+
+    service = BrainService(service_dir)
+    try:
+        empty = service.state("C3")["cortical"]
+        assert empty["biological_validation"] is False
+        assert empty["anatomical_homology_claimed"] is False
+        service.run(backend="C3", task_id="T01", variant=1, plan_mode="safe")
+        state = service.state("C3")
+        assert state["cortical"]["verified_lessons"] == 1
+        assert state["cortical"]["total_neurons"] == empty["total_neurons"] + 24 + 64 + 8 + 4
+        assert state["cortical"]["total_synapses"] == empty["total_synapses"] + 256
+    finally:
+        service.close()

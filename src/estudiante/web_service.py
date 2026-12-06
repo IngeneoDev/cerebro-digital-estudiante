@@ -12,12 +12,23 @@ import numpy as np
 
 from estudiante.api import Estudiante
 from estudiante.core_lite import LiteConfig
+from estudiante.cortical_hypothesis import observe as observe_cortical
 from estudiante.memory import Episode
 from estudiante.protocol import ActionSignature
 from estudiante.tasks import run_task as run_environment_task
+from bench.scenario import TaskSpec
 
 
 WEB_BACKENDS = ("C0", "C1", "C2", "C3")
+
+THOR_TASK = {
+    "task_id": "T11",
+    "tool": "blender.thor",
+    "op": "build_clone",
+    "risky_params": {"style": "stylized", "cape": "red", "detail": "low"},
+    "context_tags": ("blender", "headless", "clone3d"),
+    "error_class": "scene_error",
+}
 
 
 class BrainService:
@@ -29,6 +40,7 @@ class BrainService:
         self.workspace_dir.mkdir(parents=True, exist_ok=True)
         self._clients: dict[str, Estudiante] = {}
         self._lock = threading.RLock()
+        self._run_lock = threading.Lock()
 
     def close(self) -> None:
         with self._lock:
@@ -173,7 +185,21 @@ class BrainService:
                 },
                 "core": core_snapshot,
                 "metrics": self._metrics(client),
+                "cortical": observe_cortical(reversed(client.memory.list_episodes(limit=100_000))),
+                "thor": self._thor_status(backend.upper()),
             }
+
+    def _thor_status(self, backend: str = "C3") -> dict[str, Any]:
+        base = self.workspace_dir / backend / "T11_v1"
+        image = base / "thor.png"
+        blend = base / "thor.blend"
+        return {
+            "available": image.is_file() and blend.is_file(),
+            "image": f"/artifacts/{backend}/T11_v1/thor.png?t={int(image.stat().st_mtime)}" if image.is_file() else None,
+            "blend": f"/artifacts/{backend}/T11_v1/thor.blend" if blend.is_file() else None,
+            "designation": "Thor nordico estilizado · avatar original de ficcion",
+            "disclaimer": "No es una persona real ni una copia de un activo existente. Modelo computacional hipotetico; sin validacion biologica.",
+        }
 
     def run(
         self,
@@ -188,17 +214,23 @@ class BrainService:
             raise ValueError("La variante debe ser 1, 2 o 3")
         if plan_mode not in ("safe", "risky"):
             raise ValueError("El plan debe ser safe o risky")
-        with self._lock:
-            client = self.get(backend)
-            from bench.scenario import TASKS, risky_action, safe_action
+        with self._run_lock:
+            with self._lock:
+                client = self.get(backend)
+                from bench.scenario import TASKS, risky_action, safe_action
 
-            spec = next((task for task in TASKS if task.task_id == task_id), None)
-            if spec is None:
-                raise ValueError("Tarea desconocida")
-            action = safe_action(spec, variant) if plan_mode == "safe" else risky_action(spec, variant)
-            started = time.perf_counter()
-            consultation = client.consult(task_id, action)
-            consult_ms = (time.perf_counter() - started) * 1000.0
+                spec = next((task for task in TASKS if task.task_id == task_id), None)
+                if task_id == "T11":
+                    spec = TaskSpec(**THOR_TASK)
+                    params = {**spec.risky_params, "detail": "high" if plan_mode == "safe" else "low", "variant": variant}
+                    action = ActionSignature(spec.tool, spec.op, params, spec.context_tags + (f"v{variant}",))
+                elif spec is None:
+                    raise ValueError("Tarea desconocida")
+                else:
+                    action = safe_action(spec, variant) if plan_mode == "safe" else risky_action(spec, variant)
+                started = time.perf_counter()
+                consultation = client.consult(task_id, action)
+                consult_ms = (time.perf_counter() - started) * 1000.0
             environment = run_environment_task(
                 task_id,
                 variant=variant,
@@ -224,64 +256,65 @@ class BrainService:
                 reward = -1.0
                 tokens = 180
 
-            from estudiante.protocol import Registro
+            with self._lock:
+                from estudiante.protocol import Registro
 
-            episode_id = client.record(
-                Registro(
-                    task_id=task_id,
-                    action_signature=action,
-                    outcome=outcome,
-                    error_class=error_class,
-                    error_detail=error_detail,
-                    cause_hypothesis=instruction[:240] or f"Plan {plan_mode} para {task_id} v{variant}",
-                    verified_by_retry=True,
-                    reward=reward,
-                    master_tokens=tokens,
+                episode_id = client.record(
+                    Registro(
+                        task_id=task_id,
+                        action_signature=action,
+                        outcome=outcome,
+                        error_class=error_class,
+                        error_detail=error_detail,
+                        cause_hypothesis=instruction[:240] or f"Plan {plan_mode} para {task_id} v{variant}",
+                        verified_by_retry=True,
+                        reward=reward,
+                        master_tokens=tokens,
+                    )
                 )
-            )
-            prior = list(reversed(client.memory.list_episodes(limit=1000)))
-            prior_failures = [
-                (episode.action_signature, episode.error_class)
-                for episode in prior
-                if episode.failed and episode.id != episode_id
-            ]
-            from bench.scenario import is_repeated_error
+                prior = list(reversed(client.memory.list_episodes(limit=1000)))
+                prior_failures = [
+                    (episode.action_signature, episode.error_class)
+                    for episode in prior
+                    if episode.failed and episode.id != episode_id
+                ]
+                from bench.scenario import is_repeated_error
 
-            repeated = int(outcome == "fail" and is_repeated_error(action, error_class, prior_failures))
-            client.register_run(
-                run_id=f"web-{time.time_ns()}",
-                condition=backend.upper(),
-                task_id=task_id,
-                seed=variant,
-                success=int(outcome == "ok"),
-                attempts=1,
-                repeated_errors=repeated,
-                master_tokens=tokens,
-                consult_ms=consult_ms,
-            )
-            episode = client.memory.get_episode(episode_id)
-            return {
-                "event": {
-                    "id": episode_id,
-                    "task_id": task_id,
-                    "variant": variant,
-                    "plan_mode": plan_mode,
-                    "instruction": instruction,
-                    "simulated": simulated,
-                    "outcome": outcome,
-                    "error_class": error_class,
-                    "consult_ms": consult_ms,
-                    "risk": consultation.risk,
-                    "confidence": consultation.confidence,
-                    "advice": consultation.advice,
-                    "recommendation": "Plan seguro verificado" if consultation.risk >= 0.55 else "Plan arriesgado permitido",
-                    "environment_passed": environment.passed,
-                    "environment_checks": environment.checks,
-                    "environment_metrics": environment.metrics,
-                    "environment_exception": environment.exception,
-                },
-                "state": self.state(backend),
-            }
+                repeated = int(outcome == "fail" and is_repeated_error(action, error_class, prior_failures))
+                client.register_run(
+                    run_id=f"web-{time.time_ns()}",
+                    condition=backend.upper(),
+                    task_id=task_id,
+                    seed=variant,
+                    success=int(outcome == "ok"),
+                    attempts=1,
+                    repeated_errors=repeated,
+                    master_tokens=tokens,
+                    consult_ms=consult_ms,
+                )
+                episode = client.memory.get_episode(episode_id)
+                return {
+                    "event": {
+                        "id": episode_id,
+                        "task_id": task_id,
+                        "variant": variant,
+                        "plan_mode": plan_mode,
+                        "instruction": instruction,
+                        "simulated": simulated,
+                        "outcome": outcome,
+                        "error_class": error_class,
+                        "consult_ms": consult_ms,
+                        "risk": consultation.risk,
+                        "confidence": consultation.confidence,
+                        "advice": consultation.advice,
+                        "recommendation": "Plan seguro verificado" if consultation.risk >= 0.55 else "Plan arriesgado permitido",
+                        "environment_passed": environment.passed,
+                        "environment_checks": environment.checks,
+                        "environment_metrics": environment.metrics,
+                        "environment_exception": environment.exception,
+                    },
+                    "state": self.state(backend),
+                }
 
     def demo(self, backend: str = "C3") -> list[dict[str, Any]]:
         steps = (

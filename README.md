@@ -84,3 +84,14 @@ data/             datos FlyWire/Shiu (no versionados)
 
 Las credenciales van en `.env`, que está ignorado por Git. El Estudiante no guarda
 cuerpos de correos ni entrena pesos con salidas de proveedores LLM.
+
+## Thor 3D y córtex digital hipotético
+
+T11 enseña al Estudiante a construir un **Thor nórdico estilizado original** en
+Blender headless. La ruta `/cortex3d` muestra el avatar generado y seis regiones
+de un córtex digital que crece con lecciones verificadas. Desde esa vista se
+puede enseñar T11, inyectar un fallo docente y corregirlo con un plan seguro.
+El crecimiento es una regla computacional transparente: no es tejido biológico,
+no afirma homología anatómica mosca→córtex humano y no está biológicamente
+validado. El alcance, las fuentes y los límites están en
+[`docs/CORTEX_T11.md`](docs/CORTEX_T11.md).

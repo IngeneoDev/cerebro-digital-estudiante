@@ -6,7 +6,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 
 from estudiante.web_service import BrainService
 
@@ -23,6 +23,16 @@ def index():
 @app.get("/brain3d")
 def brain3d():
     return render_template("brain3d.html")
+
+
+@app.get("/cortex3d")
+def cortex3d():
+    return render_template("cortex3d.html")
+
+
+@app.get("/artifacts/<path:filename>")
+def artifacts(filename: str):
+    return send_from_directory(service.workspace_dir, filename)
 
 
 @app.get("/api/health")

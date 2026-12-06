@@ -56,6 +56,7 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     client = webapp.app.test_client()
     assert client.get("/").status_code == 200
     assert client.get("/brain3d").status_code == 200
+    assert client.get("/cortex3d").status_code == 200
     assert client.get("/api/health").get_json()["status"] == "ok"
     response = client.post("/api/run", json={"backend": "C3", "task_id": "T01", "variant": 1, "plan_mode": "safe", "instruction": "prueba"})
     assert response.status_code == 200
