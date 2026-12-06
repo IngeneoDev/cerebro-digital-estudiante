@@ -58,8 +58,9 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     assert home.status_code == 200
     html = home.get_data(as_text=True)
     assert 'id="liveResult"' in html
-    assert 'id="runBtn" disabled' in html
-    assert 'Construye un clon digital en 3D de CR7' in html
+    assert 'id="masterSwitch"' in html
+    assert '1 · Prompt' in html
+    assert 'Crea un clon digital en 3D de CR7' in html
     assert 'Resultado del Estudiante' in html
     assert client.get("/brain3d").status_code == 200
     assert client.get("/cortex3d").status_code == 200
@@ -72,4 +73,11 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     response = client.post("/api/run", json={"backend": "C3", "task_id": "T01", "variant": 1, "plan_mode": "safe", "instruction": "prueba"})
     assert response.status_code == 200
     assert response.get_json()["state"]["metrics"]["episodes"] == 1
+    outbox = client.post("/api/maestro/outbox", json={"backend": "C3", "task_id": "T12", "prompt": "Enseña CR7 con la foto de referencia"})
+    assert outbox.status_code == 200
+    item = outbox.get_json()["item"]
+    assert item["status"] == "pending"
+    assert client.get("/api/maestro/outbox").get_json()["items"][0]["id"] == item["id"]
+    updated = client.post("/api/maestro/update", json={"id": item["id"], "status": "completed", "note": "procesado"})
+    assert updated.get_json()["item"]["status"] == "completed"
     webapp.service.close()

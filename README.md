@@ -106,11 +106,22 @@ modificadas y el crecimiento cortical. `/api/preview` permite consultar sin
 escribir; `/api/thor-evidence` expone esa evidencia desde el estado real de C3.
 La consola principal también muestra una miniatura de Thor y acceso directo.
 
-## CR7 y consola en vivo
+## CR7, foto de referencia y switch Maestro/Estudiante
 
-T12 construye un avatar futbolístico 3D estilizado inspirado en CR7, con
-camiseta de Portugal, dorsal 7, botas y balón. Es geometría procedural: no usa
-escaneos biométricos ni fotografías. La consola principal abre con esta tarea
-asignada, prompt visible, ejecución automática y botón manual desactivado. El
-panel “Resultado del Estudiante” muestra el PNG, el episodio, las verificaciones,
-las métricas y las descargas. La ejecución automática ocurre una vez por pestaña.
+T12 construye un avatar futbolístico 3D estilizado inspirado en CR7. La variante
+de retrato ajusta la pose a brazos cruzados y la vestimenta a camiseta roja,
+detalles verdes y pantalón verde. La foto de referencia de Getty Images se
+muestra junto al render; la similitud métrica es solo de paleta HSV y **no**
+verifica identidad facial. No es un escaneo biométrico ni una reconstrucción
+fotogramétrica.
+
+La consola principal tiene un campo **Prompt** y un switch:
+
+- **OFF · Estudiante:** ejecuta la tarea directamente con Blender.
+- **ON · Maestro:** guarda el prompt en `data/web/maestro/outbox.jsonl` y deja al
+  Estudiante en espera. Como el servidor no puede escribir automáticamente en
+  este chat, el maestro de Arena lo procesa en su siguiente turno; la UI lo
+  indica expresamente.
+
+El panel “Resultado del Estudiante” compara foto y render, y muestra episodio,
+verificaciones, métricas y descargas.

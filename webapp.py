@@ -40,6 +40,34 @@ def thor_evidence():
     return jsonify(service.thor_evidence(request.args.get("backend", "C3")))
 
 
+@app.get("/api/maestro/outbox")
+def maestro_outbox():
+    return jsonify({"items": service.master_outbox()})
+
+
+@app.post("/api/maestro/outbox")
+def submit_to_master():
+    payload = request.get_json(silent=True) or {}
+    prompt = str(payload.get("prompt", "")).strip()
+    if not prompt:
+        raise ValueError("Escribe un prompt antes de enviarlo al maestro")
+    item = service.submit_to_master(
+        prompt=prompt,
+        backend=str(payload.get("backend", "C3")),
+        task_id=str(payload.get("task_id", "T12")),
+        variant=int(payload.get("variant", 1)),
+        plan_mode=str(payload.get("plan_mode", "safe")),
+    )
+    return jsonify({"item": item, "state": service.state(str(payload.get("backend", "C3")))})
+
+
+@app.post("/api/maestro/update")
+def update_master_item():
+    payload = request.get_json(silent=True) or {}
+    item = service.update_master_item(str(payload["id"]), str(payload.get("status", "completed")), str(payload.get("note", "")))
+    return jsonify({"item": item})
+
+
 @app.post("/api/preview")
 def preview():
     payload = request.get_json(silent=True) or {}

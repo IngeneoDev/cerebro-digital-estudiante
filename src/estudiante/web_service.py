@@ -60,6 +60,59 @@ class BrainService:
     def _db_path(self, backend: str) -> Path:
         return self.db_dir / f"{backend.lower()}.sqlite"
 
+    def submit_to_master(self, *, prompt: str, backend: str, task_id: str, variant: int = 1, plan_mode: str = "safe") -> dict[str, Any]:
+        prompt = prompt.strip()
+        if not prompt:
+            raise ValueError("Escribe un prompt antes de enviarlo al maestro")
+        if backend.upper() not in WEB_BACKENDS:
+            raise ValueError("Backend no disponible")
+        if variant not in (1, 2, 3) or plan_mode not in ("safe", "risky"):
+            raise ValueError("Variante o plan no válido")
+        item = {
+            "id": f"master-{time.time_ns()}",
+            "ts": time.time(),
+            "status": "pending",
+            "prompt": prompt,
+            "backend": backend.upper(),
+            "task_id": task_id,
+            "variant": variant,
+            "plan_mode": plan_mode,
+            "channel": "arena_chat_next_turn",
+            "notice": "El servidor no puede escribir automáticamente en el chat. El maestro de este chat procesará la bandeja en su siguiente turno.",
+        }
+        directory = self.root / "maestro"
+        directory.mkdir(parents=True, exist_ok=True)
+        with (directory / "outbox.jsonl").open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(item, ensure_ascii=False) + "\n")
+        (directory / "latest.json").write_text(json.dumps(item, ensure_ascii=False, indent=2), encoding="utf-8")
+        return item
+
+    def master_outbox(self) -> list[dict[str, Any]]:
+        path = self.root / "maestro" / "outbox.jsonl"
+        if not path.is_file():
+            return []
+        items = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                items.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+        return list(reversed(items))
+
+    def update_master_item(self, item_id: str, status: str, note: str = "") -> dict[str, Any]:
+        if status not in ("pending", "processing", "completed", "cancelled"):
+            raise ValueError("Estado de la bandeja no válido")
+        items = self.master_outbox()
+        selected = next((item for item in items if item["id"] == item_id), None)
+        if selected is None:
+            raise ValueError("Prompt no encontrado en la bandeja")
+        selected["status"] = status
+        selected["note"] = note
+        selected["updated_ts"] = time.time()
+        path = self.root / "maestro" / "outbox.jsonl"
+        path.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in reversed(items)), encoding="utf-8")
+        return selected
+
     def get(self, backend: str) -> Estudiante:
         backend = backend.upper()
         if backend not in WEB_BACKENDS:
@@ -207,12 +260,17 @@ class BrainService:
         image = base / f"{stem}.png"
         blend = base / f"{stem}.blend"
         is_cr7 = task_id == "T12"
+        metadata_path = base / f"{stem}.json"
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.is_file() else {}
         return {
             "available": image.is_file() and blend.is_file(),
             "image": f"/artifacts/{backend}/{task_id}/{task_id}_v1/{stem}.png?t={int(image.stat().st_mtime)}" if image.is_file() else None,
             "blend": f"/artifacts/{backend}/{task_id}/{task_id}_v1/{stem}.blend" if blend.is_file() else None,
             "designation": "CR7 · avatar futbolistico estilizado" if is_cr7 else "Thor nordico estilizado · avatar original de ficcion",
             "disclaimer": "Avatar procedural inspirado en un personaje publico; no es un escaneo biometrico ni una reproduccion fotografica." if is_cr7 else "No es una persona real ni una copia de un activo existente. Modelo computacional hipotetico; sin validacion biologica.",
+            "reference": "/static/references/cr7_reference.jpg" if is_cr7 else None,
+            "reference_source": "Getty Images · retrato Portugal, EURO 2024" if is_cr7 else None,
+            "metadata": metadata,
         }
 
     @staticmethod

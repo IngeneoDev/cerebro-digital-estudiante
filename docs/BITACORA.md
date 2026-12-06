@@ -155,3 +155,17 @@
   pestaña y mantiene desactivado el botón manual.
 - El panel de resultado muestra ahora el PNG real de CR7 y sus verificaciones;
   Thor sigue disponible en `/thor` y en el catálogo.
+
+### T12 · referencia fotográfica y switch de modo
+
+- Añadida foto de referencia de Portugal/EURO 2024 con atribución a Getty Images
+  en `static/references/`; se usa solo como referencia visual del estudio.
+- La variante de retrato cambia a brazos cruzados y pantalón verde, con escudo
+  estilizado, rostro y proporciones revisadas. El verificador compara paleta HSV
+  y marca explícitamente `identity_verified=False`.
+- La consola cambia “Tarea asignada por el docente” por “Prompt” y añade switch
+  OFF/Estudiante y ON/Maestro.
+- ON guarda el prompt en una bandeja local y no ejecuta: el servidor no puede
+  notificar automáticamente a este chat. OFF ejecuta Blender directamente.
+- El resultado muestra foto real y render lado a lado, con métrica de paleta y
+  descargas.

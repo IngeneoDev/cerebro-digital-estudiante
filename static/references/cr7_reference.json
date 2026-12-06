@@ -1,0 +1,12 @@
+{
+  "subject": "Cristiano Ronaldo",
+  "context": "Portugal portrait session, UEFA EURO 2024",
+  "source": "Getty Images",
+  "source_page": "https://gettyimages.in/photos/ronaldo-portugal-euro",
+  "use": "Visual reference for a stylized procedural 3D study; not a biometric scan or photogrammetric reconstruction.",
+  "observed_features": {
+    "kit": "red Portugal home shirt, green trim, green shorts, number 7",
+    "pose": "standing with arms crossed",
+    "palette": ["red", "green", "white", "black"]
+  }
+}

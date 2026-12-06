@@ -244,16 +244,17 @@
     </section>
 
     <section class="panel command">
-      <div class="command-top"><h3>1 · Tarea asignada por el docente</h3><span id="teacherModeLabel">modo en vivo · ejecución automática</span></div>
+      <div class="command-top"><h3>1 · Prompt</h3><span id="teacherModeLabel">modo Estudiante · ejecución directa</span></div>
       <div class="command-row">
-        <textarea id="instruction" readonly aria-label="Tarea asignada por el docente">Construye un clon digital en 3D de CR7 como avatar futbolístico estilizado con camiseta de Portugal, dorsal 7, pantalón corto, botas y balón. Ejecuta Blender, genera el PNG y verifica la escena antes de entregar.</textarea>
-        <button class="primary" id="runBtn" disabled title="El docente controla esta ejecución en vivo">Docente ejecutando…</button>
+        <textarea id="instruction" aria-label="Prompt para el Estudiante o el maestro">Crea un clon digital en 3D de CR7 lo más parecido posible a la foto real de referencia: camiseta roja de Portugal, detalles verdes, pantalón corto verde, dorsal 7 y brazos cruzados. Ejecuta Blender, genera el PNG y compara el resultado con la foto.</textarea>
+        <button class="primary" id="runBtn">Enviar al Estudiante</button>
       </div>
       <div class="controls">
         <label class="control">Tarea <select id="taskSelect"></select></label>
         <label class="control">Variante <select id="variant"><option value="1">v1 · aprender</option><option value="2">v2 · transferir</option><option value="3">v3 · giro</option></select></label>
         <span class="control">Plan del maestro</span>
         <div class="segmented" id="planMode"><button class="active" data-mode="safe">Seguro</button><button data-mode="risky">Arriesgado</button></div>
+        <label class="control" style="display:flex;align-items:center;gap:8px;cursor:pointer"><span>Modo maestro</span><input type="checkbox" id="masterSwitch" style="width:18px;height:18px;accent-color:#4de2d2"><span id="masterSwitchLabel">OFF · Estudiante</span></label>
         <span class="detected" id="detected">Escribe o elige una tarea</span>
       </div>
     </section>
@@ -262,8 +263,11 @@
       <div class="panel-head"><h3>Resultado del Estudiante</h3><span class="badge" id="resultStatus">preparando ejecución</span></div>
       <div style="display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:20px;align-items:start;margin-top:14px">
         <div id="resultImageWrap" style="position:relative;min-height:420px;border:1px solid #2c4258;border-radius:12px;background:#050a11;display:grid;place-items:center;overflow:hidden">
-          <img id="resultImage" src="/artifacts/C3/T12/T12_v1/cr7.png" alt="Resultado real del Estudiante: avatar futbolístico estilizado de CR7" style="width:100%;max-height:560px;object-fit:contain;display:block">
-          <div id="resultPlaceholder" hidden style="padding:30px;text-align:center;color:var(--muted)"><div style="font-size:34px;margin-bottom:10px">⚡</div><strong>El Estudiante está construyendo la escena…</strong><p>Blender se está ejecutando. El PNG aparecerá aquí al terminar.</p></div>
+          <div id="comparisonGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:1px;width:100%;background:#26384d">
+            <figure style="margin:0;background:#e5e7eb"><img id="referenceImage" src="/static/references/cr7_reference.jpg" alt="Foto real de referencia de Cristiano Ronaldo con Portugal" style="width:100%;height:560px;object-fit:cover;display:block"><figcaption style="padding:7px 9px;font-size:11px;color:#334155;background:#e5e7eb">Foto real · Getty Images</figcaption></figure>
+            <figure style="margin:0;background:#050a11"><img id="resultImage" src="/artifacts/C3/T12/T12_v1/cr7.png" alt="Resultado real del Estudiante: avatar futbolístico estilizado de CR7" style="width:100%;height:560px;object-fit:contain;display:block"><figcaption style="padding:7px 9px;font-size:11px;color:#93a7c0;background:#050a11">Estudiante · render 3D</figcaption></figure>
+          </div>
+          <div id="resultPlaceholder" hidden style="position:absolute;inset:0;background:#08111cef;padding:30px;text-align:center;color:var(--muted);display:grid;place-content:center"><div style="font-size:34px;margin-bottom:10px">⚡</div><strong>El Estudiante está construyendo la escena…</strong><p>Blender se está ejecutando. El PNG aparecerá aquí al terminar.</p></div>
         </div>
         <div>
           <div class="eyebrow">Entregable verificable</div>
@@ -276,6 +280,7 @@
             <div class="metric"><label>Consulta</label><strong id="rConsult" style="font-size:16px">—</strong><small>latencia C3</small></div>
           </div>
           <div class="checks" id="resultChecks"></div>
+          <p id="comparisonNote" style="font-size:12px;color:var(--muted);margin:12px 0 0">Comparación de paleta y pose con la foto real. Esta métrica no verifica identidad facial ni demuestra un clon idéntico.</p>
           <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download>Abrir PNG</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download>Descargar .blend</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
         </div>
       </div>
@@ -403,7 +408,6 @@
     };
     let backend = 'C3';
     let planMode = 'safe';
-    const teacherLiveMode = true;
     let currentState = null;
     let busy = false;
 
@@ -527,13 +531,16 @@
       $('resultImage').hidden = true;
       $('resultStatus').textContent = 'ejecutando Blender';
       $('resultStatus').className = 'badge sim';
-      $('resultMeta').textContent = 'El docente ya asignó la tarea. No necesitas pulsar ningún botón: esta ejecución está en vivo.';
+      $('resultMeta').textContent = 'El Estudiante recibió el prompt y está ejecutando Blender. El resultado aparecerá aquí al terminar.';
       $('livePillText').textContent = 'docente en vivo · ejecutando';
       $('flowStatus').textContent = 'docente ejecutando en vivo';
     }
 
     function renderStudentResult(event, state) {
-      const avatar = event.task_id === 'T12' ? (state.cr7 || {}) : (state.thor || {});
+      const isCr7 = event.task_id === 'T12';
+      const avatar = isCr7 ? (state.cr7 || {}) : (state.thor || {});
+      $('referenceImage').hidden = !isCr7;
+      $('comparisonGrid').style.gridTemplateColumns = isCr7 ? '1fr 1fr' : '1fr';
       if (['T11', 'T12'].includes(event.task_id) && avatar.available) {
         $('resultImage').hidden = false;
         $('resultImage').src = avatar.image;
@@ -561,6 +568,7 @@
       $('rSize').textContent = metrics.size ? metrics.size.join(' × ') : '—';
       $('rConsult').textContent = `${Number(event.consult_ms).toFixed(2)} ms`;
       $('resultChecks').innerHTML = Object.entries(event.environment_checks || {}).map(([name, ok]) => `<span class="check ${ok ? '' : 'fail'}">${ok ? '✓' : '×'} ${name}</span>`).join('');
+      $('comparisonNote').textContent = isCr7 ? `Similitud de paleta con la foto: ${(Number(metrics.reference_palette_similarity || 0) * 100).toFixed(1)} %. Pose de referencia: brazos cruzados. Esta métrica no verifica identidad facial ni demuestra un clon idéntico.` : 'Esta tarea no usa la foto de referencia de CR7.';
       $('livePillText').textContent = passed ? 'docente en vivo · resultado verificado' : 'docente en vivo · episodio registrado';
     }
 
@@ -568,6 +576,9 @@
       const avatar = state.cr7?.available ? state.cr7 : (state.thor || {});
       const taskId = state.cr7?.available ? 'T12' : 'T11';
       const stem = taskId === 'T12' ? 'cr7' : 'thor';
+      $('referenceImage').hidden = taskId !== 'T12';
+      $('comparisonGrid').style.gridTemplateColumns = taskId === 'T12' ? '1fr 1fr' : '1fr';
+      $('resultTitle').textContent = taskId === 'T12' ? 'CR7 · avatar futbolístico estilizado · T12' : 'Thor nórdico estilizado · T11';
       if (!avatar.available) {
         $('resultPlaceholder').hidden = false;
         $('resultImage').hidden = true;
@@ -623,16 +634,48 @@
       } catch (error) { toast(error.message); }
     }
 
-    async function runTask(automatic = false) {
+    function currentPromptPayload() {
+      const instruction = $('instruction').value.trim();
+      if (!instruction) throw Error('Escribe un prompt antes de enviarlo.');
+      if (instruction) detectTask(instruction);
+      return {backend, task_id:$('taskSelect').value, variant:Number($('variant').value), plan_mode:planMode, prompt:instruction};
+    }
+
+    async function sendToMaster() {
       if (busy) return;
       busy = true;
       $('runBtn').disabled = true;
-      $('runBtn').textContent = automatic ? 'Docente ejecutando…' : 'Ejecutando…';
+      $('runBtn').textContent = 'Enviando al maestro…';
+      try {
+        const payload = currentPromptPayload();
+        const result = await api('/api/maestro/outbox', {method:'POST', body:JSON.stringify(payload)});
+        $('resultPlaceholder').hidden = false;
+        $('resultPlaceholder').innerHTML = '<div style="font-size:34px;margin-bottom:10px">👨‍🏫</div><strong>Prompt enviado a la bandeja del maestro</strong><p>El Estudiante queda en espera. El servidor no puede escribir automáticamente en este chat: escribe <b>“revisa la bandeja”</b> en la conversación para que yo lo procese.</p>';
+        $('resultStatus').textContent = 'pendiente del maestro';
+        $('resultStatus').className = 'badge sim';
+        $('resultMeta').textContent = `Prompt #${result.item.id} guardado. No se ha ejecutado ningún episodio todavía.`;
+        $('livePillText').textContent = 'modo maestro · prompt pendiente';
+        $('teacherModeLabel').textContent = 'modo Maestro · bandeja de este chat';
+        toast('Prompt guardado. Escribe “revisa la bandeja” en el chat.');
+      } catch (error) {
+        toast(error.message);
+      } finally {
+        busy = false;
+        $('runBtn').disabled = false;
+        $('runBtn').textContent = 'Enviar al Maestro';
+      }
+    }
+
+    async function runTask() {
+      if (busy) return;
+      if ($('masterSwitch').checked) return sendToMaster();
+      busy = true;
+      $('runBtn').disabled = true;
+      $('runBtn').textContent = 'Estudiante ejecutando…';
       showResultRunning();
       try {
-        const instruction = $('instruction').value.trim();
-        if (instruction) detectTask(instruction);
-        const result = await api('/api/run', {method:'POST', body:JSON.stringify({backend, task_id:$('taskSelect').value, variant:Number($('variant').value), plan_mode:planMode, instruction})});
+        const payload = currentPromptPayload();
+        const result = await api('/api/run', {method:'POST', body:JSON.stringify(payload)});
         renderEvent(result.event, result.state);
         renderState(result.state);
       } catch (error) {
@@ -642,12 +685,12 @@
         $('resultPlaceholder').hidden = false;
         $('resultImage').hidden = true;
         $('resultPlaceholder').innerHTML = '<strong>No se pudo completar la ejecución.</strong><p>Revisa el registro del servidor.</p>';
-        $('livePillText').textContent = 'docente en vivo · error';
+        $('livePillText').textContent = 'modo Estudiante · error';
       }
       finally {
         busy = false;
-        $('runBtn').disabled = teacherLiveMode;
-        $('runBtn').textContent = teacherLiveMode ? 'Ejecutado por el docente' : 'Encomendar y ejecutar';
+        $('runBtn').disabled = false;
+        $('runBtn').textContent = 'Enviar al Estudiante';
       }
     }
 
@@ -669,13 +712,20 @@
     }
 
     buildTasks();
-    $('instruction').value = 'Construye un clon digital en 3D de CR7 como avatar futbolístico estilizado con camiseta de Portugal, dorsal 7, pantalón corto, botas y balón. Ejecuta Blender, genera el PNG y verifica la escena antes de entregar.';
+    $('instruction').value = 'Crea un clon digital en 3D de CR7 lo más parecido posible a la foto real de referencia: camiseta roja de Portugal, detalles verdes, pantalón corto verde, dorsal 7 y brazos cruzados. Ejecuta Blender, genera el PNG y compara el resultado con la foto.';
     $('taskSelect').value = 'T12';
     markTask('T12');
-    $('detected').innerHTML = 'Asignado por el docente: <strong>T12 · Construir CR7 3D</strong>';
-    $('runBtn').disabled = teacherLiveMode;
+    $('detected').innerHTML = 'Detectado: <strong>T12 · Construir CR7 3D</strong>';
+    $('runBtn').disabled = false;
     $('instruction').addEventListener('input', event => { if (event.target.value.trim()) detectTask(event.target.value); });
     $('taskSelect').addEventListener('change', event => markTask(event.target.value));
+    $('masterSwitch').addEventListener('change', event => {
+      const master = event.target.checked;
+      $('masterSwitchLabel').textContent = master ? 'ON · Maestro' : 'OFF · Estudiante';
+      $('runBtn').textContent = master ? 'Enviar al Maestro' : 'Enviar al Estudiante';
+      $('teacherModeLabel').textContent = master ? 'modo Maestro · bandeja de este chat' : 'modo Estudiante · ejecución directa';
+      $('livePillText').textContent = master ? 'modo maestro · listo para recibir prompt' : 'modo Estudiante · listo';
+    });
     $('backend').addEventListener('change', async event => { backend = event.target.value; await loadState(); });
     document.querySelectorAll('#planMode button').forEach(button => button.addEventListener('click', () => {
       planMode = button.dataset.mode;
@@ -704,15 +754,6 @@
     });
     loadState();
     loadBenchmark();
-    let liveClassStarted = false;
-    try { liveClassStarted = sessionStorage.getItem('cr7TeacherLiveClass') === 'done'; } catch (error) { /* Sin almacenamiento: ejecutar una vez en esta carga. */ }
-    if (!liveClassStarted) {
-      try { sessionStorage.setItem('cr7TeacherLiveClass', 'done'); } catch (error) { /* No bloquea la clase. */ }
-      loadState().then(() => runTask(true));
-    } else {
-      $('runBtn').textContent = 'Ejecutado por el docente';
-      $('livePillText').textContent = 'docente en vivo · última clase guardada';
-    }
   </script>
 </body>
 </html>

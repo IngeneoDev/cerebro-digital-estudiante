@@ -10,6 +10,8 @@ def test_cr7_has_three_verified_football_variants(tmp_path):
         assert result.metrics["objects"] >= 25
         assert result.metrics["materials"] >= 10
         assert result.metrics["size"] == [640, 720]
+        assert result.metrics["identity_verified"] is False
+        assert 0.0 <= result.metrics["reference_palette_similarity"] <= 1.0
 
 
 def test_cr7_service_exposes_action_and_artifact_contract(tmp_path):
