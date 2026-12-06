@@ -218,7 +218,7 @@
           <option value="C2">C2 · Naive Bayes</option>
         </select>
         <a class="ghost" href="/brain3d">Ver cerebro 3D</a>
-        <a class="ghost" href="/thor">⚡ Enseñar a Thor en vivo</a>
+        <a class="ghost" href="#liveResult">⚡ Resultado de CR7 en vivo</a>
         <a class="ghost" href="/cortex3d">Córtex 3D</a>
         <button class="ghost" id="demoBtn">Ver demostración</button>
         <button class="ghost" id="resetBtn">Reiniciar cerebro</button>
@@ -238,15 +238,15 @@
     </section>
 
     <section class="panel" style="padding:16px;display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;border-color:#37657d;background:linear-gradient(120deg,#102b3b,#101925)">
-      <img src="/artifacts/C3/T11/T11_v1/thor.png" alt="Thor nórdico estilizado generado por el Estudiante" style="width:150px;height:140px;object-fit:cover;border-radius:10px;border:1px solid #34536a">
-      <div><div class="eyebrow">Habilidad T11 · lista para observar</div><h3 style="margin:4px 0;font-size:21px">Mira el PNG y enseña a construirlo en vivo</h3><p style="margin:0;color:var(--muted);font-size:13px">El docente muestra el objetivo, inyecta un fallo didáctico, corrige la causa y verifica el plan seguro. Verás la firma que aprende, sus KC activas, el cambio de riesgo y las sinapsis modificadas.</p></div>
-      <a class="primary" href="/thor" style="white-space:nowrap;padding:11px 15px;border-radius:9px;font-size:13px">▶ Enseñar a Thor en vivo</a>
+      <img src="/artifacts/C3/T12/T12_v1/cr7.png" alt="Avatar futbolístico estilizado de CR7 generado por el Estudiante" style="width:150px;height:140px;object-fit:cover;border-radius:10px;border:1px solid #34536a">
+      <div><div class="eyebrow">Habilidad T12 · lista para observar</div><h3 style="margin:4px 0;font-size:21px">Mira el PNG de CR7 y cómo lo construye el Estudiante</h3><p style="margin:0;color:var(--muted);font-size:13px">La tarea ya está asignada. El Estudiante ejecuta Blender, entrega su avatar futbolístico estilizado y muestra las verificaciones y el aprendizaje en la consola.</p></div>
+      <a class="primary" href="#liveResult" style="white-space:nowrap;padding:11px 15px;border-radius:9px;font-size:13px">▶ Ver resultado en vivo</a>
     </section>
 
     <section class="panel command">
       <div class="command-top"><h3>1 · Tarea asignada por el docente</h3><span id="teacherModeLabel">modo en vivo · ejecución automática</span></div>
       <div class="command-row">
-        <textarea id="instruction" readonly aria-label="Tarea asignada por el docente">Construye un clon digital en 3D de Thor nórdico estilizado con casco, armadura, capa, barba y Mjolnir. Ejecuta Blender, genera el PNG y verifica la escena antes de entregar.</textarea>
+        <textarea id="instruction" readonly aria-label="Tarea asignada por el docente">Construye un clon digital en 3D de CR7 como avatar futbolístico estilizado con camiseta de Portugal, dorsal 7, pantalón corto, botas y balón. Ejecuta Blender, genera el PNG y verifica la escena antes de entregar.</textarea>
         <button class="primary" id="runBtn" disabled title="El docente controla esta ejecución en vivo">Docente ejecutando…</button>
       </div>
       <div class="controls">
@@ -262,12 +262,12 @@
       <div class="panel-head"><h3>Resultado del Estudiante</h3><span class="badge" id="resultStatus">preparando ejecución</span></div>
       <div style="display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:20px;align-items:start;margin-top:14px">
         <div id="resultImageWrap" style="position:relative;min-height:420px;border:1px solid #2c4258;border-radius:12px;background:#050a11;display:grid;place-items:center;overflow:hidden">
-          <img id="resultImage" src="/artifacts/C3/T11/T11_v1/thor.png" alt="Resultado real del Estudiante: Thor nórdico estilizado" style="width:100%;max-height:560px;object-fit:contain;display:block">
+          <img id="resultImage" src="/artifacts/C3/T12/T12_v1/cr7.png" alt="Resultado real del Estudiante: avatar futbolístico estilizado de CR7" style="width:100%;max-height:560px;object-fit:contain;display:block">
           <div id="resultPlaceholder" hidden style="padding:30px;text-align:center;color:var(--muted)"><div style="font-size:34px;margin-bottom:10px">⚡</div><strong>El Estudiante está construyendo la escena…</strong><p>Blender se está ejecutando. El PNG aparecerá aquí al terminar.</p></div>
         </div>
         <div>
           <div class="eyebrow">Entregable verificable</div>
-          <h3 id="resultTitle" style="font-size:22px;margin:5px 0 8px">Thor nórdico estilizado · T11</h3>
+          <h3 id="resultTitle" style="font-size:22px;margin:5px 0 8px">CR7 · avatar futbolístico estilizado · T12</h3>
           <p id="resultMeta" style="color:var(--muted);font-size:13px;margin:0 0 12px">Cargando el último resultado real del entorno.</p>
           <div class="metrics" id="resultMetrics" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px">
             <div class="metric"><label>Objetos</label><strong id="rObjects">—</strong><small>malla 3D</small></div>
@@ -276,14 +276,14 @@
             <div class="metric"><label>Consulta</label><strong id="rConsult" style="font-size:16px">—</strong><small>latencia C3</small></div>
           </div>
           <div class="checks" id="resultChecks"></div>
-          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" id="resultPng" href="/artifacts/C3/T11/T11_v1/thor.png" download>Abrir PNG</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T11/T11_v1/thor.blend" download>Descargar .blend</a><a class="ghost" href="/thor">Ver clase guiada</a></div>
+          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download>Abrir PNG</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download>Descargar .blend</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
         </div>
       </div>
     </section>
 
     <section class="dashboard">
       <aside class="panel">
-        <div class="panel-head"><h3>Catálogo de tareas</h3><span>10 familias</span></div>
+        <div class="panel-head"><h3>Catálogo de tareas</h3><span>12 familias</span></div>
         <div class="task-list" id="taskList"></div>
       </aside>
 
@@ -384,7 +384,8 @@
       {id:'T08', name:'Reorganizar archivos', desc:'Sandbox · extensión y fecha', icon:'🗂'},
       {id:'T09', name:'Estadísticas de CSV', desc:'Python · datos sucios', icon:'∑'},
       {id:'T10', name:'Normalizar fechas', desc:'Python · formatos mixtos a ISO', icon:'≡'},
-      {id:'T11', name:'Construir Thor 3D', desc:'Blender · avatar nórdico procedural', icon:'⚡'}
+      {id:'T11', name:'Construir Thor 3D', desc:'Blender · avatar nórdico procedural', icon:'⚡'},
+      {id:'T12', name:'Construir CR7 3D', desc:'Blender · futbolista estilizado con dorsal 7', icon:'⚽'}
     ];
     const keywords = {
       T01:['correo','etiqueta','email','bandeja'],
@@ -397,7 +398,8 @@
       T08:['carpeta','archivo','organizar','extension','extensión'],
       T09:['csv','estadistica','estadística','datos'],
       T10:['fecha','fechas','normalizar','iso'],
-      T11:['thor','clon','avatar','martillo','nordico','nórdico','clone3d']
+      T11:['thor','clon','avatar','martillo','nordico','nórdico','clone3d'],
+      T12:['cr7','cristiano','ronaldo','futbol','fútbol','balon','balón','dorsal','portugal']
     };
     let backend = 'C3';
     let planMode = 'safe';
@@ -531,14 +533,14 @@
     }
 
     function renderStudentResult(event, state) {
-      const thor = state.thor || {};
-      if (event.task_id === 'T11' && thor.available) {
+      const avatar = event.task_id === 'T12' ? (state.cr7 || {}) : (state.thor || {});
+      if (['T11', 'T12'].includes(event.task_id) && avatar.available) {
         $('resultImage').hidden = false;
-        $('resultImage').src = thor.image;
-        $('resultImage').alt = 'Resultado real del Estudiante: Thor nórdico estilizado';
+        $('resultImage').src = avatar.image;
+        $('resultImage').alt = event.task_id === 'T12' ? 'Resultado real del Estudiante: CR7 futbolístico estilizado' : 'Resultado real del Estudiante: Thor nórdico estilizado';
         $('resultPlaceholder').hidden = true;
-        $('resultPng').href = thor.image;
-        $('resultBlend').href = thor.blend;
+        $('resultPng').href = avatar.image;
+        $('resultBlend').href = avatar.blend;
         $('resultPng').hidden = false;
         $('resultBlend').hidden = false;
       } else {
@@ -551,7 +553,7 @@
       const passed = event.outcome === 'ok' && event.environment_passed;
       $('resultStatus').textContent = event.simulated ? 'fallo didáctico simulado' : (passed ? 'resultado verificado' : 'revisar resultado');
       $('resultStatus').className = `badge ${event.simulated ? 'sim' : (passed ? 'ok' : 'fail')}`;
-      $('resultTitle').textContent = event.task_id === 'T11' ? 'Thor nórdico estilizado · T11' : `${event.task_id} · resultado del Estudiante`;
+      $('resultTitle').textContent = event.task_id === 'T12' ? 'CR7 · avatar futbolístico estilizado · T12' : (event.task_id === 'T11' ? 'Thor nórdico estilizado · T11' : `${event.task_id} · resultado del Estudiante`);
       $('resultMeta').textContent = `Episodio #${event.id} · ${passed ? 'éxito real verificado por Blender' : (event.simulated ? 'ensayo docente; el entorno real también se ejecutó' : 'el verificador detectó un fallo')}.`;
       const metrics = event.environment_metrics || {};
       $('rObjects').textContent = metrics.objects ?? '—';
@@ -563,8 +565,10 @@
     }
 
     async function loadStoredArtifact(state) {
-      const thor = state.thor || {};
-      if (!thor.available) {
+      const avatar = state.cr7?.available ? state.cr7 : (state.thor || {});
+      const taskId = state.cr7?.available ? 'T12' : 'T11';
+      const stem = taskId === 'T12' ? 'cr7' : 'thor';
+      if (!avatar.available) {
         $('resultPlaceholder').hidden = false;
         $('resultImage').hidden = true;
         $('resultPlaceholder').innerHTML = '<strong>Todavía no hay un PNG guardado.</strong><p>El docente ejecutará la tarea en vivo.</p>';
@@ -573,14 +577,14 @@
       }
       $('resultImage').hidden = false;
       $('resultPlaceholder').hidden = true;
-      $('resultImage').src = thor.image;
-      $('resultPng').href = thor.image;
-      $('resultBlend').href = thor.blend;
+      $('resultImage').src = avatar.image;
+      $('resultPng').href = avatar.image;
+      $('resultBlend').href = avatar.blend;
       $('resultStatus').textContent = 'último PNG guardado';
       $('resultStatus').className = 'badge ok';
       $('resultMeta').textContent = 'Este es el último entregable real guardado por el Estudiante. La clase en vivo volverá a ejecutarlo y mostrará las verificaciones.';
       try {
-        const response = await fetch(`/artifacts/${state.backend}/T11/T11_v1/thor.json`);
+        const response = await fetch(`/artifacts/${state.backend}/${taskId}/${taskId}_v1/${stem}.json`);
         if (!response.ok) return;
         const metadata = await response.json();
         $('rObjects').textContent = metadata.object_count;
@@ -665,10 +669,10 @@
     }
 
     buildTasks();
-    $('instruction').value = 'Construye un clon digital en 3D de Thor nórdico estilizado con casco, armadura, capa, barba y Mjolnir. Ejecuta Blender, genera el PNG y verifica la escena antes de entregar.';
-    $('taskSelect').value = 'T11';
-    markTask('T11');
-    $('detected').innerHTML = 'Asignado por el docente: <strong>T11 · Construir Thor 3D</strong>';
+    $('instruction').value = 'Construye un clon digital en 3D de CR7 como avatar futbolístico estilizado con camiseta de Portugal, dorsal 7, pantalón corto, botas y balón. Ejecuta Blender, genera el PNG y verifica la escena antes de entregar.';
+    $('taskSelect').value = 'T12';
+    markTask('T12');
+    $('detected').innerHTML = 'Asignado por el docente: <strong>T12 · Construir CR7 3D</strong>';
     $('runBtn').disabled = teacherLiveMode;
     $('instruction').addEventListener('input', event => { if (event.target.value.trim()) detectTask(event.target.value); });
     $('taskSelect').addEventListener('change', event => markTask(event.target.value));
@@ -701,9 +705,9 @@
     loadState();
     loadBenchmark();
     let liveClassStarted = false;
-    try { liveClassStarted = sessionStorage.getItem('thorTeacherLiveClass') === 'done'; } catch (error) { /* Sin almacenamiento: ejecutar una vez en esta carga. */ }
+    try { liveClassStarted = sessionStorage.getItem('cr7TeacherLiveClass') === 'done'; } catch (error) { /* Sin almacenamiento: ejecutar una vez en esta carga. */ }
     if (!liveClassStarted) {
-      try { sessionStorage.setItem('thorTeacherLiveClass', 'done'); } catch (error) { /* No bloquea la clase. */ }
+      try { sessionStorage.setItem('cr7TeacherLiveClass', 'done'); } catch (error) { /* No bloquea la clase. */ }
       loadState().then(() => runTask(true));
     } else {
       $('runBtn').textContent = 'Ejecutado por el docente';

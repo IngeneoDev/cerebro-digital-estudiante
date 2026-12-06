@@ -145,3 +145,13 @@
   materiales, resolución, latencia, verificaciones y descargas.
 - El panel muestra espera durante Blender y se rellena con el entregable real al
   terminar; el flujo docente→cerebro→entorno y las métricas se mantienen.
+
+### T12 · CR7 y consola sin Notion
+
+- Descartado el canal externo de Notion por decisión del usuario.
+- Añadida T12: futbolista procedural estilizado con tres variantes de vestimenta,
+  dorsal 7, rostro, botas y balón; 43 objetos y 12 materiales en la variante local.
+- La consola principal asigna CR7, ejecuta Blender automáticamente una vez por
+  pestaña y mantiene desactivado el botón manual.
+- El panel de resultado muestra ahora el PNG real de CR7 y sus verificaciones;
+  Thor sigue disponible en `/thor` y en el catálogo.

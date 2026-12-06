@@ -1,4 +1,4 @@
-"""Descubrimiento y ejecución de las tareas T01–T11 y sus variantes."""
+"""Descubrimiento y ejecución de las tareas T01–T12 y sus variantes."""
 
 from __future__ import annotations
 

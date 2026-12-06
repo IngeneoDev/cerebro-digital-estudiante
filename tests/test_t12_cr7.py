@@ -1,0 +1,33 @@
+from __future__ import annotations
+
+from estudiante.tasks import run_task
+
+
+def test_cr7_has_three_verified_football_variants(tmp_path):
+    results = [run_task("T12", variant=variant, workspace=tmp_path) for variant in (1, 2, 3)]
+    assert all(result.passed for result in results), [result.exception or result.checks for result in results]
+    for result in results:
+        assert result.metrics["objects"] >= 25
+        assert result.metrics["materials"] >= 10
+        assert result.metrics["size"] == [640, 720]
+
+
+def test_cr7_service_exposes_action_and_artifact_contract(tmp_path):
+    from estudiante.web_service import BrainService
+
+    service = BrainService(tmp_path)
+    try:
+        preview = service.preview(backend="C3", task_id="T12", variant=1, plan_mode="safe")
+        assert preview["action"]["tool"] == "blender.cr7"
+        assert preview["action"]["params"]["number"] == 7
+        assert preview["action"]["params"]["detail"] == "high"
+        artifact_dir = service.workspace_dir / "C3" / "T12" / "T12_v1"
+        artifact_dir.mkdir(parents=True)
+        (artifact_dir / "cr7.png").write_bytes(b"png")
+        (artifact_dir / "cr7.blend").write_bytes(b"blend")
+        state = service.state("C3")
+        assert state["cr7"]["available"] is True
+        assert "/T12/T12_v1/cr7.png" in state["cr7"]["image"]
+        assert "estilizado" in state["cr7"]["designation"]
+    finally:
+        service.close()

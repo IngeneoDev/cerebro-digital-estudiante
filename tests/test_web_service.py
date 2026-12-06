@@ -59,7 +59,7 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     html = home.get_data(as_text=True)
     assert 'id="liveResult"' in html
     assert 'id="runBtn" disabled' in html
-    assert 'Construye un clon digital en 3D de Thor' in html
+    assert 'Construye un clon digital en 3D de CR7' in html
     assert 'Resultado del Estudiante' in html
     assert client.get("/brain3d").status_code == 200
     assert client.get("/cortex3d").status_code == 200

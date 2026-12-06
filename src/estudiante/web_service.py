@@ -30,6 +30,15 @@ THOR_TASK = {
     "error_class": "scene_error",
 }
 
+CR7_TASK = {
+    "task_id": "T12",
+    "tool": "blender.cr7",
+    "op": "build_footballer",
+    "risky_params": {"subject": "cr7_stylized", "kit": "portugal", "number": 7, "detail": "low"},
+    "context_tags": ("blender", "headless", "clone3d", "football"),
+    "error_class": "scene_error",
+}
+
 
 class BrainService:
     def __init__(self, root: str | Path) -> None:
@@ -186,19 +195,24 @@ class BrainService:
                 "core": core_snapshot,
                 "metrics": self._metrics(client),
                 "cortical": observe_cortical(reversed(client.memory.list_episodes(limit=100_000))),
-                "thor": self._thor_status(backend.upper()),
+                "thor": self._avatar_status(backend.upper(), "T11", "thor"),
+                "cr7": self._avatar_status(backend.upper(), "T12", "cr7"),
             }
 
     def _thor_status(self, backend: str = "C3") -> dict[str, Any]:
-        base = self.workspace_dir / backend / "T11" / "T11_v1"
-        image = base / "thor.png"
-        blend = base / "thor.blend"
+        return self._avatar_status(backend, "T11", "thor")
+
+    def _avatar_status(self, backend: str, task_id: str, stem: str) -> dict[str, Any]:
+        base = self.workspace_dir / backend / task_id / f"{task_id}_v1"
+        image = base / f"{stem}.png"
+        blend = base / f"{stem}.blend"
+        is_cr7 = task_id == "T12"
         return {
             "available": image.is_file() and blend.is_file(),
-            "image": f"/artifacts/{backend}/T11/T11_v1/thor.png?t={int(image.stat().st_mtime)}" if image.is_file() else None,
-            "blend": f"/artifacts/{backend}/T11/T11_v1/thor.blend" if blend.is_file() else None,
-            "designation": "Thor nordico estilizado · avatar original de ficcion",
-            "disclaimer": "No es una persona real ni una copia de un activo existente. Modelo computacional hipotetico; sin validacion biologica.",
+            "image": f"/artifacts/{backend}/{task_id}/{task_id}_v1/{stem}.png?t={int(image.stat().st_mtime)}" if image.is_file() else None,
+            "blend": f"/artifacts/{backend}/{task_id}/{task_id}_v1/{stem}.blend" if blend.is_file() else None,
+            "designation": "CR7 · avatar futbolistico estilizado" if is_cr7 else "Thor nordico estilizado · avatar original de ficcion",
+            "disclaimer": "Avatar procedural inspirado en un personaje publico; no es un escaneo biometrico ni una reproduccion fotografica." if is_cr7 else "No es una persona real ni una copia de un activo existente. Modelo computacional hipotetico; sin validacion biologica.",
         }
 
     @staticmethod
@@ -206,8 +220,8 @@ class BrainService:
         from bench.scenario import TASKS, risky_action, safe_action
 
         spec = next((task for task in TASKS if task.task_id == task_id), None)
-        if task_id == "T11":
-            spec = TaskSpec(**THOR_TASK)
+        if task_id in ("T11", "T12"):
+            spec = TaskSpec(**(THOR_TASK if task_id == "T11" else CR7_TASK))
             params = {**spec.risky_params, "detail": "high" if plan_mode == "safe" else "low", "variant": variant}
             return spec, ActionSignature(spec.tool, spec.op, params, spec.context_tags + (f"v{variant}",))
         if spec is None:

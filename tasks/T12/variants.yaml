@@ -1,0 +1,16 @@
+variants:
+  - variant: 1
+    jersey: [0.62, 0.015, 0.035, 1.0]
+    trim: [0.01, 0.28, 0.12, 1.0]
+    shorts: [0.48, 0.01, 0.025, 1.0]
+    name: CR7 Portugal local
+  - variant: 2
+    jersey: [0.88, 0.89, 0.86, 1.0]
+    trim: [0.01, 0.28, 0.12, 1.0]
+    shorts: [0.48, 0.01, 0.025, 1.0]
+    name: CR7 Portugal visitante
+  - variant: 3
+    jersey: [0.025, 0.045, 0.09, 1.0]
+    trim: [0.72, 0.48, 0.08, 1.0]
+    shorts: [0.02, 0.03, 0.06, 1.0]
+    name: CR7 entrenamiento

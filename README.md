@@ -72,7 +72,7 @@ visualización didáctica del estado real de C3, no un atlas anatómico completo
 ```text
 src/estudiante/   librería
 envs/             entornos Gmail, Blender, filesystem y Python
-tasks/            tareas T01–T10
+tasks/            tareas T01–T12
 bench/            benchmarks reproducibles
 tests/            tests
 results/          CSV y gráficos generados
@@ -105,3 +105,12 @@ actual con un núcleo virgen, muestra las KC activas, las sinapsis KC→MBON
 modificadas y el crecimiento cortical. `/api/preview` permite consultar sin
 escribir; `/api/thor-evidence` expone esa evidencia desde el estado real de C3.
 La consola principal también muestra una miniatura de Thor y acceso directo.
+
+## CR7 y consola en vivo
+
+T12 construye un avatar futbolístico 3D estilizado inspirado en CR7, con
+camiseta de Portugal, dorsal 7, botas y balón. Es geometría procedural: no usa
+escaneos biométricos ni fotografías. La consola principal abre con esta tarea
+asignada, prompt visible, ejecución automática y botón manual desactivado. El
+panel “Resultado del Estudiante” muestra el PNG, el episodio, las verificaciones,
+las métricas y las descargas. La ejecución automática ocurre una vez por pestaña.
