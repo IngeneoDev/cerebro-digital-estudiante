@@ -108,3 +108,7 @@
 - La memoria SQLite persiste en `data/web/`; al reiniciar, C3 reconstruye su estado reproduciendo los episodios verificados en orden.
 - El panel muestra éxito, lecciones verificadas, errores repetidos, reducción frente a C0, p95, memoria, neuromoduladores y contexto científico F6.
 - `make check`: 40 pruebas aprobadas en 14,19 s.
+- Se añadió `/brain3d`: representación 3D macroscópica interactiva del cerebro funcional PN→KC→MBON→DAN, con etiquetas, pulsos animados, neuromodulación en vivo y botones para enseñar fallos o reforzar planes.
+- La vista 3D usa Canvas 2D con proyección 3D propia y no depende de recursos externos, por lo que funciona dentro de la vista previa sandbox.
+- Se detectó y corrigió un error de concurrencia: SQLite quedaba ligado al hilo de la primera petición. `Memory` ahora usa `check_same_thread=False` bajo el bloqueo del servicio; 12 peticiones HTTP concurrentes devolvieron 200.
+- `make check`: 41 pruebas aprobadas en 13,48 s.

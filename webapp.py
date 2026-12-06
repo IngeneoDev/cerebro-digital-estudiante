@@ -20,6 +20,11 @@ def index():
     return render_template("index.html")
 
 
+@app.get("/brain3d")
+def brain3d():
+    return render_template("brain3d.html")
+
+
 @app.get("/api/health")
 def health():
     return jsonify({"status": "ok", "backend_default": "C3", "persistence": str(service.root)})

@@ -36,12 +36,26 @@ def test_simulated_failure_changes_lite_core_and_persists(tmp_path):
         restored.close()
 
 
+def test_service_handles_requests_from_multiple_threads(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    service = BrainService(tmp_path)
+    try:
+        service.run(backend="C3", task_id="T01", variant=1, plan_mode="safe", instruction="prueba concurrente")
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            states = list(pool.map(lambda _: service.state("C3"), range(8)))
+        assert all(state["metrics"]["episodes"] == 1 for state in states)
+    finally:
+        service.close()
+
+
 def test_flask_console_routes(tmp_path, monkeypatch):
     import webapp
 
     monkeypatch.setattr(webapp, "service", BrainService(tmp_path / "web"))
     client = webapp.app.test_client()
     assert client.get("/").status_code == 200
+    assert client.get("/brain3d").status_code == 200
     assert client.get("/api/health").get_json()["status"] == "ok"
     response = client.post("/api/run", json={"backend": "C3", "task_id": "T01", "variant": 1, "plan_mode": "safe", "instruction": "prueba"})
     assert response.status_code == 200

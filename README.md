@@ -62,6 +62,11 @@ su plasticidad desde los episodios verificados al reiniciar.
 La consola no conecta un LLM ni servicios externos. El parser de tareas es por
 palabras clave y los errores simulados quedan marcados explícitamente.
 
+La ruta `/brain3d` muestra una representación 3D macroscópica e interactiva del
+cerebro funcional: PN, KC, MBON, DAN y anillos de memoria. Se puede girar,
+acercar, pausar y enseñar fallos o refuerzos en vivo. La animación es una
+visualización didáctica del estado real de C3, no un atlas anatómico completo.
+
 ## Estructura
 
 ```text
