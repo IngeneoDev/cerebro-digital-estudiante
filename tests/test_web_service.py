@@ -1,0 +1,49 @@
+from __future__ import annotations
+
+from bench.scenario import TASKS, risky_action
+from estudiante.web_service import BrainService
+
+
+def test_web_service_records_verified_learning(tmp_path):
+    service = BrainService(tmp_path)
+    try:
+        result = service.run(backend="C3", task_id="T01", variant=1, plan_mode="safe", instruction="Etiquetar con regla verificada")
+        assert result["event"]["outcome"] == "ok"
+        assert result["state"]["metrics"]["episodes"] == 1
+        assert result["state"]["metrics"]["verified_lessons"] == 1
+        assert result["state"]["core"] is not None
+    finally:
+        service.close()
+
+
+def test_simulated_failure_changes_lite_core_and_persists(tmp_path):
+    service = BrainService(tmp_path)
+    try:
+        failed = service.run(backend="C3", task_id="T01", variant=1, plan_mode="risky", instruction="Enseñar error de etiqueta")
+        assert failed["event"]["simulated"] is True
+        assert failed["event"]["outcome"] == "fail"
+        action = risky_action(next(task for task in TASKS if task.task_id == "T01"), 2)
+        response = service.get("C3").consult("T01", action)
+        assert response.risk > 0.55
+    finally:
+        service.close()
+
+    restored = BrainService(tmp_path)
+    try:
+        action = risky_action(next(task for task in TASKS if task.task_id == "T01"), 2)
+        assert restored.get("C3").consult("T01", action).risk > 0.55
+    finally:
+        restored.close()
+
+
+def test_flask_console_routes(tmp_path, monkeypatch):
+    import webapp
+
+    monkeypatch.setattr(webapp, "service", BrainService(tmp_path / "web"))
+    client = webapp.app.test_client()
+    assert client.get("/").status_code == 200
+    assert client.get("/api/health").get_json()["status"] == "ok"
+    response = client.post("/api/run", json={"backend": "C3", "task_id": "T01", "variant": 1, "plan_mode": "safe", "instruction": "prueba"})
+    assert response.status_code == 200
+    assert response.get_json()["state"]["metrics"]["episodes"] == 1
+    webapp.service.close()

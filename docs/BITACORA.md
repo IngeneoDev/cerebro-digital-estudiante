@@ -98,3 +98,13 @@
 - Decisión: **gana C3**; C4 queda **no evaluable** por calibración reproducible en solo 2/3 semillas.
 - `make check`: 37 pruebas aprobadas en 15,00 s.
 - Se eliminaron artefactos exploratorios `cycles_test.png` y `results/f5_fix/`; las bases F6 quedan ignoradas y se regeneran con `make bench`.
+
+## Consola web — vista previa del cerebro
+
+- Estado: completada para vista previa.
+- Se añadió Flask, `webapp.py`, `src/estudiante/web_service.py` y una interfaz inline sin recursos externos.
+- La experiencia permite pedir tareas T01–T10, elegir variante y plan seguro/arriesgado, ejecutar el verificador, inyectar errores docentes simulados, corregir causas y ver métricas en vivo.
+- C3 es el backend por defecto; C0–C2 se pueden seleccionar. C4 no se expone por su calibración no reproducible.
+- La memoria SQLite persiste en `data/web/`; al reiniciar, C3 reconstruye su estado reproduciendo los episodios verificados en orden.
+- El panel muestra éxito, lecciones verificadas, errores repetidos, reducción frente a C0, p95, memoria, neuromoduladores y contexto científico F6.
+- `make check`: 40 pruebas aprobadas en 14,19 s.

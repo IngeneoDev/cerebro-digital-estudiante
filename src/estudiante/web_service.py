@@ -1,0 +1,333 @@
+"""Servicio de la consola docente web del Estudiante."""
+
+from __future__ import annotations
+
+import json
+import threading
+import time
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from estudiante.api import Estudiante
+from estudiante.core_lite import LiteConfig
+from estudiante.memory import Episode
+from estudiante.protocol import ActionSignature
+from estudiante.tasks import run_task as run_environment_task
+
+
+WEB_BACKENDS = ("C0", "C1", "C2", "C3")
+
+
+class BrainService:
+    def __init__(self, root: str | Path) -> None:
+        self.root = Path(root)
+        self.db_dir = self.root / "db"
+        self.workspace_dir = self.root / "workspaces"
+        self.db_dir.mkdir(parents=True, exist_ok=True)
+        self.workspace_dir.mkdir(parents=True, exist_ok=True)
+        self._clients: dict[str, Estudiante] = {}
+        self._lock = threading.RLock()
+
+    def close(self) -> None:
+        with self._lock:
+            for client in self._clients.values():
+                client.close()
+            self._clients.clear()
+
+    def _db_path(self, backend: str) -> Path:
+        return self.db_dir / f"{backend.lower()}.sqlite"
+
+    def get(self, backend: str) -> Estudiante:
+        backend = backend.upper()
+        if backend not in WEB_BACKENDS:
+            raise ValueError("Backend no disponible en la consola; C4 queda como experimento inestable")
+        with self._lock:
+            if backend in self._clients:
+                return self._clients[backend]
+            client = Estudiante(
+                self._db_path(backend),
+                backend=backend,
+                lite_config=LiteConfig(seed=0) if backend == "C3" else None,
+            )
+            if backend == "C3":
+                episodes = list(reversed(client.memory.list_episodes(limit=100_000)))
+                for episode in episodes:
+                    if episode.verified:
+                        client.backend.record(episode)
+                latest = client.memory.latest_neuromod()
+                if latest:
+                    client.neuromod.da = latest["da"]
+                    client.neuromod.ht5 = latest["ht5"]
+                    client.neuromod.ne = latest["ne"]
+                    client.neuromod.ach = latest["ach"]
+            self._clients[backend] = client
+            return client
+
+    @staticmethod
+    def _episode_dict(episode: Episode) -> dict[str, Any]:
+        return {
+            "id": episode.id,
+            "task_id": episode.task_id,
+            "ts": episode.ts,
+            "outcome": episode.outcome,
+            "error_class": episode.error_class,
+            "error_detail": episode.error_detail,
+            "cause_hypothesis": episode.cause_hypothesis,
+            "verified": episode.verified,
+            "reward": episode.reward,
+            "master_tokens": episode.master_tokens,
+            "action": episode.action_signature.to_dict(),
+        }
+
+    @staticmethod
+    def _cosine(left: np.ndarray, right: np.ndarray) -> float:
+        denominator = float(np.linalg.norm(left) * np.linalg.norm(right))
+        return float(np.dot(left, right) / denominator) if denominator else 0.0
+
+    def _metrics(self, client: Estudiante) -> dict[str, Any]:
+        episodes = list(reversed(client.memory.list_episodes(limit=100_000)))
+        lessons = client.memory.list_lessons()
+        runs = client.memory.list_runs()
+        prior_failures: list[tuple[ActionSignature, str]] = []
+        repeated = 0
+        simulated_failures = 0
+        real_failures = 0
+        for episode in episodes:
+            if episode.failed:
+                vector = episode.features
+                if any(
+                    prior_error == episode.error_class
+                    and self._cosine(vector, prior_action.feature_vector()) >= 0.65
+                    for prior_action, prior_error in prior_failures
+                ):
+                    repeated += 1
+                prior_failures.append((episode.action_signature, episode.error_class))
+                if episode.error_detail.startswith("[SIMULADO]"):
+                    simulated_failures += 1
+                else:
+                    real_failures += 1
+        successes = sum(episode.outcome == "ok" for episode in episodes)
+        failures = sum(episode.failed for episode in episodes)
+        verified_lessons = sum(lesson.status == "verificada" for lesson in lessons)
+        hypotheses = sum(lesson.status == "hipotesis" for lesson in lessons)
+        latencies = np.asarray([run.consult_ms for run in runs], dtype=np.float64)
+        repeated_rate = repeated / failures if failures else 0.0
+        return {
+            "episodes": len(episodes),
+            "successes": successes,
+            "failures": failures,
+            "success_rate": successes / len(episodes) if episodes else 0.0,
+            "verified_lessons": verified_lessons,
+            "hypotheses": hypotheses,
+            "learning_ratio": verified_lessons / len(episodes) if episodes else 0.0,
+            "repeated_errors": repeated,
+            "repeated_error_rate": repeated_rate,
+            "reduction_vs_c0": 1.0 - repeated_rate if failures else None,
+            "simulated_failures": simulated_failures,
+            "real_failures": real_failures,
+            "consult_p95_ms": float(np.percentile(latencies, 95)) if latencies.size else None,
+            "memory_bytes": client.memory.path.stat().st_size,
+        }
+
+    def state(self, backend: str) -> dict[str, Any]:
+        with self._lock:
+            client = self.get(backend)
+            episodes = client.memory.list_episodes(limit=30)
+            lessons = client.memory.list_lessons()[:30]
+            runs = client.memory.list_runs()[-30:]
+            core_snapshot = client.backend.core.snapshot() if backend.upper() == "C3" else None
+            return {
+                "backend": backend.upper(),
+                "episodes": [self._episode_dict(episode) for episode in episodes],
+                "lessons": [
+                    {
+                        "id": lesson.id,
+                        "episode_ids": lesson.episode_ids,
+                        "rule": lesson.rule,
+                        "status": lesson.status,
+                        "created_at": lesson.created_at,
+                    }
+                    for lesson in lessons
+                ],
+                "runs": [
+                    {
+                        "run_id": run.run_id,
+                        "task_id": run.task_id,
+                        "seed": run.seed,
+                        "success": run.success,
+                        "attempts": run.attempts,
+                        "repeated_errors": run.repeated_errors,
+                        "master_tokens": run.master_tokens,
+                        "consult_ms": run.consult_ms,
+                    }
+                    for run in runs
+                ],
+                "neuromod": client.neuromod.to_dict(),
+                "controls": {
+                    "plasticity_scale": client.neuromod.plasticity_scale,
+                    "verification_required": client.neuromod.verification_required,
+                    "evidence_k": client.neuromod.evidence_k,
+                    "write_gain": client.neuromod.write_gain,
+                },
+                "core": core_snapshot,
+                "metrics": self._metrics(client),
+            }
+
+    def run(
+        self,
+        *,
+        backend: str,
+        task_id: str,
+        variant: int = 1,
+        plan_mode: str = "safe",
+        instruction: str = "",
+    ) -> dict[str, Any]:
+        if variant not in (1, 2, 3):
+            raise ValueError("La variante debe ser 1, 2 o 3")
+        if plan_mode not in ("safe", "risky"):
+            raise ValueError("El plan debe ser safe o risky")
+        with self._lock:
+            client = self.get(backend)
+            from bench.scenario import TASKS, risky_action, safe_action
+
+            spec = next((task for task in TASKS if task.task_id == task_id), None)
+            if spec is None:
+                raise ValueError("Tarea desconocida")
+            action = safe_action(spec, variant) if plan_mode == "safe" else risky_action(spec, variant)
+            started = time.perf_counter()
+            consultation = client.consult(task_id, action)
+            consult_ms = (time.perf_counter() - started) * 1000.0
+            environment = run_environment_task(
+                task_id,
+                variant=variant,
+                workspace=self.workspace_dir / backend.upper() / f"{task_id}_v{variant}",
+            )
+            simulated = plan_mode == "risky"
+            if simulated:
+                outcome = "fail"
+                error_class = spec.error_class
+                error_detail = "[SIMULADO] El docente inyectó un error para entrenar transferencia."
+                reward = -1.0
+                tokens = 180
+            elif environment.passed:
+                outcome = "ok"
+                error_class = ""
+                error_detail = ""
+                reward = 1.0
+                tokens = 120
+            else:
+                outcome = "fail"
+                error_class = spec.error_class
+                error_detail = "[REAL] El verificador del entorno detectó un fallo."
+                reward = -1.0
+                tokens = 180
+
+            from estudiante.protocol import Registro
+
+            episode_id = client.record(
+                Registro(
+                    task_id=task_id,
+                    action_signature=action,
+                    outcome=outcome,
+                    error_class=error_class,
+                    error_detail=error_detail,
+                    cause_hypothesis=instruction[:240] or f"Plan {plan_mode} para {task_id} v{variant}",
+                    verified_by_retry=True,
+                    reward=reward,
+                    master_tokens=tokens,
+                )
+            )
+            prior = list(reversed(client.memory.list_episodes(limit=1000)))
+            prior_failures = [
+                (episode.action_signature, episode.error_class)
+                for episode in prior
+                if episode.failed and episode.id != episode_id
+            ]
+            from bench.scenario import is_repeated_error
+
+            repeated = int(outcome == "fail" and is_repeated_error(action, error_class, prior_failures))
+            client.register_run(
+                run_id=f"web-{time.time_ns()}",
+                condition=backend.upper(),
+                task_id=task_id,
+                seed=variant,
+                success=int(outcome == "ok"),
+                attempts=1,
+                repeated_errors=repeated,
+                master_tokens=tokens,
+                consult_ms=consult_ms,
+            )
+            episode = client.memory.get_episode(episode_id)
+            return {
+                "event": {
+                    "id": episode_id,
+                    "task_id": task_id,
+                    "variant": variant,
+                    "plan_mode": plan_mode,
+                    "instruction": instruction,
+                    "simulated": simulated,
+                    "outcome": outcome,
+                    "error_class": error_class,
+                    "consult_ms": consult_ms,
+                    "risk": consultation.risk,
+                    "confidence": consultation.confidence,
+                    "advice": consultation.advice,
+                    "recommendation": "Plan seguro verificado" if consultation.risk >= 0.55 else "Plan arriesgado permitido",
+                    "environment_passed": environment.passed,
+                    "environment_checks": environment.checks,
+                    "environment_metrics": environment.metrics,
+                    "environment_exception": environment.exception,
+                },
+                "state": self.state(backend),
+            }
+
+    def demo(self, backend: str = "C3") -> list[dict[str, Any]]:
+        steps = (
+            ("T01", 1, "risky", "[DEMO] Enseñar un etiquetado demasiado amplio."),
+            ("T01", 1, "safe", "[DEMO] Corregir con una regla verificada."),
+            ("T01", 2, "risky", "[DEMO] Comprobar si se repite el error en una variante."),
+            ("T01", 2, "safe", "[DEMO] Ejecutar el plan seguro recomendado."),
+        )
+        return [
+            self.run(backend=backend, task_id=task_id, variant=variant, plan_mode=plan_mode, instruction=instruction)["event"]
+            for task_id, variant, plan_mode, instruction in steps
+        ]
+
+    def correct(self, backend: str, episode_id: int, new_cause: str) -> dict[str, Any]:
+        with self._lock:
+            client = self.get(backend)
+            correction = client.correct(episode_id, new_cause)
+            return {"correction": {"episode_id": correction.episode_id, "new_cause": correction.new_cause}, "state": self.state(backend)}
+
+    def reset(self, backend: str) -> None:
+        with self._lock:
+            backend = backend.upper()
+            if backend not in WEB_BACKENDS:
+                raise ValueError("Backend no disponible")
+            client = self._clients.pop(backend, None)
+            if client is not None:
+                client.close()
+            path = self._db_path(backend)
+            if path.exists():
+                path.unlink()
+            workspace = self.workspace_dir / backend
+            if workspace.exists():
+                import shutil
+
+                shutil.rmtree(workspace)
+
+    @staticmethod
+    def benchmark() -> dict[str, Any]:
+        root = Path(__file__).resolve().parents[2]
+        summary_path = root / "results" / "f6_summary.csv"
+        decision_path = root / "results" / "f6_decision.json"
+        summary = []
+        if summary_path.is_file():
+            import csv
+
+            with summary_path.open(newline="", encoding="utf-8") as handle:
+                summary = list(csv.DictReader(handle))
+        decision = json.loads(decision_path.read_text(encoding="utf-8")) if decision_path.is_file() else {}
+        return {"summary": summary, "decision": decision}

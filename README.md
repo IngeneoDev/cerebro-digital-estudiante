@@ -20,6 +20,7 @@ make f2
 make f3
 make f5
 make bench
+make web
 ```
 
 `make env` regenera únicamente el benchmark de entorno. `make bench` ejecuta la
@@ -48,6 +49,18 @@ pendientes y están marcadas explícitamente.
 El informe final está en [`REPORT.md`](REPORT.md): C3 reduce los errores
 repetidos 88,9 % en v2 y 96,0 % en v3 frente a C2; C4 no es evaluable por fallo
 de calibración en una de las tres semillas.
+
+## Consola web
+
+`make web` abre una consola docente en `http://0.0.0.0:8000`. Permite pedir
+tareas T01–T10, elegir variante y plan, ejecutar el verificador real, inyectar
+errores docentes simulados, corregir causas y observar episodios, lecciones,
+neuromoduladores y métricas. C3 es el backend por defecto; C0–C2 se pueden
+elegir para comparar. La memoria SQLite se guarda en `data/web/` y C3 reconstruye
+su plasticidad desde los episodios verificados al reiniciar.
+
+La consola no conecta un LLM ni servicios externos. El parser de tareas es por
+palabras clave y los errores simulados quedan marcados explícitamente.
 
 ## Estructura
 

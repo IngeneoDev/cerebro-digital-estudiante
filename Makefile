@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 export PYTHONPATH := src
 
-.PHONY: check env bench f1 f2 f3 f5 f6 install clean
+.PHONY: check env bench f1 f2 f3 f5 f6 web install clean
 
 install:
 	python3 -m venv .venv
@@ -28,6 +28,9 @@ f6:
 	$(PYTHON) bench/analyze.py --output-dir results
 
 bench: f6
+
+web:
+	$(PYTHON) webapp.py
 
 env:
 	$(PYTHON) bench/environment_bench.py --output results/f0_environment.csv

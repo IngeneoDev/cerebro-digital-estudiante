@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Consola web del Estudiante para la vista previa y despliegue."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from flask import Flask, jsonify, render_template, request
+
+from estudiante.web_service import BrainService
+
+
+app = Flask(__name__, template_folder="templates", static_folder="static")
+service = BrainService(os.environ.get("ESTUDIANTE_WEB_ROOT", "data/web"))
+
+
+@app.get("/")
+def index():
+    return render_template("index.html")
+
+
+@app.get("/api/health")
+def health():
+    return jsonify({"status": "ok", "backend_default": "C3", "persistence": str(service.root)})
+
+
+@app.get("/api/state")
+def state():
+    backend = request.args.get("backend", "C3")
+    return jsonify(service.state(backend))
+
+
+@app.get("/api/benchmark")
+def benchmark():
+    return jsonify(service.benchmark())
+
+
+@app.post("/api/run")
+def run():
+    payload = request.get_json(silent=True) or {}
+    result = service.run(
+        backend=str(payload.get("backend", "C3")),
+        task_id=str(payload.get("task_id", "T01")),
+        variant=int(payload.get("variant", 1)),
+        plan_mode=str(payload.get("plan_mode", "safe")),
+        instruction=str(payload.get("instruction", "")),
+    )
+    return jsonify(result)
+
+
+@app.post("/api/demo")
+def demo():
+    payload = request.get_json(silent=True) or {}
+    events = service.demo(str(payload.get("backend", "C3")))
+    return jsonify({"events": events, "state": service.state(str(payload.get("backend", "C3")))})
+
+
+@app.post("/api/correct")
+def correct():
+    payload = request.get_json(silent=True) or {}
+    result = service.correct(
+        str(payload.get("backend", "C3")),
+        int(payload["episode_id"]),
+        str(payload.get("new_cause", "")).strip(),
+    )
+    return jsonify(result)
+
+
+@app.post("/api/reset")
+def reset():
+    payload = request.get_json(silent=True) or {}
+    backend = str(payload.get("backend", "C3"))
+    service.reset(backend)
+    return jsonify({"reset": backend, "state": service.state(backend)})
+
+
+@app.errorhandler(ValueError)
+def bad_request(error):
+    return jsonify({"error": str(error)}), 400
+
+
+@app.errorhandler(Exception)
+def server_error(error):
+    return jsonify({"error": f"{type(error).__name__}: {error}"}), 500
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "8000")), debug=False)
