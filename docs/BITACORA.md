@@ -27,3 +27,16 @@
 - Coste CPU por segundo simulado en la ejecución final: 2,476328 s (control), 3,347947 s (activación) y 3,241915–3,647179 s (silenciamientos). El muro por condición fue 5,644854–12,200427 s.
 - `make check`: 8 pruebas aprobadas en 8,48 s. `make bench`: 13 métricas de entorno.
 - Límite explícito: no se reprodujo el experimento completo de 30 pruebas ni la ventana original de 1000 ms; la coincidencia es cualitativa y acotada al subcircuito de 2 saltos. Las cifras están en `results/f1_shiu_*.csv` y `results/f1_verification.csv`.
+
+## F2 — Núcleo lite NumPy
+
+- Estado: completado.
+- Se implementó `encode.py` con hashing determinista de firma a 256 canales PN y normalización L2.
+- Se implementó `core_lite.py`: 2.000 KC, proyección dispersa PN→KC, código top-k, 16 MBON, 4 compartimentos DAN, depresión multiplicativa y recuperación exponencial hacia `w0`.
+- Configuración final: 8 KC activas por patrón, 16 PN por KC, `eta=0.6`, `tau_kc=20 ms`, `tau_rec=5000 ms` y temperatura logística 0,5.
+- `make check`: 15 pruebas aprobadas en 8,49 s. La primera ejecución tuvo un error de sintaxis en un nombre de test; se corrigió antes de medir.
+- `make f2` evaluó 5 semillas. La valencia inicial fue 0,5; tras castigar el patrón A bajó a 0,231475217; el patrón B permaneció exactamente en 0,5 con solapamiento KC=0.
+- Tras 25.000 ms sin refuerzo, la valencia de A se recuperó a 0,497978627. La curva intermedia fue 0,235729214 a 100 ms, 0,252409066 a 500 ms, 0,272400588 a 1000 ms y 0,391394248 a 5000 ms.
+- Latencia de consulta en 5 semillas: media 0,469919–0,506748 ms; p95 0,504773–0,563133 ms. Castigo: 1,026619–1,056841 ms.
+- El gráfico inicial usaba symlog y mostraba décadas negativas artificiales; se cambió a escala lineal y se regeneró.
+- Verificación: castigo negativo, recuperación neutral, patrón distinto no contaminado y códigos de prueba disjuntos; todos PASS en `results/f2_verification.csv`.
