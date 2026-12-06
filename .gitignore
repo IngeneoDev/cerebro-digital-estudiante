@@ -14,3 +14,5 @@ data/*
 !data/.gitkeep
 results/*.tmp
 *.log
+
+results/f6_db/

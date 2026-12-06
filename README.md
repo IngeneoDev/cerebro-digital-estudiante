@@ -5,7 +5,7 @@ Repositorio de construcción y evaluación del Estudiante v0 descrito en el docu
 
 ## Estado
 
-- Fase actual: **F5 completada; F6 — comparación C0–C4 y transferencia** pendiente de inicio.
+- Fase actual: **F7 completada; decisión: gana C3 (núcleo bio lite)**.
 - Solo CPU. No se instalan CUDA ni pesos de LLM.
 - Las métricas se generan con scripts reproducibles en `bench/` y se guardan en `results/`.
 
@@ -18,7 +18,13 @@ make bench
 make f1
 make f2
 make f3
+make f5
+make bench
 ```
+
+`make env` regenera únicamente el benchmark de entorno. `make bench` ejecuta la
+comparación C0–C4 con tres semillas y genera `results/f6_*.csv`,
+`results/f6_decision.json` y `results/f6_summary.png`.
 
 `make check` ejecuta los tests de entorno y del extractor FlyWire, incluido un
 smoke test de Brian2 con codegen C++ y una comprobación de Blender en modo sin
@@ -38,6 +44,10 @@ núcleo lite y C4 el spiking. La memoria SQLite no admite cuerpos de correo.
 `results/runs.csv` y `results/benchmark.sqlite`. Gmail es simulado; Blender corre
 headless con Cycles CPU sin denoise. Las muestras humanas de T01–T03 siguen
 pendientes y están marcadas explícitamente.
+
+El informe final está en [`REPORT.md`](REPORT.md): C3 reduce los errores
+repetidos 88,9 % en v2 y 96,0 % en v3 frente a C2; C4 no es evaluable por fallo
+de calibración en una de las tres semillas.
 
 ## Estructura
 

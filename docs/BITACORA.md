@@ -78,3 +78,23 @@
 - La primera suite tuvo 24/30: T06 falló por EGL en Eevee y T07 por un verificador que exigía cero vértices. Se cambió T06 a Cycles CPU sin denoise y T07 al criterio correcto >50 vértices.
 - Gmail no usa red ni credenciales; T01–T03 requieren muestras humanas pendientes y así quedan marcadas en los resultados.
 - `make check`: 34 pruebas aprobadas en 16,34 s. Artefactos: `results/runs.json`, `results/runs.csv`, `results/benchmark.sqlite`, `results/tasks/`.
+
+## F6 — Benchmark A/B C0–C4
+
+- Estado: completado.
+- Se implementó un maestro simulado con planes arriesgados y seguros para T01–T10; todas las v1 entrenan, v2/v3 evalúan transferencia y el orden de tareas varía por semilla.
+- Se miden éxito, intentos, errores repetidos, tokens estimados, latencia de consulta y tamaño SQLite durante 3 semillas.
+- `make bench` ejecuta `bench/run_bench.py` y `bench/analyze.py`; el antiguo benchmark de entorno queda como `make env`.
+- C3 obtuvo 1,000 de éxito, 1,100 intentos en v2 y 1,033 en v3; errores repetidos 1,000 y 0,333 por semilla. Frente a C2, la reducción fue 88,9 % y 96,0 %.
+- C3 tuvo p95 máximo de 3,715807 ms y cumplió la regla ≥20 % en las tres semillas.
+- C4 se calibró con la secuencia F3 y 21 repeticiones. Semillas 0 y 1 elegibles; semilla 2 falló porque la tasa pasó de 55,000 a 253,571 Hz tras el castigo.
+- En las semillas elegibles C4 mantuvo 10 errores repetidos y 2 intentos por tarea, con p95 de 318,714/312,941 ms; no mostró transferencia.
+- Artefactos finales: `results/f6_runs.csv`, `results/f6_c4_calibration.csv`, `results/f6_summary.csv`, `results/f6_decision.json`, `results/f6_config.json` y `results/f6_summary.png`.
+
+## F7 — Informe y decisión
+
+- Estado: completado.
+- Se escribió `REPORT.md` con diseño, tabla de métricas, regla de decisión, calibración C4, límites y próximo paso recomendado.
+- Decisión: **gana C3**; C4 queda **no evaluable** por calibración reproducible en solo 2/3 semillas.
+- `make check`: 37 pruebas aprobadas en 15,00 s.
+- Se eliminaron artefactos exploratorios `cycles_test.png` y `results/f5_fix/`; las bases F6 quedan ignoradas y se regeneran con `make bench`.

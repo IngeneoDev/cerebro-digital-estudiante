@@ -1,0 +1,27 @@
+{
+  "overall": "Gana C3",
+  "best_baseline": "C2",
+  "conditions": {
+    "C3": {
+      "status": "gana",
+      "best_baseline": "C2",
+      "reductions": {
+        "2": 0.8888888888888888,
+        "3": 0.96
+      },
+      "per_seed_pass": {
+        "0": true,
+        "1": true,
+        "2": true
+      },
+      "consult_p95_ms": 3.7158070477500003,
+      "latency_ok": true,
+      "n_seeds": 3
+    },
+    "C4": {
+      "status": "no evaluable",
+      "reason": "solo 2/3 semillas elegibles; C4 no supera la calibración reproducible",
+      "n_seeds": 2
+    }
+  }
+}

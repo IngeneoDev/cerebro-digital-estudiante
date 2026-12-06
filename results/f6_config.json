@@ -1,0 +1,17 @@
+{
+  "conditions": [
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "risk_threshold": 0.55,
+  "calibration_repeats": 21,
+  "scenario": "simulated_master_v1"
+}
