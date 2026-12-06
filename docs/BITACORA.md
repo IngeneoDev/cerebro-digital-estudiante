@@ -40,3 +40,19 @@
 - Latencia de consulta en 5 semillas: media 0,469919–0,506748 ms; p95 0,504773–0,563133 ms. Castigo: 1,026619–1,056841 ms.
 - El gráfico inicial usaba symlog y mostraba décadas negativas artificiales; se cambió a escala lineal y se regeneró.
 - Verificación: castigo negativo, recuperación neutral, patrón distinto no contaminado y códigos de prueba disjuntos; todos PASS en `results/f2_verification.csv`.
+
+## F3 — Subcircuito spiking FlyWire
+
+- Estado: completado.
+- Se verificó `flyconnectome/flywire_annotations` y se usó la etiqueta v1.1.0 (commit `df6bb13`), documentada como basada en FlyWire 630; no se mezclaron las anotaciones actuales 783.
+- Conteos anotados: 5.177 KC (2.580 izquierdas y 2.597 derechas), 97 MBON y 326 DAN. Las PN directas a KC son 319 neuronas `ALPN` con 27.845 aristas; no hay aristas directas desde la clase `olfactory`.
+- Selección por conectividad real: 319 PN, 5.177 KC, 96 MBON y 323 DAN; subcircuito inducido de 5.915 neuronas y 537.020 sinapsis. Los componentes conectados DAN→MBON produjeron 2 compartimentos.
+- Se implementó `fb_subcircuit.py` y tests sintéticos de selección y compartimentos.
+- Se implementó `core_spiking.py` con Brian2 Cython runtime, `PoissonGroup` de PN, LIF, traza KC de 20 ms, DAN de 100 ms, depresión `w -= eta*dan*kc_trace*w` y recuperación `dw/dt=(w0-w)/5000ms`.
+- La primera red con toda la recurrencia no redujo A y añadió ruido. La alternativa fue conservar solo la vía canónica PN→KC, KC→MBON, DAN→MBON y feedback MBON→DAN; el subcircuito completo queda disponible para inspección.
+- La calibración logística falló dos veces por pendiente extrema. Se documentó el bloqueo y se propuso regularización fuerte `C=0.001` más anclaje de la tasa basal a valencia 0,5; la alternativa pasó.
+- Benchmark final: 200 ms, 21 repeticiones por condición. A basal 31,904762 Hz; tras castigo DAN 0, 0 Hz; tras recuperación, 22,380952 Hz. B (soporte PN disjunto) pasó de 69,761905 a 59,047619 Hz.
+- Valencia final: A inicial 0,5; A castigado 0,123541533; A recuperado 0,357812955; B antes 0,910914722 y después 0,841159041 (Δ0,070756, dentro del límite de no contaminación).
+- Latencia: primera consulta 4,855254 s por compilación; p95 cálida 328,158373 ms, dentro del presupuesto de 2 s.
+- `make check`: 19 pruebas aprobadas en 13,16 s. `make f3`: las cinco verificaciones PASAN.
+- Los resultados completos están en `results/f3_samples.csv`, `results/f3_subcircuit.csv`, `results/f3_spiking.csv`, `results/f3_verification.csv` y `results/f3_spiking.png`.

@@ -57,6 +57,14 @@ def test_load_ids_and_extract_two_hop_subgraph(tmp_path):
     )
 
 
+def test_zero_hops_returns_only_induced_seed_subgraph(tmp_path):
+    completeness, connectivity = make_fixture(tmp_path)
+    subgraph = extract_subgraph(completeness, connectivity, [101, 103], hops=0)
+    assert subgraph.flywire_ids.tolist() == [101, 103]
+    assert subgraph.n_neurons == 2
+    assert subgraph.n_synapses == 0
+
+
 def test_missing_seed_is_rejected(tmp_path):
     completeness, connectivity = make_fixture(tmp_path)
     with pytest.raises(ValueError, match="ausentes"):

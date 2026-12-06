@@ -60,8 +60,8 @@ def extract_subgraph(
     cuyos dos extremos pertenecen al subcircuito.
     """
 
-    if hops < 1:
-        raise ValueError("hops debe ser >= 1")
+    if hops < 0:
+        raise ValueError("hops debe ser >= 0")
     if batch_size < 1:
         raise ValueError("batch_size debe ser >= 1")
 

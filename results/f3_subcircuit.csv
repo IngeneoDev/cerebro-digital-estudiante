@@ -1,0 +1,13 @@
+metric,value
+pn,319
+kc,5177
+mbon,96
+dan,323
+compartments,2
+neurons,5915
+synapses,537020
+chosen_compartment,0
+completeness_sha256,e6b71e17671a9bdb05f55e4bc6774640a1418cb7a05125e0fc994ad40f9bfdfb
+connectivity_sha256,94db8c650533bc36ffa3223f2e62325d5648b8d6bd31c3a4e1c804628c7557b3
+annotations_sha256,55c99c61eecf8db6cc36f1a684b35e4c4208afbab02197d753ccc8dc2a6e2e76
+annotations_release,v1.1.0 (FlyWire 630)

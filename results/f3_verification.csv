@@ -1,0 +1,6 @@
+check,passed
+initial_neutral,1
+punishment_reduces_valence,1
+recovery_neutral,1
+other_not_contaminated,1
+warm_query_p95_under_2s,1

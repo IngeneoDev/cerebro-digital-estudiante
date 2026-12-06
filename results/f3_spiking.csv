@@ -1,0 +1,2 @@
+chosen_compartment,duration_ms,repeats,baseline_A_hz,punished_A_hz,recovered_A_hz,baseline_B_hz,punished_B_hz,initial_valence,punished_valence,recovered_valence,other_before_valence,other_after_valence,warm_query_p95_ms,first_query_wall_ms
+0,200.0,21,31.904761905,0.000000000,22.380952381,69.761904762,59.047619048,0.500000000,0.123541533,0.357812955,0.910914722,0.841159041,328.158373394,4855.253907001

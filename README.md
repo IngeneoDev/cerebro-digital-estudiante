@@ -5,7 +5,7 @@ Repositorio de construcción y evaluación del Estudiante v0 descrito en el docu
 
 ## Estado
 
-- Fase actual: **F2 completada; F3 — núcleo spiking Brian2** pendiente de inicio.
+- Fase actual: **F3 completada; F4 — memoria, protocolo y baselines** pendiente de inicio.
 - Solo CPU. No se instalan CUDA ni pesos de LLM.
 - Las métricas se generan con scripts reproducibles en `bench/` y se guardan en `results/`.
 
@@ -17,6 +17,7 @@ make check
 make bench
 make f1
 make f2
+make f3
 ```
 
 `make check` ejecuta los tests de entorno y del extractor FlyWire, incluido un
@@ -26,6 +27,8 @@ subcircuito inducido de dos saltos alrededor de las 21 neuronas azucareras y MN9
 El modelo completo no se materializa por memoria; el alcance reducido y las
 métricas quedan declarados en `results/f1_shiu_*.csv`. `make f2` mide castigo,
 recuperación y no contaminación del núcleo lite, y genera `results/f2_lite.png`.
+`make f3` construye el subcircuito FlyWire, elige empíricamente el compartimento
+DAN y verifica el núcleo spiking; genera `results/f3_spiking.png`.
 
 ## Estructura
 
