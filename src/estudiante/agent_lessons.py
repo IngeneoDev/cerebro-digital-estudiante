@@ -30,4 +30,16 @@ AGENT_LESSONS: list[dict[str, Any]] = [
         "fix": "Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
         "tags": ("render", "docker", "debian13", "apt", "dependency"),
     },
+    {
+        "id": "render-t12-cpu-timeout-2026-12",
+        "title": "T12 superó el tiempo de render en la CPU de Render",
+        "tool": "blender.cr7",
+        "op": "build_footballer",
+        "command": "blender -b --factory-startup --python blender_task.py",
+        "error_class": "command_timeout",
+        "error_detail": "[AGENTE_REAL] Blender superó el tiempo límite de 180 s con 48 samples.",
+        "cause": "La CPU gratuita de Render no completó 48 samples de Cycles dentro de 180 s.",
+        "fix": "Reducir T12 a 16 samples; render local verificado en 10,71 s con paleta 0,8503 y 12/12 checks.",
+        "tags": ("render", "blender", "headless", "clone3d", "football", "cpu", "timeout"),
+    },
 ]

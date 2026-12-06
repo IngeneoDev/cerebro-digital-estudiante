@@ -124,9 +124,9 @@ def test_agent_lessons_sync_is_idempotent(tmp_path):
     try:
         first = service.sync_agent_lessons("C3")
         second = service.sync_agent_lessons("C3")
-        assert first["added"] == 2
+        assert first["added"] == 3
         assert second["added"] == 0
-        assert first["state"]["metrics"]["episodes"] == 4
+        assert first["state"]["metrics"]["episodes"] == 6
         assert any(step["source"] == "agente" for step in first["state"]["trace"])
     finally:
         service.close()

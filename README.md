@@ -71,10 +71,11 @@ reales se clasifican (`playwright_not_installed`, `chromium_not_installed`,
 intento con el mismo entorno consulta esa memoria. Todas las tareas dejan un
 archivo descargable, incluido un resumen sin cuerpos de correo para T01.
 
-La sincronización automática enseña además dos incidentes reales del agente en
-Render —extracción de Blender sin `xz-utils` y paquetes nativos incorrectos en
-Debian 13— junto con sus correcciones verificadas. Es idempotente y también se
-puede ejecutar con **Sincronizar lecciones reales del agente**.
+La sincronización automática enseña además tres incidentes reales del agente en
+Render —extracción de Blender sin `xz-utils`, paquetes nativos incorrectos en
+Debian 13 y timeout de T12 con 48 samples— junto con sus correcciones
+verificadas. Es idempotente y también se puede ejecutar con **Sincronizar
+lecciones reales del agente**.
 
 La ruta `/brain3d` muestra una representación 3D macroscópica e interactiva del
 cerebro funcional: PN, KC, MBON, DAN y anillos de memoria. Se puede girar,

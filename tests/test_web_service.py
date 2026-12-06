@@ -119,7 +119,7 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     assert job["event"]["instruction"] == "Prompt solo desde la web"
     synced = client.post("/api/agent/sync", json={"backend": "C3"})
     assert synced.status_code == 200
-    assert synced.get_json()["added"] == 2
+    assert synced.get_json()["added"] == 3
     assert client.post("/api/agent/sync", json={"backend": "C3"}).get_json()["added"] == 0
     assert client.get("/api/sync?backend=C3").get_json()["trace"]
     webapp.service.close()

@@ -304,3 +304,6 @@
 - Reducidos los samples de T12 a 16. Render local: 10,71 s, 91 objetos,
   18 materiales, paleta 0,8503 y 12/12 comprobaciones; la calidad visual se
   mantuvo y el PNG sigue siendo 640×720.
+- Añadido el timeout real de T12 como tercera lección permanente del agente.
+  La sincronización idempotente lo recupera tras un redeploy aunque el disco
+  efímero de Render se reinicie.
