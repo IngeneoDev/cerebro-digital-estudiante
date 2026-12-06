@@ -12,3 +12,18 @@
 - El tercer intento falló solo dentro de pytest porque el subproceso heredaba un entorno vacío y `g++` no encontraba `cc1plus`; el test ahora hereda `os.environ` y expone stdout/stderr en caso de error.
 - Resultado final del smoke test Brian2: una red de 1 ms simulados produjo 1 espiga; compilación y ejecución standalone tomaron 4.987232 s de pared.
 - Todas las cifras anteriores salen de `bench/environment_bench.py`, `src/estudiante/brian2_smoke.py` y la salida reproducible de `make check`.
+
+## F1 — Reproducción cualitativa del modelo de Shiu
+
+- Estado: completado con alcance reducido declarado.
+- Se verificaron y clonaron los repositorios `philshiu/Drosophila_brain_model` (HEAD `91bdd1e7dcf193f3e7ca5a8933497fcef63b7960`) y `rmorey/drosophila_brain_model` (HEAD `3d41094a71ad11eb44f77492fdafdc2ef9e94b9b`).
+- El dataset 630 contiene 127.400 neuronas y 14.687.178 sinapsis; los índices presinápticos y postsinápticos cubren 0–127.399.
+- La carga completa del parquet con pandas fue killed por memoria. Se sustituyó por lectura por lotes con PyArrow; no se repitió la carga completa.
+- Se implementó `src/estudiante/flywire.py` para extraer un subcircuito inducido bidireccional de N saltos y se añadieron tests con grafo sintético.
+- El subcircuito de 2 saltos alrededor de las 21 neuronas azucareras del notebook y MN9 contiene 19.165 neuronas y 2.075.068 aristas.
+- Se implementó `bench/f1_shiu.py` con las ecuaciones, constantes, pesos y procedimiento de activación/silenciamiento originales; usa Brian2 `cpp_standalone` en CPU.
+- Reproducción ejecutada con 200 ms simulados, una prueba por condición y semilla 0. Control: 0 espigas. Activación: 153,571429 Hz media en neuronas azucareras y 90 Hz en MN9.
+- Silenciamiento individual de las 3 neuronas más activas, como en el notebook: MN9 quedó en 80, 75 y 110 Hz; al menos una (75 Hz) redujo la respuesta respecto de la activación (90 Hz).
+- Coste CPU por segundo simulado en la ejecución final: 2,476328 s (control), 3,347947 s (activación) y 3,241915–3,647179 s (silenciamientos). El muro por condición fue 5,644854–12,200427 s.
+- `make check`: 8 pruebas aprobadas en 8,48 s. `make bench`: 13 métricas de entorno.
+- Límite explícito: no se reprodujo el experimento completo de 30 pruebas ni la ventana original de 1000 ms; la coincidencia es cualitativa y acotada al subcircuito de 2 saltos. Las cifras están en `results/f1_shiu_*.csv` y `results/f1_verification.csv`.

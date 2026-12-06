@@ -5,7 +5,7 @@ Repositorio de construcción y evaluación del Estudiante v0 descrito en el docu
 
 ## Estado
 
-- Fase actual: **F0 — entorno y repositorio**.
+- Fase actual: **F1 completada; F2 — núcleo lite NumPy** pendiente de inicio.
 - Solo CPU. No se instalan CUDA ni pesos de LLM.
 - Las métricas se generan con scripts reproducibles en `bench/` y se guardan en `results/`.
 
@@ -15,10 +15,15 @@ Repositorio de construcción y evaluación del Estudiante v0 descrito en el docu
 make install
 make check
 make bench
+make f1
 ```
 
-`make check` ejecuta los tests de entorno, incluido un smoke test de Brian2 con
-codegen C++ y una comprobación de Blender en modo sin interfaz.
+`make check` ejecuta los tests de entorno y del extractor FlyWire, incluido un
+smoke test de Brian2 con codegen C++ y una comprobación de Blender en modo sin
+interfaz. `make f1` reproduce el ejemplo de activación de Shiu sobre el
+subcircuito inducido de dos saltos alrededor de las 21 neuronas azucareras y MN9.
+El modelo completo no se materializa por memoria; el alcance reducido y las
+métricas quedan declarados en `results/f1_shiu_*.csv`.
 
 ## Estructura
 

@@ -12,7 +12,11 @@ import time
 from pathlib import Path
 
 import brian2
+import joblib
+import matplotlib
 import numpy
+import pandas
+import pyarrow
 import pytest
 import sklearn
 
@@ -40,6 +44,10 @@ def main() -> None:
         ("scikit_learn", sklearn.__version__, ""),
         ("pytest", pytest.__version__, ""),
         ("brian2", brian2.__version__, ""),
+        ("pandas", pandas.__version__, ""),
+        ("pyarrow", pyarrow.__version__, ""),
+        ("joblib", joblib.__version__, ""),
+        ("matplotlib", matplotlib.__version__, ""),
         ("gxx", gpp or "missing", ""),
         ("blender_headless_seconds", f"{blender_seconds:.9f}", blender_out.replace("\n", " | ")),
     ]

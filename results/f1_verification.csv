@@ -1,0 +1,7 @@
+check,observed,reference,passed
+activation_increases_sugar_rate,153.571428571,0.000000000,1
+activation_increases_mn9_rate,90.000000000,0.000000000,1
+silencing_any_top3_sugar_reduces_mn9_rate,75.000000000,90.000000000,1
+silenced_top1_mn9_hz,80.000000000,720575940629176663,
+silenced_top2_mn9_hz,75.000000000,720575940638202345,
+silenced_top3_mn9_hz,110.000000000,720575940630233916,

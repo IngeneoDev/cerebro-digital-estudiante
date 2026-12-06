@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 export PYTHONPATH := src
 
-.PHONY: check bench install clean
+.PHONY: check bench f1 install clean
 
 install:
 	python3 -m venv .venv
@@ -10,6 +10,9 @@ install:
 
 check:
 	$(PYTHON) -m pytest -q
+
+f1:
+	$(PYTHON) bench/f1_shiu.py --condition all --output-dir results
 
 bench:
 	$(PYTHON) bench/environment_bench.py --output results/f0_environment.csv
