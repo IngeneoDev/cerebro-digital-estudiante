@@ -249,9 +249,9 @@ class BrainService:
                 _, risky = self._action("T11", variant, "risky")
                 _, safe = self._action("T11", variant, "safe")
                 features = risky.feature_vector()
-                neutral_risks.append(neutral.valence(features))
-                learned_risks.append(core.valence(features))
-                safe_risks.append(core.valence(safe.feature_vector()))
+                neutral_risks.append(1.0 - neutral.valence(features))
+                learned_risks.append(1.0 - core.valence(features))
+                safe_risks.append(1.0 - core.valence(safe.feature_vector()))
                 codes.append({"variant": variant, "active_kc": core.active_kc(features).tolist()})
             changed = np.abs(core.mbon_weights - neutral.mbon_weights) > 1e-12
             episodes = []
@@ -259,7 +259,7 @@ class BrainService:
                 active = core.active_kc(episode.features).tolist()
                 episodes.append({
                     **self._episode_dict(episode),
-                    "current_risk": core.valence(episode.features),
+                    "current_risk": 1.0 - core.valence(episode.features),
                     "active_kc": active,
                     "feature_indices": [int(index) for index in np.flatnonzero(episode.features)],
                 })

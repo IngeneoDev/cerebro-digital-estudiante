@@ -41,3 +41,20 @@ def test_cortical_model_disclaims_biology_and_grows_only_with_evidence(tmp_path)
         assert len(preview["active_kc"]) == 8
     finally:
         service.close()
+
+
+def test_thor_evidence_uses_risk_not_raw_valence(tmp_path):
+    from estudiante.protocol import Registro
+    from estudiante.web_service import BrainService
+
+    service = BrainService(tmp_path)
+    try:
+        spec, action = service._action("T11", 2, "risky")
+        service.get("C3").record(Registro(task_id="T11", action_signature=action, outcome="fail", error_class=spec.error_class, verified_by_retry=True, reward=-1.0))
+        evidence = service.thor_evidence("C3")
+        preview = service.preview(backend="C3", task_id="T11", variant=2, plan_mode="risky")
+        assert evidence["changed_synapses"] > 0
+        assert evidence["learned_risks"][1] == preview["risk"]
+        assert evidence["learned_mean_risk"] > evidence["neutral_mean_risk"]
+    finally:
+        service.close()
