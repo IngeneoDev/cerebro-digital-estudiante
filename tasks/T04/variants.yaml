@@ -1,0 +1,10 @@
+variants:
+  - variant: 1
+    n: 4
+    spacing: 2.5
+  - variant: 2
+    n: 5
+    spacing: 2.0
+  - variant: 3
+    n: 6
+    spacing: 1.8

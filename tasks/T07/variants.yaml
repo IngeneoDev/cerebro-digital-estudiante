@@ -1,0 +1,13 @@
+variants:
+  - variant: 1
+    width: 0.15
+    segments: 1
+    levels: 1
+  - variant: 2
+    width: 0.20
+    segments: 2
+    levels: 2
+  - variant: 3
+    width: 0.25
+    segments: 3
+    levels: 2

@@ -1,0 +1,10 @@
+variants:
+  - variant: 1
+    seed: 1
+    n_messages: 260
+  - variant: 2
+    seed: 2
+    n_messages: 260
+  - variant: 3
+    seed: 3
+    n_messages: 260

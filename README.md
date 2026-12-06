@@ -5,7 +5,7 @@ Repositorio de construcción y evaluación del Estudiante v0 descrito en el docu
 
 ## Estado
 
-- Fase actual: **F4 completada; F5 — entornos y verificadores** pendiente de inicio.
+- Fase actual: **F5 completada; F6 — comparación C0–C4 y transferencia** pendiente de inicio.
 - Solo CPU. No se instalan CUDA ni pesos de LLM.
 - Las métricas se generan con scripts reproducibles en `bench/` y se guardan en `results/`.
 
@@ -33,6 +33,11 @@ DAN y verifica el núcleo spiking; genera `results/f3_spiking.png`.
 La API común está en `estudiante.api.Estudiante`: `consult`, `record`, `ask` y
 `correct`. El backend se elige con `C0`–`C4`; C1/C2 son las líneas base, C3 el
 núcleo lite y C4 el spiking. La memoria SQLite no admite cuerpos de correo.
+
+`make f5` ejecuta T01–T10 con tres variantes y guarda `results/runs.json`,
+`results/runs.csv` y `results/benchmark.sqlite`. Gmail es simulado; Blender corre
+headless con Cycles CPU sin denoise. Las muestras humanas de T01–T03 siguen
+pendientes y están marcadas explícitamente.
 
 ## Estructura
 

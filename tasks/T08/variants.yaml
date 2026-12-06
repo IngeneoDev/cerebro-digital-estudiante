@@ -1,0 +1,7 @@
+variants:
+  - variant: 1
+    files: ["2026-01-15_report.pdf", "2026-01-20_invoice.pdf", "2026-02-02_photo.jpg", "2026-02-10_notes.txt"]
+  - variant: 2
+    files: ["2025-12-31_a.csv", "2026-03-01_b.csv", "2026-03-02_c.png", "2026-03-03_d.png"]
+  - variant: 3
+    files: ["2026-04-01_x.docx", "2026-04-02_y.docx", "2026-05-01_z.mp3", "2026-05-02_w.mp3"]

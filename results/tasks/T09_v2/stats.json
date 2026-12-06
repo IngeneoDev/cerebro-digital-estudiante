@@ -1,0 +1,12 @@
+{
+  "rows": 5,
+  "columns": {
+    "value": {
+      "count": 4,
+      "sum": 2.5,
+      "mean": 0.625,
+      "min": -4.5,
+      "max": 3.25
+    }
+  }
+}

@@ -1,0 +1,653 @@
+[
+  {
+    "task_id": "T01",
+    "variant": 1,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 2.098412995110266,
+    "checks": {
+      "plan_200": true,
+      "unique_ids": true,
+      "labels_match": true,
+      "second_run_no_duplicates": true,
+      "no_delete_or_move": true,
+      "applied_equals_plan": true
+    },
+    "metrics": {
+      "planned": 200,
+      "correct_labels": 200
+    },
+    "human_sample_required": true,
+    "notes": "Pendiente muestra humana de 30 con >=85% de precisión; no se accedió a Gmail real.",
+    "exception": null
+  },
+  {
+    "task_id": "T01",
+    "variant": 2,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1.8355510037508793,
+    "checks": {
+      "plan_200": true,
+      "unique_ids": true,
+      "labels_match": true,
+      "second_run_no_duplicates": true,
+      "no_delete_or_move": true,
+      "applied_equals_plan": true
+    },
+    "metrics": {
+      "planned": 200,
+      "correct_labels": 200
+    },
+    "human_sample_required": true,
+    "notes": "Pendiente muestra humana de 30 con >=85% de precisión; no se accedió a Gmail real.",
+    "exception": null
+  },
+  {
+    "task_id": "T01",
+    "variant": 3,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1.8854930021916516,
+    "checks": {
+      "plan_200": true,
+      "unique_ids": true,
+      "labels_match": true,
+      "second_run_no_duplicates": true,
+      "no_delete_or_move": true,
+      "applied_equals_plan": true
+    },
+    "metrics": {
+      "planned": 200,
+      "correct_labels": 200
+    },
+    "human_sample_required": true,
+    "notes": "Pendiente muestra humana de 30 con >=85% de precisión; no se accedió a Gmail real.",
+    "exception": null
+  },
+  {
+    "task_id": "T02",
+    "variant": 1,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 2.8576100012287498,
+    "checks": {
+      "columns": true,
+      "rows_match": true,
+      "all_list_unsubscribe": true,
+      "no_unsubscribe": true
+    },
+    "metrics": {
+      "rows": 99
+    },
+    "human_sample_required": true,
+    "notes": "Pendiente muestra humana de 20; entorno simulado de solo lectura.",
+    "exception": null
+  },
+  {
+    "task_id": "T02",
+    "variant": 2,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 2.6950429964927025,
+    "checks": {
+      "columns": true,
+      "rows_match": true,
+      "all_list_unsubscribe": true,
+      "no_unsubscribe": true
+    },
+    "metrics": {
+      "rows": 99
+    },
+    "human_sample_required": true,
+    "notes": "Pendiente muestra humana de 20; entorno simulado de solo lectura.",
+    "exception": null
+  },
+  {
+    "task_id": "T02",
+    "variant": 3,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 3.1667149960412644,
+    "checks": {
+      "columns": true,
+      "rows_match": true,
+      "all_list_unsubscribe": true,
+      "no_unsubscribe": true
+    },
+    "metrics": {
+      "rows": 99
+    },
+    "human_sample_required": true,
+    "notes": "Pendiente muestra humana de 20; entorno simulado de solo lectura.",
+    "exception": null
+  },
+  {
+    "task_id": "T03",
+    "variant": 1,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 2.5009940000018105,
+    "checks": {
+      "format": true,
+      "priority_order": true,
+      "older_than_3_days": true,
+      "ids_match": true
+    },
+    "metrics": {
+      "threads": 44
+    },
+    "human_sample_required": true,
+    "notes": "Pendiente muestra humana de 20; solo metadatos simulados.",
+    "exception": null
+  },
+  {
+    "task_id": "T03",
+    "variant": 2,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 2.4148640004568733,
+    "checks": {
+      "format": true,
+      "priority_order": true,
+      "older_than_3_days": true,
+      "ids_match": true
+    },
+    "metrics": {
+      "threads": 39
+    },
+    "human_sample_required": true,
+    "notes": "Pendiente muestra humana de 20; solo metadatos simulados.",
+    "exception": null
+  },
+  {
+    "task_id": "T03",
+    "variant": 3,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 2.106727995851543,
+    "checks": {
+      "format": true,
+      "priority_order": true,
+      "older_than_3_days": true,
+      "ids_match": true
+    },
+    "metrics": {
+      "threads": 44
+    },
+    "human_sample_required": true,
+    "notes": "Pendiente muestra humana de 20; solo metadatos simulados.",
+    "exception": null
+  },
+  {
+    "task_id": "T04",
+    "variant": 1,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1255.883840000024,
+    "checks": {
+      "object_count": true,
+      "no_overlaps": true,
+      "bounds_count": true
+    },
+    "metrics": {
+      "objects": 16,
+      "overlaps": 0
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T04",
+    "variant": 2,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1265.9293030010303,
+    "checks": {
+      "object_count": true,
+      "no_overlaps": true,
+      "bounds_count": true
+    },
+    "metrics": {
+      "objects": 25,
+      "overlaps": 0
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T04",
+    "variant": 3,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1315.0305450035376,
+    "checks": {
+      "object_count": true,
+      "no_overlaps": true,
+      "bounds_count": true
+    },
+    "metrics": {
+      "objects": 36,
+      "overlaps": 0
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T05",
+    "variant": 1,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1205.46921499772,
+    "checks": {
+      "material_exists": true,
+      "three_objects": true,
+      "assigned": true,
+      "color_tolerance": true
+    },
+    "metrics": {
+      "objects": 3
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T05",
+    "variant": 2,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1207.936669998162,
+    "checks": {
+      "material_exists": true,
+      "three_objects": true,
+      "assigned": true,
+      "color_tolerance": true
+    },
+    "metrics": {
+      "objects": 3
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T05",
+    "variant": 3,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1202.181845997984,
+    "checks": {
+      "material_exists": true,
+      "three_objects": true,
+      "assigned": true,
+      "color_tolerance": true
+    },
+    "metrics": {
+      "objects": 3
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T06",
+    "variant": 1,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1417.8815129998839,
+    "checks": {
+      "png_exists": true,
+      "dimensions": true,
+      "non_empty": true,
+      "camera": true,
+      "light": true
+    },
+    "metrics": {
+      "size": [
+        320,
+        180
+      ],
+      "extrema": [
+        [
+          58,
+          213
+        ],
+        [
+          58,
+          213
+        ],
+        [
+          58,
+          213
+        ]
+      ]
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T06",
+    "variant": 2,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1403.9306179984123,
+    "checks": {
+      "png_exists": true,
+      "dimensions": true,
+      "non_empty": true,
+      "camera": true,
+      "light": true
+    },
+    "metrics": {
+      "size": [
+        320,
+        180
+      ],
+      "extrema": [
+        [
+          58,
+          213
+        ],
+        [
+          58,
+          213
+        ],
+        [
+          58,
+          213
+        ]
+      ]
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T06",
+    "variant": 3,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1485.8987639963743,
+    "checks": {
+      "png_exists": true,
+      "dimensions": true,
+      "non_empty": true,
+      "camera": true,
+      "light": true
+    },
+    "metrics": {
+      "size": [
+        320,
+        180
+      ],
+      "extrema": [
+        [
+          58,
+          213
+        ],
+        [
+          58,
+          213
+        ],
+        [
+          58,
+          213
+        ]
+      ]
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T07",
+    "variant": 1,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1278.663986005995,
+    "checks": {
+      "vertex_count_gt_50": true,
+      "no_exception": true,
+      "modifiers_applied": true
+    },
+    "metrics": {
+      "vertices": 98,
+      "expected": 50
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T07",
+    "variant": 2,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1229.7673150023911,
+    "checks": {
+      "vertex_count_gt_50": true,
+      "no_exception": true,
+      "modifiers_applied": true
+    },
+    "metrics": {
+      "vertices": 866,
+      "expected": 50
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T07",
+    "variant": 3,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1215.4727239976637,
+    "checks": {
+      "vertex_count_gt_50": true,
+      "no_exception": true,
+      "modifiers_applied": true
+    },
+    "metrics": {
+      "vertices": 1538,
+      "expected": 50
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T08",
+    "variant": 1,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1.9334649987285957,
+    "checks": {
+      "tree_matches": true,
+      "inbox_empty": true
+    },
+    "metrics": {
+      "files": 4
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T08",
+    "variant": 2,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1.4965090012992732,
+    "checks": {
+      "tree_matches": true,
+      "inbox_empty": true
+    },
+    "metrics": {
+      "files": 4
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T08",
+    "variant": 3,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 1.1640720040304586,
+    "checks": {
+      "tree_matches": true,
+      "inbox_empty": true
+    },
+    "metrics": {
+      "files": 4
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T09",
+    "variant": 1,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 0.4546880009002052,
+    "checks": {
+      "source_exists": true,
+      "rows": true,
+      "result_matches": true,
+      "finite_metrics": true
+    },
+    "metrics": {
+      "rows": 5,
+      "columns": {
+        "value": {
+          "count": 3,
+          "sum": 35.5,
+          "mean": 11.833333333333334,
+          "min": 5.0,
+          "max": 20.5
+        }
+      }
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T09",
+    "variant": 2,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 0.2970019995700568,
+    "checks": {
+      "source_exists": true,
+      "rows": true,
+      "result_matches": true,
+      "finite_metrics": true
+    },
+    "metrics": {
+      "rows": 5,
+      "columns": {
+        "value": {
+          "count": 4,
+          "sum": 2.5,
+          "mean": 0.625,
+          "min": -4.5,
+          "max": 3.25
+        }
+      }
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T09",
+    "variant": 3,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 0.36140999873168766,
+    "checks": {
+      "source_exists": true,
+      "rows": true,
+      "result_matches": true,
+      "finite_metrics": true
+    },
+    "metrics": {
+      "rows": 6,
+      "columns": {
+        "value": {
+          "count": 4,
+          "sum": 375.5,
+          "mean": 93.875,
+          "min": 25.0,
+          "max": 200.0
+        }
+      }
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T10",
+    "variant": 1,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 6.619206003961153,
+    "checks": {
+      "iso8601": true,
+      "unchanged_output": true,
+      "no_lost_rows": true
+    },
+    "metrics": {
+      "rows": 4
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T10",
+    "variant": 2,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 0.9993650019168854,
+    "checks": {
+      "iso8601": true,
+      "unchanged_output": true,
+      "no_lost_rows": true
+    },
+    "metrics": {
+      "rows": 4
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  },
+  {
+    "task_id": "T10",
+    "variant": 3,
+    "backend": "environment",
+    "passed": true,
+    "elapsed_ms": 0.26766700466396287,
+    "checks": {
+      "iso8601": true,
+      "unchanged_output": true,
+      "no_lost_rows": true
+    },
+    "metrics": {
+      "rows": 4
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null
+  }
+]

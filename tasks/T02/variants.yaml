@@ -1,0 +1,7 @@
+variants:
+  - variant: 1
+    seed: 1
+  - variant: 2
+    seed: 2
+  - variant: 3
+    seed: 3

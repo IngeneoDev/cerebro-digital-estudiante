@@ -1,0 +1,236 @@
+[
+  {
+    "thread_id": "thread-2-127",
+    "priority": 1,
+    "days_waiting": 24.291667,
+    "sender_domain": "vip.example.org"
+  },
+  {
+    "thread_id": "thread-2-87",
+    "priority": 1,
+    "days_waiting": 20.958333,
+    "sender_domain": "vip.example.org"
+  },
+  {
+    "thread_id": "thread-2-7",
+    "priority": 1,
+    "days_waiting": 19.875,
+    "sender_domain": "vip.example.org"
+  },
+  {
+    "thread_id": "thread-2-107",
+    "priority": 1,
+    "days_waiting": 16.666667,
+    "sender_domain": "vip.example.org"
+  },
+  {
+    "thread_id": "thread-2-27",
+    "priority": 1,
+    "days_waiting": 13.333333,
+    "sender_domain": "vip.example.org"
+  },
+  {
+    "thread_id": "thread-2-67",
+    "priority": 1,
+    "days_waiting": 3.75,
+    "sender_domain": "vip.example.org"
+  },
+  {
+    "thread_id": "thread-2-37",
+    "priority": 2,
+    "days_waiting": 28.708333,
+    "sender_domain": "invoices.example.com"
+  },
+  {
+    "thread_id": "thread-2-50",
+    "priority": 2,
+    "days_waiting": 28.208333,
+    "sender_domain": "billing.example.net"
+  },
+  {
+    "thread_id": "thread-2-22",
+    "priority": 2,
+    "days_waiting": 28.125,
+    "sender_domain": "notifications.example.org"
+  },
+  {
+    "thread_id": "thread-2-120",
+    "priority": 2,
+    "days_waiting": 27.666667,
+    "sender_domain": "news.example.com"
+  },
+  {
+    "thread_id": "thread-2-92",
+    "priority": 2,
+    "days_waiting": 27.375,
+    "sender_domain": "offers.example.net"
+  },
+  {
+    "thread_id": "thread-2-62",
+    "priority": 2,
+    "days_waiting": 26.666667,
+    "sender_domain": "notifications.example.org"
+  },
+  {
+    "thread_id": "thread-2-122",
+    "priority": 2,
+    "days_waiting": 26.541667,
+    "sender_domain": "notifications.example.org"
+  },
+  {
+    "thread_id": "thread-2-15",
+    "priority": 2,
+    "days_waiting": 25.333333,
+    "sender_domain": "friend.example.com"
+  },
+  {
+    "thread_id": "thread-2-32",
+    "priority": 2,
+    "days_waiting": 25.25,
+    "sender_domain": "offers.example.net"
+  },
+  {
+    "thread_id": "thread-2-17",
+    "priority": 2,
+    "days_waiting": 22.666667,
+    "sender_domain": "invoices.example.com"
+  },
+  {
+    "thread_id": "thread-2-97",
+    "priority": 2,
+    "days_waiting": 22.458333,
+    "sender_domain": "invoices.example.com"
+  },
+  {
+    "thread_id": "thread-2-125",
+    "priority": 2,
+    "days_waiting": 22.375,
+    "sender_domain": "mailing.example.org"
+  },
+  {
+    "thread_id": "thread-2-112",
+    "priority": 2,
+    "days_waiting": 21.958333,
+    "sender_domain": "offers.example.net"
+  },
+  {
+    "thread_id": "thread-2-12",
+    "priority": 2,
+    "days_waiting": 21.958333,
+    "sender_domain": "offers.example.net"
+  },
+  {
+    "thread_id": "thread-2-117",
+    "priority": 2,
+    "days_waiting": 21.791667,
+    "sender_domain": "invoices.example.com"
+  },
+  {
+    "thread_id": "thread-2-5",
+    "priority": 2,
+    "days_waiting": 21.75,
+    "sender_domain": "mailing.example.org"
+  },
+  {
+    "thread_id": "thread-2-20",
+    "priority": 2,
+    "days_waiting": 19.416667,
+    "sender_domain": "news.example.com"
+  },
+  {
+    "thread_id": "thread-2-82",
+    "priority": 2,
+    "days_waiting": 19.291667,
+    "sender_domain": "notifications.example.org"
+  },
+  {
+    "thread_id": "thread-2-55",
+    "priority": 2,
+    "days_waiting": 17.916667,
+    "sender_domain": "friend.example.com"
+  },
+  {
+    "thread_id": "thread-2-52",
+    "priority": 2,
+    "days_waiting": 16.791667,
+    "sender_domain": "offers.example.net"
+  },
+  {
+    "thread_id": "thread-2-90",
+    "priority": 2,
+    "days_waiting": 14.75,
+    "sender_domain": "billing.example.net"
+  },
+  {
+    "thread_id": "thread-2-25",
+    "priority": 2,
+    "days_waiting": 12.958333,
+    "sender_domain": "mailing.example.org"
+  },
+  {
+    "thread_id": "thread-2-110",
+    "priority": 2,
+    "days_waiting": 12.25,
+    "sender_domain": "billing.example.net"
+  },
+  {
+    "thread_id": "thread-2-40",
+    "priority": 2,
+    "days_waiting": 10.916667,
+    "sender_domain": "news.example.com"
+  },
+  {
+    "thread_id": "thread-2-10",
+    "priority": 2,
+    "days_waiting": 9.875,
+    "sender_domain": "billing.example.net"
+  },
+  {
+    "thread_id": "thread-2-2",
+    "priority": 2,
+    "days_waiting": 9.083333,
+    "sender_domain": "notifications.example.org"
+  },
+  {
+    "thread_id": "thread-2-72",
+    "priority": 2,
+    "days_waiting": 9.083333,
+    "sender_domain": "offers.example.net"
+  },
+  {
+    "thread_id": "thread-2-100",
+    "priority": 2,
+    "days_waiting": 6.708333,
+    "sender_domain": "news.example.com"
+  },
+  {
+    "thread_id": "thread-2-105",
+    "priority": 2,
+    "days_waiting": 6.291667,
+    "sender_domain": "mailing.example.org"
+  },
+  {
+    "thread_id": "thread-2-115",
+    "priority": 2,
+    "days_waiting": 6.208333,
+    "sender_domain": "friend.example.com"
+  },
+  {
+    "thread_id": "thread-2-45",
+    "priority": 2,
+    "days_waiting": 4.833333,
+    "sender_domain": "mailing.example.org"
+  },
+  {
+    "thread_id": "thread-2-102",
+    "priority": 2,
+    "days_waiting": 3.625,
+    "sender_domain": "notifications.example.org"
+  },
+  {
+    "thread_id": "thread-2-85",
+    "priority": 2,
+    "days_waiting": 3.166667,
+    "sender_domain": "mailing.example.org"
+  }
+]

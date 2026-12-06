@@ -1,0 +1,7 @@
+variants:
+  - variant: 1
+    resolution: [320, 180]
+  - variant: 2
+    resolution: [320, 180]
+  - variant: 3
+    resolution: [320, 180]

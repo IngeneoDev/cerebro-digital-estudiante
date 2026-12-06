@@ -68,3 +68,13 @@
 - Un registro sin `verified_by_retry=True` se guarda como hipótesis y no activa plasticidad; solo episodios verificados crean lecciones verificadas.
 - `make check`: 30 pruebas aprobadas en 12,50 s. El primer fallo fue un test que esperaba verificación tras una sola actualización HT5; se corrigió el escenario a una racha de cinco fallos.
 - Las pruebas de contrato cubren los cinco backends, serialización, privacidad, persistencia SQLite, corrección de causas y exclusión de plasticidad no verificada.
+
+## F5 — Entornos y verificadores
+
+- Estado: completado.
+- Se añadieron Gmail simulado de solo lectura, filesystem confinado, utilidades Python y ejecutor Blender headless.
+- Se implementaron T01–T10 con tres variantes por tarea (`variants.yaml`) y verificadores automáticos.
+- `make f5`: 30/30 casos aprobados. Los tiempos de la ejecución final van de 0,268 ms (T10) a 1485,899 ms (T06).
+- La primera suite tuvo 24/30: T06 falló por EGL en Eevee y T07 por un verificador que exigía cero vértices. Se cambió T06 a Cycles CPU sin denoise y T07 al criterio correcto >50 vértices.
+- Gmail no usa red ni credenciales; T01–T03 requieren muestras humanas pendientes y así quedan marcadas en los resultados.
+- `make check`: 34 pruebas aprobadas en 16,34 s. Artefactos: `results/runs.json`, `results/runs.csv`, `results/benchmark.sqlite`, `results/tasks/`.
