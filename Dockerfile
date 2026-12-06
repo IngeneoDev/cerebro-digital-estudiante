@@ -1,6 +1,9 @@
 FROM python:3.13-slim AS blender-builder
 
 ARG BLENDER_VERSION=4.3.2
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends xz-utils \
+    && rm -rf /var/lib/apt/lists/*
 ADD https://download.blender.org/release/Blender4.3/blender-${BLENDER_VERSION}-linux-x64.tar.xz /tmp/blender.tar.xz
 RUN mkdir -p /opt/blender \
     && tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender \

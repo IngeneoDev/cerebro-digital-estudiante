@@ -248,3 +248,9 @@
   ganancia menor que el castigo. Tras la corrección, el riesgo de la firma bajó
   a 0,379 y se modificaron 252 sinapsis respecto de un núcleo virgen.
 - Comparativa guardada en `results/cr7_foto_antes_despues.png`.
+
+### Corrección del build en Render
+
+- El primer build falló en la etapa `blender-builder` porque `tar -xJf` necesitaba
+  `xz-utils` y solo estaba instalado en la etapa final.
+- Añadido `xz-utils` a la etapa que descarga y descomprime Blender 4.3.2.
