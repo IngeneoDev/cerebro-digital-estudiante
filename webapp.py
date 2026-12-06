@@ -15,6 +15,11 @@ app = Flask(__name__, template_folder="templates", static_folder="static")
 service = BrainService(os.environ.get("ESTUDIANTE_WEB_ROOT", "data/web"))
 
 
+@app.errorhandler(ValueError)
+def invalid_request(error):
+    return jsonify({"error": str(error)}), 400
+
+
 @app.get("/")
 def index():
     return render_template("index.html")
@@ -126,6 +131,8 @@ def preview():
         task_id=str(payload.get("task_id", "T11")),
         variant=int(payload.get("variant", 1)),
         plan_mode=str(payload.get("plan_mode", "safe")),
+        instruction=str(payload.get("instruction", "")),
+        urls=[str(url) for url in payload.get("urls", [])][:3] if isinstance(payload.get("urls", []), list) else None,
     )
     return jsonify(result)
 
@@ -154,12 +161,16 @@ def benchmark():
 @app.post("/api/run")
 def run():
     payload = request.get_json(silent=True) or {}
+    raw_urls = payload.get("urls", [])
+    if isinstance(raw_urls, str):
+        raw_urls = raw_urls.splitlines()
     result = service.run(
         backend=str(payload.get("backend", "C3")),
         task_id=str(payload.get("task_id", "T01")),
         variant=int(payload.get("variant", 1)),
         plan_mode=str(payload.get("plan_mode", "safe")),
         instruction=str(payload.get("instruction", "")),
+        urls=[str(url) for url in raw_urls][:3] if isinstance(raw_urls, list) else None,
     )
     return jsonify(result)
 

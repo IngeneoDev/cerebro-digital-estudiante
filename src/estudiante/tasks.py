@@ -41,13 +41,24 @@ def load_variants(task_id: str) -> list[dict[str, Any]]:
     return data["variants"]
 
 
-def run_task(task_id: str, *, variant: int = 1, workspace: str | Path = "results/tasks") -> TaskRun:
+def run_task(
+    task_id: str,
+    *,
+    variant: int = 1,
+    workspace: str | Path = "results/tasks",
+    urls: list[str] | None = None,
+    instruction: str = "",
+    allow_private: bool = False,
+) -> TaskRun:
     task_module = importlib.import_module(f"tasks.{task_id}.task")
     verifier_module = importlib.import_module(f"tasks.{task_id}.verifier")
     classes = [value for name, value in vars(task_module).items() if isinstance(value, type) and getattr(value, "task_id", None) == task_id]
     if len(classes) != 1:
         raise RuntimeError(f"No se encontró una única implementación para {task_id}")
-    task = classes[0](workspace=Path(workspace) / f"{task_id}_v{variant}", variant=variant)
+    task_kwargs: dict[str, Any] = {}
+    if task_id == "T13":
+        task_kwargs = {"urls": urls, "instruction": instruction, "allow_private": allow_private}
+    task = classes[0](workspace=Path(workspace) / f"{task_id}_v{variant}", variant=variant, **task_kwargs)
     started = time.perf_counter()
     exception = None
     try:

@@ -68,6 +68,8 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     assert 'id="resultImage"' in html and 'hidden style=' in html
     assert 'id="masterProvider"' in html
     assert 'id="masterLike"' in html and 'id="studentDislike"' in html
+    assert 'id="researchUrls"' in html and 'id="researchDetails"' in html
+    assert "T13" in html and "Playwright" in html
     assert client.get("/static/maestro/cr7_maestro.png").status_code == 200
     assert client.get("/api/master/status").get_json()["configured"] is False
     configured = client.post("/api/master/config", json={"provider": "openai", "model": "gpt-4.1-mini", "api_key": "test-secret"})
@@ -82,6 +84,9 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     assert preview.status_code == 200
     assert preview.get_json()["action"]["params"]["detail"] == "low"
     assert client.get("/api/health").get_json()["status"] == "ok"
+    invalid_research = client.post("/api/run", json={"backend": "C3", "task_id": "T13", "variant": 1, "plan_mode": "safe", "instruction": "Investigar sin fuente"})
+    assert invalid_research.status_code == 400
+    assert "URL" in invalid_research.get_json()["error"]
     response = client.post("/api/run", json={"backend": "C3", "task_id": "T01", "variant": 1, "plan_mode": "safe", "instruction": "prueba"})
     assert response.status_code == 200
     assert response.get_json()["state"]["metrics"]["episodes"] == 1

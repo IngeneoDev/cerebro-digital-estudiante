@@ -11,6 +11,7 @@ from typing import Any
 import numpy as np
 
 from estudiante.api import Estudiante
+from estudiante.browser_research import normalize_urls, research_query, validate_public_url
 from estudiante.core_lite import LiteConfig, LiteCore
 from estudiante.cortical_hypothesis import observe as observe_cortical
 from estudiante.master_llm import MasterNotConfigured, execute_master, load_config, save_config
@@ -304,6 +305,64 @@ class BrainService:
             "verification": {"passed": bool(metadata), "checks": {}, "metrics": {"objects": metadata.get("object_count"), "materials": len({material for row in metadata.get("rows", []) for material in row.get("materials", [])})}},
         }
 
+    def _research_brain(self, client: Estudiante, episode_id: int) -> dict[str, Any]:
+        episode = client.memory.get_episode(episode_id)
+        if episode is None:
+            return {}
+        result: dict[str, Any] = {"episode_id": episode_id, "active_kc": [], "current_risk": None, "changed_synapses": None}
+        if client.backend.name == "C3":
+            core = client.backend.core
+            neutral = LiteCore(LiteConfig(seed=0))
+            result.update(
+                {
+                    "active_kc": core.active_kc(episode.features).tolist(),
+                    "current_risk": float(1.0 - core.valence(episode.features)),
+                    "changed_synapses": int((np.abs(core.mbon_weights - neutral.mbon_weights) > 1e-12).sum()),
+                    "total_synapses": int(core.mbon_weights.size),
+                }
+            )
+        return result
+
+    def _research_status(self, backend: str) -> dict[str, Any]:
+        task_dir = self.workspace_dir / backend / "T13"
+        candidates = [path for path in task_dir.glob("T13_v*") if (path / "research.json").is_file()]
+        base = max(candidates, key=lambda path: (path / "research.json").stat().st_mtime) if candidates else task_dir / "T13_v1"
+        evidence_path = base / "research.json"
+        metadata = json.loads(evidence_path.read_text(encoding="utf-8")) if evidence_path.is_file() else {}
+        first_page = next((page for page in metadata.get("pages", []) if page.get("loaded")), next(iter(metadata.get("pages", [])), {}))
+        image = base / str(first_page.get("screenshot_file", "page_001.png"))
+        with self._lock:
+            client = self.get(backend)
+            latest = next(iter(client.memory.list_episodes(task_id="T13", limit=1)), None)
+            brain = self._research_brain(client, latest.id) if latest else {}
+        pages = []
+        for page in metadata.get("pages", []):
+            pages.append(
+                {
+                    "index": page.get("index"),
+                    "title": page.get("title"),
+                    "requested_url": page.get("requested_url"),
+                    "final_url": page.get("final_url"),
+                    "status": page.get("status"),
+                    "loaded": page.get("loaded"),
+                    "error": page.get("error"),
+                    "text_chars": page.get("text_chars"),
+                    "text_sha256": page.get("text_sha256"),
+                    "screenshot": f"/artifacts/{backend}/T13/{base.name}/{page.get('screenshot_file')}",
+                    "excerpts": page.get("excerpts", []),
+                    "links": page.get("links", [])[:10],
+                }
+            )
+        return {
+            "available": bool(metadata) and image.is_file(),
+            "image": f"/artifacts/{backend}/T13/{base.name}/{image.name}?t={int(image.stat().st_mtime)}" if image.is_file() else None,
+            "evidence": f"/artifacts/{backend}/T13/{base.name}/research.json" if evidence_path.is_file() else None,
+            "metadata": metadata,
+            "pages": pages,
+            "brain": brain,
+            "notice": "Investigación real con Playwright. Los extractos son selección determinista, no una respuesta inventada por un LLM.",
+        }
+
     def state(self, backend: str) -> dict[str, Any]:
         with self._lock:
             client = self.get(backend)
@@ -349,6 +408,7 @@ class BrainService:
                 "cortical": observe_cortical(reversed(client.memory.list_episodes(limit=100_000))),
                 "thor": self._avatar_status(backend.upper(), "T11", "thor"),
                 "cr7": self._avatar_status(backend.upper(), "T12", "cr7"),
+                "research": self._research_status(backend.upper()),
                 "master": self.master_status(backend.upper()),
                 "agent_master": self.agent_master_artifact(backend.upper()),
                 "feedback": client.memory.list_feedback(limit=20),
@@ -376,10 +436,35 @@ class BrainService:
         }
 
     @staticmethod
-    def _action(task_id: str, variant: int, plan_mode: str) -> tuple[TaskSpec, ActionSignature]:
+    def _action(
+        task_id: str,
+        variant: int,
+        plan_mode: str,
+        *,
+        instruction: str = "",
+        urls: list[str] | None = None,
+    ) -> tuple[TaskSpec, ActionSignature]:
         from bench.scenario import TASKS, risky_action, safe_action
 
         spec = next((task for task in TASKS if task.task_id == task_id), None)
+        if task_id == "T13":
+            spec = TaskSpec(
+                task_id="T13",
+                tool="browser.research",
+                op="open_read_evidence",
+                risky_params={"verification": "none"},
+                context_tags=("browser", "playwright", "readonly", "research"),
+                error_class="research_evidence_error",
+            )
+            targets = normalize_urls(urls, instruction, limit=variant)
+            params = {
+                "targets": targets,
+                "query": research_query(instruction)[:240],
+                "max_pages": variant,
+                "verification": "sha256+screenshot" if plan_mode == "safe" else "none",
+                "variant": variant,
+            }
+            return spec, ActionSignature(spec.tool, spec.op, params, spec.context_tags + (f"v{variant}",))
         if task_id in ("T11", "T12"):
             spec = TaskSpec(**(THOR_TASK if task_id == "T11" else CR7_TASK))
             params = {**spec.risky_params, "detail": "high" if plan_mode == "safe" else "low", "variant": variant}
@@ -388,14 +473,14 @@ class BrainService:
             raise ValueError("Tarea desconocida")
         return spec, safe_action(spec, variant) if plan_mode == "safe" else risky_action(spec, variant)
 
-    def preview(self, *, backend: str, task_id: str, variant: int = 1, plan_mode: str = "safe") -> dict[str, Any]:
+    def preview(self, *, backend: str, task_id: str, variant: int = 1, plan_mode: str = "safe", instruction: str = "", urls: list[str] | None = None) -> dict[str, Any]:
         if variant not in (1, 2, 3):
             raise ValueError("La variante debe ser 1, 2 o 3")
         if plan_mode not in ("safe", "risky"):
             raise ValueError("El plan debe ser safe o risky")
         with self._lock:
             client = self.get(backend)
-            _, action = self._action(task_id, variant, plan_mode)
+            _, action = self._action(task_id, variant, plan_mode, instruction=instruction, urls=urls)
             response = client.consult(task_id, action)
             active = client.backend.core.active_kc(action.feature_vector()).tolist() if backend.upper() == "C3" else []
             return {
@@ -463,15 +548,20 @@ class BrainService:
         variant: int = 1,
         plan_mode: str = "safe",
         instruction: str = "",
+        urls: list[str] | None = None,
+        allow_private: bool = False,
     ) -> dict[str, Any]:
         if variant not in (1, 2, 3):
             raise ValueError("La variante debe ser 1, 2 o 3")
         if plan_mode not in ("safe", "risky"):
             raise ValueError("El plan debe ser safe o risky")
+        research_urls = normalize_urls(urls, instruction, limit=variant) if task_id == "T13" else None
+        if research_urls and not allow_private:
+            research_urls = [validate_public_url(url) for url in research_urls]
         with self._run_lock:
             with self._lock:
                 client = self.get(backend)
-                spec, action = self._action(task_id, variant, plan_mode)
+                spec, action = self._action(task_id, variant, plan_mode, instruction=instruction, urls=research_urls)
                 learning_source = client.memory.latest_master_run(task_id, rating=1) if task_id == "T12" else None
                 if learning_source:
                     action = ActionSignature(
@@ -488,6 +578,9 @@ class BrainService:
                 task_id,
                 variant=variant,
                 workspace=student_workspace,
+                urls=research_urls,
+                instruction=instruction,
+                allow_private=allow_private,
             )
             if learning_source and learning_source.get("script") and Path(learning_source["script"]).is_file():
                 import shutil
@@ -577,6 +670,7 @@ class BrainService:
                             "model": learning_source["model"],
                             "rating": learning_source["rating"],
                         },
+                        "brain": self._research_brain(client, episode_id) if task_id == "T13" else None,
                     },
                     "state": self.state(backend),
                 }

@@ -215,3 +215,21 @@
   sigue en `workspaces/C3/T12/T12_v1`. No se edita la fotografía original.
 - Añadida la ruta `/api/master/agent` y la fuente `agent_master` en el estado.
 - Corregida la metadata del editor para que cada ejecución identifique su origen.
+
+### T13 · Enseñar investigación web al cerebro Estudiante
+
+- Añadida dependencia Playwright 1.65 y Chromium headless 159 instalado.
+- Nueva tarea T13 con variantes de una, dos o tres fuentes.
+- Navegación HTTP/S real con política contra direcciones privadas, extracción
+  determinista de texto/enlaces, capturas y hashes SHA256.
+- Añadidas verificaciones de integridad, evidencia JSON descargable y panel de
+  investigación en la consola.
+- La ejecución usa `browser.research/open_read_evidence`, consulta C3 y registra
+  episodio/lección; el córtex y la memoria SQLite incluyen estos episodios.
+- Prueba real de humo: `https://example.com` cargada con Playwright, título
+  “Example Domain”, 911 caracteres y evidencia verificada.
+- Validación final: 56 pruebas superadas y JavaScript sin errores de sintaxis.
+- Prueba de extremo a extremo con Playwright sobre la consola: T13 ejecutó
+  `https://example.com`, episodio #21, HTTP 200, 911 caracteres, 8 KC activas,
+  riesgo 0,500 y evidencia JSON visible. No se observaron errores de JavaScript.
+- Captura de la consola guardada en `results/t13_consola.png`.

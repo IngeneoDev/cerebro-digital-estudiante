@@ -1,0 +1,10 @@
+variants:
+  - variant: 1
+    max_pages: 1
+    name: Investigar una fuente
+  - variant: 2
+    max_pages: 2
+    name: Contrastar dos fuentes
+  - variant: 3
+    max_pages: 3
+    name: Investigar tres fuentes

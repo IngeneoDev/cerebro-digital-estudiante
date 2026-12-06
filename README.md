@@ -72,7 +72,7 @@ visualización didáctica del estado real de C3, no un atlas anatómico completo
 ```text
 src/estudiante/   librería
 envs/             entornos Gmail, Blender, filesystem y Python
-tasks/            tareas T01–T12
+tasks/            tareas T01–T13
 bench/            benchmarks reproducibles
 tests/            tests
 results/          CSV y gráficos generados
@@ -147,3 +147,42 @@ El Estudiante sigue siendo un modelo procedural propio: aprender de un maestro
 significa usar su ejecución aprobada como referencia y registro, no copiar sus
 pesos ni afirmar que comprende como un humano. Las ejecuciones y calificaciones
 se guardan en SQLite para inspección y reproducción.
+
+## T13 · Investigación web real del Estudiante
+
+La tarea **T13** enseña al mismo cerebro digital del Estudiante a investigar con
+**Playwright + Chromium headless**. No utiliza al Maestro ni una API LLM.
+
+1. Selecciona **T13 · Investigar en la web**.
+2. Escribe el prompt y añade una URL HTTP/S por línea.
+3. La variante v1 abre una fuente, v2 hasta dos y v3 hasta tres.
+4. Pulsa **Hacer tarea Estudiante**.
+
+El navegador abre las páginas, extrae título, texto, encabezados y enlaces, y
+guarda una captura por fuente. `research.json` contiene URL solicitada/final,
+código HTTP, tiempo, número de caracteres y hashes SHA256 del texto, HTML y
+captura. El verificador recomprime los hashes y valida las imágenes.
+
+La consola muestra la captura, extractos relevantes, enlaces y descarga de
+evidencia. La selección de extractos es determinista por coincidencia de
+términos: **no es una síntesis de LLM** y no garantiza la veracidad de la fuente.
+El episodio se registra en la memoria SQLite, consulta el núcleo C3 y aparece en
+la línea temporal y el córtex. Las lecciones de fallo pueden modificar KC→MBON y
+se reproducen al reiniciar el servicio.
+
+### Seguridad y límites
+
+- Solo HTTP/S; se rechazan credenciales en la URL y direcciones privadas,
+  loopback, link-local o multicast. Las redirecciones y subrecursos pasan por la
+  misma política básica.
+- Chromium se ejecuta headless, sin descargas ni persistencia de cookies.
+- La política de red no es un sandbox endurecido; no se deben visitar sitios
+  privados ni introducir secretos en el prompt.
+- La evidencia demuestra qué se visitó y qué texto se observó, no que el
+  contenido sea cierto.
+
+Instalación del navegador en un entorno nuevo:
+
+```bash
+make browser-install
+```
