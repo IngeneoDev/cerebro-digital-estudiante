@@ -69,6 +69,8 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     assert 'id="masterProvider"' in html
     assert 'id="masterLike"' in html and 'id="studentDislike"' in html
     assert 'id="researchUrls"' in html and 'id="researchDetails"' in html
+    assert 'id="syncPanel"' in html and 'id="syncSteps"' in html
+    assert 'id="syncAgentBtn"' in html and "/api/run/start" in html
     assert "T13" in html and "Playwright" in html
     assert client.get("/static/maestro/cr7_maestro.png").status_code == 200
     assert client.get("/api/master/status").get_json()["configured"] is False
@@ -85,11 +87,14 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     assert preview.get_json()["action"]["params"]["detail"] == "low"
     assert client.get("/api/health").get_json()["status"] == "ok"
     invalid_research = client.post("/api/run", json={"backend": "C3", "task_id": "T13", "variant": 1, "plan_mode": "safe", "instruction": "Investigar sin fuente"})
-    assert invalid_research.status_code == 400
-    assert "URL" in invalid_research.get_json()["error"]
+    assert invalid_research.status_code == 200
+    invalid_event = invalid_research.get_json()["event"]
+    assert invalid_event["outcome"] == "fail"
+    assert invalid_event["error_class"] == "url_policy_rejected"
+    assert invalid_event["steps"]
     response = client.post("/api/run", json={"backend": "C3", "task_id": "T01", "variant": 1, "plan_mode": "safe", "instruction": "prueba"})
     assert response.status_code == 200
-    assert response.get_json()["state"]["metrics"]["episodes"] == 1
+    assert response.get_json()["state"]["metrics"]["episodes"] == 2
     outbox = client.post("/api/maestro/outbox", json={"backend": "C3", "task_id": "T12", "prompt": "Enseña CR7 con la foto de referencia"})
     assert outbox.status_code == 200
     item = outbox.get_json()["item"]
@@ -101,4 +106,9 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     rated = client.post("/api/feedback", json={"target": "master", "run_id": "master-route", "rating": 1})
     assert rated.status_code == 200
     assert rated.get_json()["state"]["master"]["latest"]["rating"] == 1
+    synced = client.post("/api/agent/sync", json={"backend": "C3"})
+    assert synced.status_code == 200
+    assert synced.get_json()["added"] == 2
+    assert client.post("/api/agent/sync", json={"backend": "C3"}).get_json()["added"] == 0
+    assert client.get("/api/sync?backend=C3").get_json()["trace"]
     webapp.service.close()

@@ -53,6 +53,9 @@ guarden allí. Haz una copia de seguridad antes de migrar o borrar el disco.
 - Consola: `/`.
 - Cerebro 3D: `/brain3d`.
 - Córtex: `/cortex3d`.
+- Traza en vivo: `GET /api/sync?backend=C3`.
+- Trabajo en segundo plano: `POST /api/run/start` y `GET /api/jobs/<run_id>`.
+- Sincronización de lecciones reales del agente: `POST /api/agent/sync`.
 - T12: ejecutar Blender y verificar paleta/cobertura.
 - T13: abrir una URL HTTP/S con Playwright y descargar `research.json`.
 

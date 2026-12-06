@@ -83,6 +83,24 @@ CREATE TABLE IF NOT EXISTS feedback(
   rating INTEGER NOT NULL,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS learning_steps(
+  id INTEGER PRIMARY KEY,
+  run_id TEXT NOT NULL,
+  backend TEXT NOT NULL,
+  task_id TEXT NOT NULL,
+  sequence INTEGER NOT NULL,
+  stage TEXT NOT NULL,
+  status TEXT NOT NULL,
+  title TEXT NOT NULL,
+  detail TEXT NOT NULL,
+  source TEXT NOT NULL,
+  elapsed_ms REAL NOT NULL,
+  episode_id INTEGER,
+  metadata TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_learning_steps_run ON learning_steps(run_id, sequence);
+CREATE INDEX IF NOT EXISTS idx_learning_steps_backend ON learning_steps(backend, id);
 CREATE INDEX IF NOT EXISTS idx_episodes_task ON episodes(task_id);
 CREATE INDEX IF NOT EXISTS idx_episodes_signature ON episodes(action_signature);
 """
@@ -132,6 +150,42 @@ class Run:
     repeated_errors: int
     master_tokens: int
     consult_ms: float
+
+
+@dataclass(frozen=True)
+class LearningStep:
+    id: int
+    run_id: str
+    backend: str
+    task_id: str
+    sequence: int
+    stage: str
+    status: str
+    title: str
+    detail: str
+    source: str
+    elapsed_ms: float
+    episode_id: int | None
+    metadata: dict[str, Any]
+    created_at: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "run_id": self.run_id,
+            "backend": self.backend,
+            "task_id": self.task_id,
+            "sequence": self.sequence,
+            "stage": self.stage,
+            "status": self.status,
+            "title": self.title,
+            "detail": self.detail,
+            "source": self.source,
+            "elapsed_ms": self.elapsed_ms,
+            "episode_id": self.episode_id,
+            "metadata": self.metadata,
+            "created_at": self.created_at,
+        }
 
 
 class Memory:
@@ -309,6 +363,115 @@ class Memory:
             )
             for row in rows
         ]
+
+    def add_learning_step(
+        self,
+        *,
+        run_id: str,
+        backend: str,
+        task_id: str,
+        stage: str,
+        status: str,
+        title: str,
+        detail: str = "",
+        source: str = "sistema",
+        elapsed_ms: float = 0.0,
+        metadata: dict[str, Any] | None = None,
+    ) -> LearningStep:
+        if status not in {"running", "ok", "error", "info", "warning"}:
+            raise ValueError("Estado de paso no válido")
+        row = self.connection.execute(
+            "SELECT COALESCE(MAX(sequence), 0) + 1 FROM learning_steps WHERE run_id = ?",
+            (run_id,),
+        ).fetchone()
+        sequence = int(row[0])
+        cursor = self.connection.execute(
+            """
+            INSERT INTO learning_steps(
+              run_id, backend, task_id, sequence, stage, status, title,
+              detail, source, elapsed_ms, metadata, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                run_id,
+                backend.upper(),
+                task_id,
+                sequence,
+                stage,
+                status,
+                title,
+                detail,
+                source,
+                float(elapsed_ms),
+                json.dumps(metadata or {}, ensure_ascii=False, sort_keys=True),
+                utc_now(),
+            ),
+        )
+        self.connection.commit()
+        return LearningStep(
+            id=int(cursor.lastrowid),
+            run_id=run_id,
+            backend=backend.upper(),
+            task_id=task_id,
+            sequence=sequence,
+            stage=stage,
+            status=status,
+            title=title,
+            detail=detail,
+            source=source,
+            elapsed_ms=float(elapsed_ms),
+            episode_id=None,
+            metadata=metadata or {},
+            created_at=utc_now(),
+        )
+
+    def list_learning_steps(
+        self,
+        *,
+        backend: str | None = None,
+        run_id: str | None = None,
+        limit: int = 100,
+    ) -> list[LearningStep]:
+        clauses: list[str] = []
+        values: list[Any] = []
+        if backend is not None:
+            clauses.append("backend = ?")
+            values.append(backend.upper())
+        if run_id is not None:
+            clauses.append("run_id = ?")
+            values.append(run_id)
+        where = " WHERE " + " AND ".join(clauses) if clauses else ""
+        values.append(limit)
+        rows = self.connection.execute(
+            f"SELECT * FROM learning_steps{where} ORDER BY id DESC LIMIT ?",
+            values,
+        ).fetchall()
+        return [
+            LearningStep(
+                id=int(row["id"]),
+                run_id=str(row["run_id"]),
+                backend=str(row["backend"]),
+                task_id=str(row["task_id"]),
+                sequence=int(row["sequence"]),
+                stage=str(row["stage"]),
+                status=str(row["status"]),
+                title=str(row["title"]),
+                detail=str(row["detail"]),
+                source=str(row["source"]),
+                elapsed_ms=float(row["elapsed_ms"]),
+                episode_id=None if row["episode_id"] is None else int(row["episode_id"]),
+                metadata=json.loads(row["metadata"]),
+                created_at=str(row["created_at"]),
+            )
+            for row in rows
+        ]
+
+    def attach_learning_steps(self, *, run_id: str, episode_id: int) -> None:
+        self.connection.execute(
+            "UPDATE learning_steps SET episode_id = ? WHERE run_id = ? AND episode_id IS NULL",
+            (episode_id, run_id),
+        )
+        self.connection.commit()
 
     def add_master_run(self, *, run_id: str, task_id: str, prompt: str, provider: str, model: str, status: str = "pending") -> None:
         self.connection.execute(

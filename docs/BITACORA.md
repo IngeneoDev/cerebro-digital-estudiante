@@ -258,3 +258,37 @@
 - Corregidos además los nombres de paquetes de Debian 13: `libxrandr2` y las
   variantes `t64` de GLib, ATK, CUPS y ALSA. La lista completa se validó con
   `apt-get -s install` sobre Debian 13.
+
+### Sincronización en vivo, errores operativos y entrega de resultados
+
+- Reproducido el fallo de "Hacer tarea Estudiante": el detector de palabras
+  clave cambiaba T12 por T04 porque el prompt de CR7 menciona "Blender". La
+  ejecución real era correcta, pero entregaba `scene.json` en vez de `cr7.png`.
+- Corregida la prioridad de detección (T13, T12, T11 antes de tareas genéricas)
+  y eliminada la redetección al enviar: ahora se respeta la tarea seleccionada.
+- Añadidos trabajos en segundo plano (`POST /api/run/start`,
+  `GET /api/jobs/<run_id>`) para que la web no dependa de una petición larga.
+- Nueva tabla SQLite `learning_steps`: persiste prompt, preflight, dependencias,
+  URLs, consulta cerebral, comandos, navegador, verificación, episodio,
+  plasticidad y entregable.
+- Añadido `GET /api/sync` y panel "Sincronización en vivo" con refresco periódico.
+- Blender registra el comando headless, returncode, STDOUT/STDERR y tiempo.
+  Playwright registra importación, ejecutable de Chromium, arranque, cada página,
+  HTTP, texto, capturas y hash de evidencia.
+- Clasificados errores reales: Playwright/Chromium/Blender ausentes, comando no
+  encontrado, timeout, permisos, DNS, política de URL, salida inválida y fallo
+  de verificación. Cada clase alimenta una lección verificada y el castigo C3.
+- La firma de acción incluye capacidades reales del entorno; si la misma
+  dependencia sigue ausente, el segundo intento consulta el riesgo aprendido.
+- Todas las tareas entregan un artefacto. T01 genera `summary.json` sin cuerpos
+  de correo; T08 genera su árbol; T12/T13 mantienen PNG/.blend/evidencia.
+- Añadida sincronización idempotente de dos incidentes reales del agente en
+  Render: `xz-utils` ausente y nombres de paquetes incorrectos en Debian 13,
+  junto con sus correcciones verificadas.
+- Prueba E2E T12: la tarea permaneció en T12, renderizó `cr7.png`, mostró 57
+  pasos y no tuvo errores JavaScript. Captura: `results/sync_cr7_ui.png`.
+- Prueba E2E T13: abrió `https://example.com`, guardó evidencia y mostró 83
+  pasos sin errores JavaScript. Captura: `results/sync_t13_ui.png`.
+- Suite final de esta fase: 62 pruebas superadas en 160,54 s. Incluye trabajo
+  en segundo plano, artefactos, clasificación de dependencias, reconocimiento
+  del segundo fallo, sincronización idempotente y rutas web.

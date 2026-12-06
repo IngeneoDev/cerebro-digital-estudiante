@@ -71,11 +71,17 @@ def test_research_state_tracks_latest_variant(tmp_path, local_site):
         service.close()
 
 
-def test_public_api_rejects_private_research_targets(tmp_path):
+def test_public_api_rejects_and_teaches_private_research_targets(tmp_path):
     service = BrainService(tmp_path)
     try:
-        with pytest.raises(ValueError):
-            service.run(backend="C3", task_id="T13", variant=1, instruction="Investiga", urls=["http://127.0.0.1"])
-        assert service.state("C3")["metrics"]["episodes"] == 0
+        result = service.run(backend="C3", task_id="T13", variant=1, instruction="Investiga", urls=["http://127.0.0.1"])
+        event = result["event"]
+        assert event["outcome"] == "fail"
+        assert event["error_class"] == "url_policy_rejected"
+        assert event["environment_passed"] is False
+        assert event["brain"]["learning_mode"] == "castigo"
+        assert any(step["status"] == "error" for step in event["steps"])
+        assert result["state"]["metrics"]["episodes"] == 1
+        assert result["state"]["metrics"]["operational_errors"] == 1
     finally:
         service.close()

@@ -62,6 +62,20 @@ su plasticidad desde los episodios verificados al reiniciar.
 La consola no conecta un LLM ni servicios externos. El parser de tareas es por
 palabras clave y los errores simulados quedan marcados explícitamente.
 
+El botón **Hacer tarea Estudiante** lanza un trabajo en segundo plano. El panel
+**Sincronización en vivo** muestra y persiste cada paso: prompt, diagnóstico de
+Python/Blender/Playwright/Chromium, validación de URL, consulta al cerebro,
+comandos, verificación, episodio, castigo o refuerzo y entregable. Los fallos
+reales se clasifican (`playwright_not_installed`, `chromium_not_installed`,
+`command_not_found`, `command_timeout`, etc.) y se enseñan a C3; un segundo
+intento con el mismo entorno consulta esa memoria. Todas las tareas dejan un
+archivo descargable, incluido un resumen sin cuerpos de correo para T01.
+
+La sincronización automática enseña además dos incidentes reales del agente en
+Render —extracción de Blender sin `xz-utils` y paquetes nativos incorrectos en
+Debian 13— junto con sus correcciones verificadas. Es idempotente y también se
+puede ejecutar con **Sincronizar lecciones reales del agente**.
+
 La ruta `/brain3d` muestra una representación 3D macroscópica e interactiva del
 cerebro funcional: PN, KC, MBON, DAN y anillos de memoria. Se puede girar,
 acercar, pausar y enseñar fallos o refuerzos en vivo. La animación es una

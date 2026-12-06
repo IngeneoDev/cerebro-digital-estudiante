@@ -153,6 +153,11 @@ def state():
     return jsonify(service.state(backend))
 
 
+@app.get("/api/sync")
+def sync_status():
+    return jsonify(service.sync_status(request.args.get("backend", "C3")))
+
+
 @app.get("/api/benchmark")
 def benchmark():
     return jsonify(service.benchmark())
@@ -173,6 +178,34 @@ def run():
         urls=[str(url) for url in raw_urls][:3] if isinstance(raw_urls, list) else None,
     )
     return jsonify(result)
+
+
+@app.post("/api/run/start")
+def run_start():
+    payload = request.get_json(silent=True) or {}
+    raw_urls = payload.get("urls", [])
+    if isinstance(raw_urls, str):
+        raw_urls = raw_urls.splitlines()
+    result = service.start_run(
+        backend=str(payload.get("backend", "C3")),
+        task_id=str(payload.get("task_id", "T01")),
+        variant=int(payload.get("variant", 1)),
+        plan_mode=str(payload.get("plan_mode", "safe")),
+        instruction=str(payload.get("instruction", "")),
+        urls=[str(url) for url in raw_urls][:3] if isinstance(raw_urls, list) else None,
+    )
+    return jsonify(result), 202
+
+
+@app.get("/api/jobs/<run_id>")
+def job_status(run_id: str):
+    return jsonify(service.job_status(run_id))
+
+
+@app.post("/api/agent/sync")
+def agent_sync():
+    payload = request.get_json(silent=True) or {}
+    return jsonify(service.sync_agent_lessons(str(payload.get("backend", "C3"))))
 
 
 @app.post("/api/demo")

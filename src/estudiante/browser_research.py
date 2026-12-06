@@ -19,6 +19,9 @@ from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import urldefrag, urlparse
 
+from estudiante.errors import OperationalError, classify_exception
+from estudiante.trace import emit_step
+
 MAX_PAGES = 3
 PAGE_TIMEOUT_MS = 30_000
 MAX_TEXT_CHARS = 30_000
@@ -189,28 +192,112 @@ def run_research(
     allow_private: bool = False,
 ) -> dict[str, Any]:
     """Abre páginas reales y escribe capturas, texto y evidencia JSON."""
+    started = time.perf_counter()
+    emit_step(
+        "dependency",
+        "running",
+        "Comprobando Playwright",
+        detail="Importando playwright.sync_api.",
+        source="Playwright",
+        started=started,
+    )
     try:
         from playwright.sync_api import Error as PlaywrightError
         from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
         from playwright.sync_api import sync_playwright
     except ImportError as error:
-        raise RuntimeError("Playwright no está instalado. Ejecuta: playwright install chromium") from error
+        emit_step(
+            "dependency",
+            "error",
+            "Playwright no está instalado",
+            detail=str(error),
+            source="Playwright",
+            started=started,
+        )
+        raise OperationalError(
+            "playwright_not_installed",
+            "Playwright no está instalado. Ejecuta: playwright install chromium",
+            "Instalar Playwright y Chromium antes de ejecutar T13.",
+            dependency="playwright",
+        ) from error
+    emit_step(
+        "dependency",
+        "ok",
+        "Playwright disponible",
+        detail="Importación correcta; comprobaré Chromium al arrancar.",
+        source="Playwright",
+        started=started,
+    )
 
     if variant not in (1, 2, 3):
         raise ValueError("La variante de investigación debe ser 1, 2 o 3")
     targets = normalize_urls(urls, instruction, limit=variant)
-    targets = [validate_public_url(url, allow_private=allow_private) for url in targets]
+    validated_targets: list[str] = []
+    for target in targets:
+        emit_step(
+            "url",
+            "running",
+            "Validando URL pública",
+            detail=target,
+            source="Política URL",
+            started=started,
+        )
+        validated = validate_public_url(target, allow_private=allow_private)
+        validated_targets.append(validated)
+        emit_step(
+            "url",
+            "ok",
+            "URL validada",
+            detail=validated,
+            source="Política URL",
+            started=started,
+        )
+    targets = validated_targets
     query = research_query(instruction)
     directory = Path(workspace)
     directory.mkdir(parents=True, exist_ok=True)
-    started = time.perf_counter()
     pages: list[dict[str, Any]] = []
     resolution_cache: dict[str, set[str]] = {}
     browser_version = "unknown"
 
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True)
+        emit_step(
+            "browser",
+            "running",
+            "Arrancando Chromium headless",
+            detail=f"Ejecutable: {playwright.chromium.executable_path}",
+            source="Chromium",
+            metadata={"executable": playwright.chromium.executable_path},
+            started=started,
+        )
+        try:
+            browser = playwright.chromium.launch(headless=True)
+        except Exception as error:
+            info = classify_exception(error)
+            emit_step(
+                "browser",
+                "error",
+                "No se pudo arrancar Chromium",
+                detail=str(error),
+                source="Chromium",
+                started=started,
+            )
+            raise OperationalError(
+                info.error_class,
+                info.detail,
+                info.remedy,
+                **info.metadata,
+            ) from error
         browser_version = browser.version
+        emit_step(
+            "browser",
+            "ok",
+            "Chromium arrancó",
+            detail=f"Versión {browser_version}.",
+            source="Chromium",
+            metadata={"browser_version": browser_version},
+            started=started,
+        )
         context = browser.new_context(
             locale="es-ES",
             viewport={"width": 1280, "height": 720},
@@ -255,6 +342,15 @@ def run_research(
                 "screenshot_file": f"page_{index:03d}.png",
             }
             try:
+                emit_step(
+                    "browser",
+                    "running",
+                    f"Abriendo página {index}/{len(targets)}",
+                    detail=target,
+                    source="Chromium",
+                    metadata={"index": index, "url": target},
+                    started=page_started,
+                )
                 response = page.goto(target, wait_until="domcontentloaded", timeout=PAGE_TIMEOUT_MS)
                 page.wait_for_timeout(600)
                 item["status"] = response.status if response else None
@@ -293,12 +389,48 @@ def run_research(
                         "elapsed_ms": round((time.perf_counter() - page_started) * 1000, 2),
                     }
                 )
+                emit_step(
+                    "browser",
+                    "ok" if item["loaded"] else "error",
+                    f"Página {index} leída" if item["loaded"] else f"Página {index} incompleta",
+                    detail=f"HTTP {item['status']} · {item['title'] or '(sin título)'} · {item['text_chars']} caracteres.",
+                    source="Chromium",
+                    metadata={"index": index, "status": item["status"], "title": item["title"]},
+                    started=page_started,
+                )
             except PlaywrightTimeoutError:
                 item["error"] = "Tiempo de espera agotado al abrir la página"
+                item["error_class"] = "browser_timeout"
+                emit_step(
+                    "browser",
+                    "error",
+                    f"Timeout en página {index}",
+                    detail=item["error"],
+                    source="Chromium",
+                    started=page_started,
+                )
             except PlaywrightError as error:
                 item["error"] = str(error)[:500]
+                item["error_class"] = classify_exception(error).error_class
+                emit_step(
+                    "browser",
+                    "error",
+                    f"Error de Playwright en página {index}",
+                    detail=item["error"],
+                    source="Chromium",
+                    started=page_started,
+                )
             except (ValueError, OSError) as error:
                 item["error"] = str(error)[:500]
+                item["error_class"] = classify_exception(error).error_class
+                emit_step(
+                    "browser",
+                    "error",
+                    f"Error al leer página {index}",
+                    detail=item["error"],
+                    source="Chromium",
+                    started=page_started,
+                )
             finally:
                 item["elapsed_ms"] = round((time.perf_counter() - page_started) * 1000, 2)
                 pages.append(item)
@@ -324,6 +456,15 @@ def run_research(
     }
     evidence_path = directory / "research.json"
     evidence_path.write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
+    emit_step(
+        "evidence",
+        "ok" if evidence["loaded_count"] else "error",
+        "Evidencia de investigación guardada",
+        detail=f"{evidence['loaded_count']}/{evidence['page_count']} páginas · SHA256 {hashlib.sha256(evidence_path.read_bytes()).hexdigest()[:16]}…",
+        source="Playwright",
+        metadata={"evidence": str(evidence_path), "loaded_count": evidence["loaded_count"]},
+        started=started,
+    )
     return {
         "output": str(directory / first.get("screenshot_file", "page_001.png")),
         "screenshot": first.get("screenshot_file", "page_001.png"),
