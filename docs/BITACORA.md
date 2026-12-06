@@ -292,3 +292,15 @@
 - Suite final de esta fase: 62 pruebas superadas en 160,54 s. Incluye trabajo
   en segundo plano, artefactos, clasificación de dependencias, reconocimiento
   del segundo fallo, sincronización idempotente y rutas web.
+
+### Demostración contra el cerebro online de Render
+
+- Ejecutado un prompt T12 real contra `estudiante-cerebro-aprendiz.onrender.com`.
+- El cerebro online detectó un fallo real: Blender superó 180 s con 48 samples en
+  la CPU gratuita. Episodio #5, clase `command_timeout`, riesgo 0,500 → 0,741 y
+  128 sinapsis modificadas. Evidencia: `results/render_t12_demo.json`.
+- Corregido el encolado para aceptar `prompt` además de `instruction`; antes la
+  API recibía el trabajo pero guardaba el texto del prompt vacío.
+- Reducidos los samples de T12 a 16. Render local: 10,71 s, 91 objetos,
+  18 materiales, paleta 0,8503 y 12/12 comprobaciones; la calidad visual se
+  mantuvo y el PNG sigue siendo 640×720.

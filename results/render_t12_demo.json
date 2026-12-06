@@ -1,0 +1,1260 @@
+{
+  "backend": "C3",
+  "created_ts": 1796599358.8481593,
+  "event": {
+    "advice": "El núcleo lite no muestra castigo fuerte para esta firma.",
+    "artifacts": [
+      {
+        "kind": "json",
+        "name": "summary.json",
+        "size": 81,
+        "url": "/artifacts/C3/T12/T12_v1/summary.json"
+      }
+    ],
+    "brain": {
+      "active_kc": [
+        211,
+        451,
+        469,
+        714,
+        835,
+        1172,
+        1570,
+        1754
+      ],
+      "backend": "C3",
+      "changed_synapses": 128,
+      "current_risk": 0.7407748991821539,
+      "episode_id": 5,
+      "learning_mode": "castigo",
+      "repeated_error": false,
+      "risk_after": 0.7407748991821539,
+      "risk_before": 0.5,
+      "total_synapses": 32000
+    },
+    "confidence": 0.5,
+    "consult_ms": 15.624664723873138,
+    "environment_checks": {
+      "task_completed": false
+    },
+    "environment_exception": "OperationalError: Blender superó el tiempo límite de 180 s.",
+    "environment_metrics": {},
+    "environment_notes": "Revisar la carga de CPU y reducir samples o complejidad de la escena.",
+    "environment_passed": false,
+    "error_class": "command_timeout",
+    "error_detail": "Blender superó el tiempo límite de 180 s.",
+    "human_sample_required": false,
+    "id": 5,
+    "instruction": "",
+    "learning_source": null,
+    "outcome": "fail",
+    "plan_mode": "safe",
+    "recommendation": "Plan seguro verificado",
+    "remedy": "Revisar la traza completa del paso fallido y corregir la causa antes de repetir.",
+    "risk": 0.5,
+    "run_id": "web-1796599358848157900",
+    "runtime": {
+      "blender": true,
+      "blender_path": "/usr/local/bin/blender",
+      "blender_version": "s -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  ",
+      "chromium": false,
+      "platform": "linux",
+      "playwright": false,
+      "python": "3.13.18"
+    },
+    "simulated": false,
+    "steps": [
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:38.848509+00:00",
+        "detail": "Plan safe para T12 v1.",
+        "elapsed_ms": 0.004079192876815796,
+        "episode_id": 5,
+        "id": 5,
+        "metadata": {
+          "plan_mode": "safe",
+          "variant": 1
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 1,
+        "source": "usuario",
+        "stage": "prompt",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Prompt recibido"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:38.857862+00:00",
+        "detail": "Python 3.13.18 · linux.",
+        "elapsed_ms": 0.015497207641601562,
+        "episode_id": 5,
+        "id": 6,
+        "metadata": {
+          "blender": false,
+          "chromium": false,
+          "platform": "linux",
+          "playwright": false,
+          "python": "3.13.18"
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 2,
+        "source": "diagnóstico",
+        "stage": "preflight",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Comprobando el entorno real"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:38.865656+00:00",
+        "detail": "/usr/local/bin/blender --version",
+        "elapsed_ms": 0.0022388994693756104,
+        "episode_id": 5,
+        "id": 7,
+        "metadata": {
+          "command": [
+            "/usr/local/bin/blender",
+            "--version"
+          ]
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 3,
+        "source": "diagnóstico",
+        "stage": "command",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Comprobando ejecutable"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.329068+00:00",
+        "detail": "s -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  \n\tbuild c++ flags:  -Wuninitialized -Wredundant-decls -Wall -Wno-invalid-offsetof -Wno-sign-compare -Wlogical-op -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Werror=return-type -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wundef -Wcomma-subscript -Wformat-signedness -Wrestrict -Wno-suggest-override -Wuninitialized -Wno-stringop-overread -Wno-stringop-overflow -Wimplicit-fallthrough=5 -Wundef -Wmissing-declarations  -march=x86-64-v2 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  \n\tbuild link flags:  -Wl,--version-script='/home/blender/git/blender-v430/blender.git/source/creator/symbols_unix.map'\n\tbuild system: CMake",
+        "elapsed_ms": 2463.3553475141525,
+        "episode_id": 5,
+        "id": 8,
+        "metadata": {
+          "returncode": 0
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 4,
+        "source": "diagnóstico",
+        "stage": "command",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Ejecutable comprobado"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.335269+00:00",
+        "detail": "Dependencias disponibles.",
+        "elapsed_ms": 2479.2675599455833,
+        "episode_id": 5,
+        "id": 9,
+        "metadata": {
+          "blender": true,
+          "blender_path": "/usr/local/bin/blender",
+          "blender_version": "s -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  ",
+          "chromium": false,
+          "platform": "linux",
+          "playwright": false,
+          "python": "3.13.18"
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 5,
+        "source": "diagnóstico",
+        "stage": "preflight",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Entorno listo"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.469969+00:00",
+        "detail": "Riesgo 0.500 · confianza 0.500. El núcleo lite no muestra castigo fuerte para esta firma.",
+        "elapsed_ms": 94.02015060186386,
+        "episode_id": 5,
+        "id": 10,
+        "metadata": {
+          "active_kc": [
+            211,
+            451,
+            469,
+            714,
+            835,
+            1172,
+            1570,
+            1754
+          ],
+          "advice": "El núcleo lite no muestra castigo fuerte para esta firma.",
+          "confidence": 0.5,
+          "risk": 0.5
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 6,
+        "source": "cerebro C3",
+        "stage": "brain",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Consulta al cerebro Estudiante"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.670490+00:00",
+        "detail": "Ejecución determinista.",
+        "elapsed_ms": 2821.2597891688347,
+        "episode_id": 5,
+        "id": 11,
+        "metadata": {},
+        "run_id": "web-1796599358848157900",
+        "sequence": 7,
+        "source": "entorno",
+        "stage": "task",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Ejecutando T12 en el entorno real"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.677006+00:00",
+        "detail": "Cargando implementación y verificador.",
+        "elapsed_ms": 0.025425106287002563,
+        "episode_id": 5,
+        "id": 12,
+        "metadata": {},
+        "run_id": "web-1796599358848157900",
+        "sequence": 8,
+        "source": "sistema",
+        "stage": "task",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Preparando T12 v1"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.778998+00:00",
+        "detail": "Ejecución determinista del entorno.",
+        "elapsed_ms": 102.00654715299606,
+        "episode_id": 5,
+        "id": 13,
+        "metadata": {},
+        "run_id": "web-1796599358848157900",
+        "sequence": 9,
+        "source": "sistema",
+        "stage": "task",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Ejecutando T12"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.786020+00:00",
+        "detail": "/usr/local/bin/blender -b --factory-startup --python /var/data/workspaces/C3/T12/T12_v1/blender_task.py",
+        "elapsed_ms": 0.015560537576675415,
+        "episode_id": 5,
+        "id": 14,
+        "metadata": {
+          "command": [
+            "/usr/local/bin/blender",
+            "-b",
+            "--factory-startup",
+            "--python",
+            "/var/data/workspaces/C3/T12/T12_v1/blender_task.py"
+          ],
+          "timeout_seconds": 180
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 10,
+        "source": "Blender",
+        "stage": "command",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Ejecutando Blender headless"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:42.473856+00:00",
+        "detail": "Tiempo límite: 180 s.",
+        "elapsed_ms": 180686.6823658347,
+        "episode_id": 5,
+        "id": 15,
+        "metadata": {},
+        "run_id": "web-1796599358848157900",
+        "sequence": 11,
+        "source": "Blender",
+        "stage": "command",
+        "status": "error",
+        "task_id": "T12",
+        "title": "Blender superó el tiempo límite"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:42.486390+00:00",
+        "detail": "command_timeout: Blender superó el tiempo límite de 180 s.",
+        "elapsed_ms": 180809.3676008284,
+        "episode_id": 5,
+        "id": 16,
+        "metadata": {
+          "timeout_seconds": 180
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 12,
+        "source": "entorno",
+        "stage": "task",
+        "status": "error",
+        "task_id": "T12",
+        "title": "Falló T12"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:42.493826+00:00",
+        "detail": "summary.json",
+        "elapsed_ms": 180816.84559583664,
+        "episode_id": 5,
+        "id": 17,
+        "metadata": {
+          "artifacts": [
+            "/var/data/workspaces/C3/T12/T12_v1/summary.json"
+          ]
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 13,
+        "source": "entorno",
+        "stage": "artifact",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Entregable preparado"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:42.501992+00:00",
+        "detail": "Resultado fail · clase command_timeout.",
+        "elapsed_ms": 183653.5402610898,
+        "episode_id": 5,
+        "id": 18,
+        "metadata": {},
+        "run_id": "web-1796599358848157900",
+        "sequence": 14,
+        "source": "memoria",
+        "stage": "episode",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Registrando episodio y lección"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:43.269973+00:00",
+        "detail": "FAIL · command_timeout · lección verificada.",
+        "elapsed_ms": 184421.4438945055,
+        "episode_id": null,
+        "id": 19,
+        "metadata": {
+          "episode_id": 5,
+          "error_class": "command_timeout",
+          "outcome": "fail"
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 15,
+        "source": "memoria",
+        "stage": "episode",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Episodio #5 guardado"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:43.277685+00:00",
+        "detail": "Riesgo 0.500 → 0.741 · 128 sinapsis modificadas · 8 KC activas.",
+        "elapsed_ms": 184429.21587079763,
+        "episode_id": null,
+        "id": 20,
+        "metadata": {
+          "active_kc": [
+            211,
+            451,
+            469,
+            714,
+            835,
+            1172,
+            1570,
+            1754
+          ],
+          "backend": "C3",
+          "changed_synapses": 128,
+          "current_risk": 0.7407748991821539,
+          "episode_id": 5,
+          "learning_mode": "castigo",
+          "repeated_error": false,
+          "risk_after": 0.7407748991821539,
+          "risk_before": 0.5,
+          "total_synapses": 32000
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 16,
+        "source": "cerebro C3",
+        "stage": "learning",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Castigo aplicado al cerebro"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:43.283237+00:00",
+        "detail": "summary.json",
+        "elapsed_ms": 184434.80172380805,
+        "episode_id": null,
+        "id": 21,
+        "metadata": {
+          "artifacts": [
+            {
+              "kind": "json",
+              "name": "summary.json",
+              "size": 81,
+              "url": "/artifacts/C3/T12/T12_v1/summary.json"
+            }
+          ]
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 17,
+        "source": "entorno",
+        "stage": "artifact",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Entregable disponible"
+      }
+    ],
+    "task_id": "T12",
+    "variant": 1
+  },
+  "id": "web-1796599358848157900",
+  "plan_mode": "safe",
+  "progress": 100,
+  "state": {
+    "agent_master": {
+      "available": false,
+      "blend": null,
+      "id": "agente-maestro-blender",
+      "image": null,
+      "metadata": {},
+      "origin": "Edición procedural del agente maestro, ejecutada en Blender headless; no es la foto original.",
+      "verification": {
+        "checks": {},
+        "metrics": {
+          "materials": 0,
+          "objects": null
+        },
+        "passed": false
+      }
+    },
+    "backend": "C3",
+    "controls": {
+      "evidence_k": 7,
+      "plasticity_scale": 0.5,
+      "verification_required": false,
+      "write_gain": 0.71
+    },
+    "core": {
+      "max_weight": 0.65,
+      "mean_dan": 0.25,
+      "mean_weight": 0.4993685,
+      "min_weight": 0.10400000000000001,
+      "n_dan": 4,
+      "n_kc": 2000,
+      "n_mbon": 16,
+      "n_pn": 256
+    },
+    "cortical": {
+      "anatomical_homology_claimed": false,
+      "biological_validation": false,
+      "compatibility": {
+        "anatomical_homology": "no establecida; debatida en literatura comparada",
+        "biological_implementation": "no realizada",
+        "neuromodulation": "principio general de plasticidad",
+        "sparse_coding": "analogía funcional con evidencia en insectos y mamíferos"
+      },
+      "growth_events": 5,
+      "growth_rule": "cada lección verificada añade neuronas virtuales a expansión y asociación; los fallos modulan salida y DAN",
+      "hypothesis": "cortical_digital_v1",
+      "regions": [
+        {
+          "id": "sensory_input",
+          "label": "Entrada sensorial",
+          "neurons": 276,
+          "short": "PN",
+          "status": "analogía funcional"
+        },
+        {
+          "id": "sparse_expansion",
+          "label": "Expansión dispersa",
+          "neurons": 2120,
+          "short": "KC",
+          "status": "analogía funcional"
+        },
+        {
+          "id": "association_cortex",
+          "label": "Corteza de asociación",
+          "neurons": 832,
+          "short": "ASOC",
+          "status": "hipótesis no validada"
+        },
+        {
+          "id": "valence_output",
+          "label": "Salida de valencia",
+          "neurons": 22,
+          "short": "MBON",
+          "status": "analogía funcional"
+        },
+        {
+          "id": "neuromodulation",
+          "label": "Modulación",
+          "neurons": 4,
+          "short": "DAN",
+          "status": "principio general"
+        },
+        {
+          "id": "working_memory",
+          "label": "Memoria de trabajo",
+          "neurons": 144,
+          "short": "WM",
+          "status": "analogía funcional"
+        }
+      ],
+      "total_neurons": 3398,
+      "total_synapses": 538492,
+      "verified_lessons": 5
+    },
+    "cr7": {
+      "available": false,
+      "blend": "/artifacts/C3/T12/T12_v1/cr7.blend",
+      "designation": "CR7 · avatar futbolistico estilizado",
+      "disclaimer": "Avatar procedural inspirado en un personaje publico; no es un escaneo biometrico ni una reproduccion fotografica.",
+      "image": null,
+      "metadata": {},
+      "reference": "/static/references/cr7_reference.jpg",
+      "reference_source": "Getty Images · retrato Portugal, EURO 2024"
+    },
+    "episodes": [
+      {
+        "action": {
+          "context_tags": [
+            "blender",
+            "headless",
+            "clone3d",
+            "football",
+            "v1"
+          ],
+          "op": "build_footballer",
+          "params": {
+            "detail": "high",
+            "kit": "portugal",
+            "number": 7,
+            "runtime": {
+              "blender": true,
+              "blender_path": "/usr/local/bin/blender",
+              "blender_version": "s -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  ",
+              "chromium": false,
+              "platform": "linux",
+              "playwright": false,
+              "python": "3.13.18"
+            },
+            "subject": "cr7_stylized",
+            "variant": 1
+          },
+          "tool": "blender.cr7"
+        },
+        "cause_hypothesis": "command_timeout: Revisar la traza completa del paso fallido y corregir la causa antes de repetir.",
+        "error_class": "command_timeout",
+        "error_detail": "Blender superó el tiempo límite de 180 s.",
+        "id": 5,
+        "master_tokens": 180,
+        "outcome": "fail",
+        "reward": -1.0,
+        "task_id": "T12",
+        "ts": "2026-12-06T23:25:42.508608+00:00",
+        "verified": true
+      },
+      {
+        "action": {
+          "context_tags": [
+            "render",
+            "docker",
+            "debian13",
+            "apt",
+            "dependency",
+            "verified_fix"
+          ],
+          "op": "install_native_dependencies",
+          "params": {
+            "fix": "Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+            "lesson_id": "render-debian13-packages-2026-12",
+            "resolved_error_class": "package_not_found"
+          },
+          "tool": "deployment.docker"
+        },
+        "cause_hypothesis": "Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+        "error_class": "",
+        "error_detail": "",
+        "id": 4,
+        "master_tokens": 0,
+        "outcome": "ok",
+        "reward": 1.0,
+        "task_id": "AGENT",
+        "ts": "2026-12-06T23:21:37.282742+00:00",
+        "verified": true
+      },
+      {
+        "action": {
+          "context_tags": [
+            "render",
+            "docker",
+            "debian13",
+            "apt",
+            "dependency"
+          ],
+          "op": "install_native_dependencies",
+          "params": {
+            "command": "apt-get install -y --no-install-recommends libxrandr6 libglib2.0-0 libasound2",
+            "error_class": "package_not_found",
+            "lesson_id": "render-debian13-packages-2026-12"
+          },
+          "tool": "deployment.docker"
+        },
+        "cause_hypothesis": "Los nombres usados no correspondían a Debian 13: libxrandr2 y variantes t64.",
+        "error_class": "package_not_found",
+        "error_detail": "[AGENTE_REAL] E: Unable to locate package libxrandr6",
+        "id": 3,
+        "master_tokens": 0,
+        "outcome": "fail",
+        "reward": -1.0,
+        "task_id": "AGENT",
+        "ts": "2026-12-06T23:21:36.973762+00:00",
+        "verified": true
+      },
+      {
+        "action": {
+          "context_tags": [
+            "render",
+            "docker",
+            "blender",
+            "command",
+            "dependency",
+            "verified_fix"
+          ],
+          "op": "extract_blender",
+          "params": {
+            "fix": "Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+            "lesson_id": "render-blender-xz-2026-12",
+            "resolved_error_class": "command_not_found"
+          },
+          "tool": "deployment.docker"
+        },
+        "cause_hypothesis": "Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+        "error_class": "",
+        "error_detail": "",
+        "id": 2,
+        "master_tokens": 0,
+        "outcome": "ok",
+        "reward": 1.0,
+        "task_id": "AGENT",
+        "ts": "2026-12-06T23:21:36.780819+00:00",
+        "verified": true
+      },
+      {
+        "action": {
+          "context_tags": [
+            "render",
+            "docker",
+            "blender",
+            "command",
+            "dependency"
+          ],
+          "op": "extract_blender",
+          "params": {
+            "command": "tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender",
+            "error_class": "command_not_found",
+            "lesson_id": "render-blender-xz-2026-12"
+          },
+          "tool": "deployment.docker"
+        },
+        "cause_hypothesis": "La etapa blender-builder intentaba descomprimir .tar.xz sin instalar xz-utils.",
+        "error_class": "command_not_found",
+        "error_detail": "[AGENTE_REAL] tar (child): xz: Cannot exec: No such file or directory",
+        "id": 1,
+        "master_tokens": 0,
+        "outcome": "fail",
+        "reward": -1.0,
+        "task_id": "AGENT",
+        "ts": "2026-12-06T23:21:36.315160+00:00",
+        "verified": true
+      }
+    ],
+    "feedback": [],
+    "jobs": [
+      {
+        "backend": "C3",
+        "created_ts": 1796599358.8481593,
+        "id": "web-1796599358848157900",
+        "plan_mode": "safe",
+        "progress": 100,
+        "status": "completed",
+        "task_id": "T12",
+        "updated_ts": 1796599543.370028,
+        "variant": 1
+      }
+    ],
+    "lessons": [
+      {
+        "created_at": "2026-12-06T23:25:42.671286+00:00",
+        "episode_ids": [
+          5
+        ],
+        "id": 5,
+        "rule": "command_timeout: Revisar la traza completa del paso fallido y corregir la causa antes de repetir.",
+        "status": "verificada"
+      },
+      {
+        "created_at": "2026-12-06T23:21:37.669678+00:00",
+        "episode_ids": [
+          4
+        ],
+        "id": 4,
+        "rule": "Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+        "status": "verificada"
+      },
+      {
+        "created_at": "2026-12-06T23:21:37.269942+00:00",
+        "episode_ids": [
+          3
+        ],
+        "id": 3,
+        "rule": "Los nombres usados no correspondían a Debian 13: libxrandr2 y variantes t64.",
+        "status": "verificada"
+      },
+      {
+        "created_at": "2026-12-06T23:21:36.787710+00:00",
+        "episode_ids": [
+          2
+        ],
+        "id": 2,
+        "rule": "Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+        "status": "verificada"
+      },
+      {
+        "created_at": "2026-12-06T23:21:36.571678+00:00",
+        "episode_ids": [
+          1
+        ],
+        "id": 1,
+        "rule": "La etapa blender-builder intentaba descomprimir .tar.xz sin instalar xz-utils.",
+        "status": "verificada"
+      }
+    ],
+    "master": {
+      "configured": false,
+      "latest": null,
+      "model": null,
+      "notice": "La clave se guarda solo en data/web/config/master.json y nunca se devuelve por la API.",
+      "provider": null,
+      "providers": [
+        "openai",
+        "anthropic",
+        "gemini"
+      ],
+      "runs": []
+    },
+    "metrics": {
+      "consult_p95_ms": 15.624664723873138,
+      "episodes": 5,
+      "failures": 3,
+      "hypotheses": 0,
+      "learning_ratio": 1.0,
+      "memory_bytes": 81920,
+      "operational_errors": 3,
+      "real_failures": 3,
+      "reduction_vs_c0": 1.0,
+      "repeated_error_rate": 0.0,
+      "repeated_errors": 0,
+      "simulated_failures": 0,
+      "success_rate": 0.4,
+      "successes": 2,
+      "verified_lessons": 5
+    },
+    "neuromod": {
+      "ach": 0.21,
+      "da": 0.0,
+      "ht5": 0.43876266666666675,
+      "ne": 0.8944964999999998
+    },
+    "research": {
+      "available": false,
+      "brain": {},
+      "evidence": null,
+      "image": null,
+      "metadata": {},
+      "notice": "Investigación real con Playwright. Los extractos son selección determinista, no una respuesta inventada por un LLM.",
+      "pages": []
+    },
+    "runs": [
+      {
+        "attempts": 1,
+        "consult_ms": 15.624664723873138,
+        "master_tokens": 180,
+        "repeated_errors": 0,
+        "run_id": "web-1796599358848157900",
+        "seed": 1,
+        "success": 0,
+        "task_id": "T12"
+      }
+    ],
+    "thor": {
+      "available": false,
+      "blend": null,
+      "designation": "Thor nordico estilizado · avatar original de ficcion",
+      "disclaimer": "No es una persona real ni una copia de un activo existente. Modelo computacional hipotetico; sin validacion biologica.",
+      "image": null,
+      "metadata": {},
+      "reference": null,
+      "reference_source": null
+    },
+    "trace": [
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:21:36.301591+00:00",
+        "detail": "tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender\n[AGENTE_REAL] tar (child): xz: Cannot exec: No such file or directory",
+        "elapsed_ms": 0.0,
+        "episode_id": 2,
+        "id": 1,
+        "metadata": {
+          "error_class": "command_not_found",
+          "lesson_id": "render-blender-xz-2026-12"
+        },
+        "run_id": "agent-sync-1796599296301497025",
+        "sequence": 1,
+        "source": "agente",
+        "stage": "agent",
+        "status": "error",
+        "task_id": "AGENT",
+        "title": "Blender no se pudo descomprimir en Render"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:21:36.876072+00:00",
+        "detail": "Episodio de fallo #1 · corrección #2. Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+        "elapsed_ms": 0.0,
+        "episode_id": null,
+        "id": 2,
+        "metadata": {
+          "failure_episode": 1,
+          "recovery_episode": 2
+        },
+        "run_id": "agent-sync-1796599296301497025",
+        "sequence": 2,
+        "source": "cerebro Estudiante",
+        "stage": "learning",
+        "status": "ok",
+        "task_id": "AGENT",
+        "title": "Lección del agente enseñada y verificada"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:21:36.881818+00:00",
+        "detail": "apt-get install -y --no-install-recommends libxrandr6 libglib2.0-0 libasound2\n[AGENTE_REAL] E: Unable to locate package libxrandr6",
+        "elapsed_ms": 0.0,
+        "episode_id": 4,
+        "id": 3,
+        "metadata": {
+          "error_class": "package_not_found",
+          "lesson_id": "render-debian13-packages-2026-12"
+        },
+        "run_id": "agent-sync-1796599296881762945",
+        "sequence": 1,
+        "source": "agente",
+        "stage": "agent",
+        "status": "error",
+        "task_id": "AGENT",
+        "title": "Render no encontró paquetes nativos de Debian 13"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:21:37.686867+00:00",
+        "detail": "Episodio de fallo #3 · corrección #4. Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+        "elapsed_ms": 0.0,
+        "episode_id": null,
+        "id": 4,
+        "metadata": {
+          "failure_episode": 3,
+          "recovery_episode": 4
+        },
+        "run_id": "agent-sync-1796599296881762945",
+        "sequence": 2,
+        "source": "cerebro Estudiante",
+        "stage": "learning",
+        "status": "ok",
+        "task_id": "AGENT",
+        "title": "Lección del agente enseñada y verificada"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:38.848509+00:00",
+        "detail": "Plan safe para T12 v1.",
+        "elapsed_ms": 0.004079192876815796,
+        "episode_id": 5,
+        "id": 5,
+        "metadata": {
+          "plan_mode": "safe",
+          "variant": 1
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 1,
+        "source": "usuario",
+        "stage": "prompt",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Prompt recibido"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:38.857862+00:00",
+        "detail": "Python 3.13.18 · linux.",
+        "elapsed_ms": 0.015497207641601562,
+        "episode_id": 5,
+        "id": 6,
+        "metadata": {
+          "blender": false,
+          "chromium": false,
+          "platform": "linux",
+          "playwright": false,
+          "python": "3.13.18"
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 2,
+        "source": "diagnóstico",
+        "stage": "preflight",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Comprobando el entorno real"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:38.865656+00:00",
+        "detail": "/usr/local/bin/blender --version",
+        "elapsed_ms": 0.0022388994693756104,
+        "episode_id": 5,
+        "id": 7,
+        "metadata": {
+          "command": [
+            "/usr/local/bin/blender",
+            "--version"
+          ]
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 3,
+        "source": "diagnóstico",
+        "stage": "command",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Comprobando ejecutable"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.329068+00:00",
+        "detail": "s -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  \n\tbuild c++ flags:  -Wuninitialized -Wredundant-decls -Wall -Wno-invalid-offsetof -Wno-sign-compare -Wlogical-op -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Werror=return-type -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wundef -Wcomma-subscript -Wformat-signedness -Wrestrict -Wno-suggest-override -Wuninitialized -Wno-stringop-overread -Wno-stringop-overflow -Wimplicit-fallthrough=5 -Wundef -Wmissing-declarations  -march=x86-64-v2 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  \n\tbuild link flags:  -Wl,--version-script='/home/blender/git/blender-v430/blender.git/source/creator/symbols_unix.map'\n\tbuild system: CMake",
+        "elapsed_ms": 2463.3553475141525,
+        "episode_id": 5,
+        "id": 8,
+        "metadata": {
+          "returncode": 0
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 4,
+        "source": "diagnóstico",
+        "stage": "command",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Ejecutable comprobado"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.335269+00:00",
+        "detail": "Dependencias disponibles.",
+        "elapsed_ms": 2479.2675599455833,
+        "episode_id": 5,
+        "id": 9,
+        "metadata": {
+          "blender": true,
+          "blender_path": "/usr/local/bin/blender",
+          "blender_version": "s -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  ",
+          "chromium": false,
+          "platform": "linux",
+          "playwright": false,
+          "python": "3.13.18"
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 5,
+        "source": "diagnóstico",
+        "stage": "preflight",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Entorno listo"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.469969+00:00",
+        "detail": "Riesgo 0.500 · confianza 0.500. El núcleo lite no muestra castigo fuerte para esta firma.",
+        "elapsed_ms": 94.02015060186386,
+        "episode_id": 5,
+        "id": 10,
+        "metadata": {
+          "active_kc": [
+            211,
+            451,
+            469,
+            714,
+            835,
+            1172,
+            1570,
+            1754
+          ],
+          "advice": "El núcleo lite no muestra castigo fuerte para esta firma.",
+          "confidence": 0.5,
+          "risk": 0.5
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 6,
+        "source": "cerebro C3",
+        "stage": "brain",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Consulta al cerebro Estudiante"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.670490+00:00",
+        "detail": "Ejecución determinista.",
+        "elapsed_ms": 2821.2597891688347,
+        "episode_id": 5,
+        "id": 11,
+        "metadata": {},
+        "run_id": "web-1796599358848157900",
+        "sequence": 7,
+        "source": "entorno",
+        "stage": "task",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Ejecutando T12 en el entorno real"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.677006+00:00",
+        "detail": "Cargando implementación y verificador.",
+        "elapsed_ms": 0.025425106287002563,
+        "episode_id": 5,
+        "id": 12,
+        "metadata": {},
+        "run_id": "web-1796599358848157900",
+        "sequence": 8,
+        "source": "sistema",
+        "stage": "task",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Preparando T12 v1"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.778998+00:00",
+        "detail": "Ejecución determinista del entorno.",
+        "elapsed_ms": 102.00654715299606,
+        "episode_id": 5,
+        "id": 13,
+        "metadata": {},
+        "run_id": "web-1796599358848157900",
+        "sequence": 9,
+        "source": "sistema",
+        "stage": "task",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Ejecutando T12"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:22:41.786020+00:00",
+        "detail": "/usr/local/bin/blender -b --factory-startup --python /var/data/workspaces/C3/T12/T12_v1/blender_task.py",
+        "elapsed_ms": 0.015560537576675415,
+        "episode_id": 5,
+        "id": 14,
+        "metadata": {
+          "command": [
+            "/usr/local/bin/blender",
+            "-b",
+            "--factory-startup",
+            "--python",
+            "/var/data/workspaces/C3/T12/T12_v1/blender_task.py"
+          ],
+          "timeout_seconds": 180
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 10,
+        "source": "Blender",
+        "stage": "command",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Ejecutando Blender headless"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:42.473856+00:00",
+        "detail": "Tiempo límite: 180 s.",
+        "elapsed_ms": 180686.6823658347,
+        "episode_id": 5,
+        "id": 15,
+        "metadata": {},
+        "run_id": "web-1796599358848157900",
+        "sequence": 11,
+        "source": "Blender",
+        "stage": "command",
+        "status": "error",
+        "task_id": "T12",
+        "title": "Blender superó el tiempo límite"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:42.486390+00:00",
+        "detail": "command_timeout: Blender superó el tiempo límite de 180 s.",
+        "elapsed_ms": 180809.3676008284,
+        "episode_id": 5,
+        "id": 16,
+        "metadata": {
+          "timeout_seconds": 180
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 12,
+        "source": "entorno",
+        "stage": "task",
+        "status": "error",
+        "task_id": "T12",
+        "title": "Falló T12"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:42.493826+00:00",
+        "detail": "summary.json",
+        "elapsed_ms": 180816.84559583664,
+        "episode_id": 5,
+        "id": 17,
+        "metadata": {
+          "artifacts": [
+            "/var/data/workspaces/C3/T12/T12_v1/summary.json"
+          ]
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 13,
+        "source": "entorno",
+        "stage": "artifact",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Entregable preparado"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:42.501992+00:00",
+        "detail": "Resultado fail · clase command_timeout.",
+        "elapsed_ms": 183653.5402610898,
+        "episode_id": 5,
+        "id": 18,
+        "metadata": {},
+        "run_id": "web-1796599358848157900",
+        "sequence": 14,
+        "source": "memoria",
+        "stage": "episode",
+        "status": "running",
+        "task_id": "T12",
+        "title": "Registrando episodio y lección"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:43.269973+00:00",
+        "detail": "FAIL · command_timeout · lección verificada.",
+        "elapsed_ms": 184421.4438945055,
+        "episode_id": null,
+        "id": 19,
+        "metadata": {
+          "episode_id": 5,
+          "error_class": "command_timeout",
+          "outcome": "fail"
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 15,
+        "source": "memoria",
+        "stage": "episode",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Episodio #5 guardado"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:43.277685+00:00",
+        "detail": "Riesgo 0.500 → 0.741 · 128 sinapsis modificadas · 8 KC activas.",
+        "elapsed_ms": 184429.21587079763,
+        "episode_id": null,
+        "id": 20,
+        "metadata": {
+          "active_kc": [
+            211,
+            451,
+            469,
+            714,
+            835,
+            1172,
+            1570,
+            1754
+          ],
+          "backend": "C3",
+          "changed_synapses": 128,
+          "current_risk": 0.7407748991821539,
+          "episode_id": 5,
+          "learning_mode": "castigo",
+          "repeated_error": false,
+          "risk_after": 0.7407748991821539,
+          "risk_before": 0.5,
+          "total_synapses": 32000
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 16,
+        "source": "cerebro C3",
+        "stage": "learning",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Castigo aplicado al cerebro"
+      },
+      {
+        "backend": "C3",
+        "created_at": "2026-12-06T23:25:43.283237+00:00",
+        "detail": "summary.json",
+        "elapsed_ms": 184434.80172380805,
+        "episode_id": null,
+        "id": 21,
+        "metadata": {
+          "artifacts": [
+            {
+              "kind": "json",
+              "name": "summary.json",
+              "size": 81,
+              "url": "/artifacts/C3/T12/T12_v1/summary.json"
+            }
+          ]
+        },
+        "run_id": "web-1796599358848157900",
+        "sequence": 17,
+        "source": "entorno",
+        "stage": "artifact",
+        "status": "ok",
+        "task_id": "T12",
+        "title": "Entregable disponible"
+      }
+    ]
+  },
+  "status": "completed",
+  "task_id": "T12",
+  "updated_ts": 1796599543.370028,
+  "variant": 1
+}

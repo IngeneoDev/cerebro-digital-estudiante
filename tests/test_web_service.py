@@ -106,6 +106,17 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     rated = client.post("/api/feedback", json={"target": "master", "run_id": "master-route", "rating": 1})
     assert rated.status_code == 200
     assert rated.get_json()["state"]["master"]["latest"]["rating"] == 1
+    started = client.post("/api/run/start", json={"backend": "C3", "task_id": "T01", "variant": 1, "prompt": "Prompt solo desde la web"})
+    assert started.status_code == 202
+    job_id = started.get_json()["job"]["id"]
+    import time
+    for _ in range(100):
+        job = client.get(f"/api/jobs/{job_id}").get_json()
+        if job["status"] == "completed":
+            break
+        time.sleep(0.02)
+    assert job["status"] == "completed"
+    assert job["event"]["instruction"] == "Prompt solo desde la web"
     synced = client.post("/api/agent/sync", json={"backend": "C3"})
     assert synced.status_code == 200
     assert synced.get_json()["added"] == 2

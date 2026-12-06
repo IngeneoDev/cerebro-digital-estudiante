@@ -267,7 +267,7 @@ bpy.ops.object.light_add(type='AREA', location=(1.0,3.5,4.2)); bpy.context.objec
 world = bpy.data.worlds.new('World') if not bpy.data.worlds else bpy.data.worlds[0]
 world.use_nodes = True; world.node_tree.nodes['Background'].inputs[0].default_value = (0.65,0.67,0.70,1); world.node_tree.nodes['Background'].inputs[1].default_value = 0.55; bpy.context.scene.world = world
 scene = bpy.context.scene
-scene.render.engine = 'CYCLES'; scene.cycles.samples = 48; scene.cycles.use_denoising = False
+scene.render.engine = 'CYCLES'; scene.cycles.samples = 16; scene.cycles.use_denoising = False
 scene.view_settings.view_transform = 'Standard'; scene.view_settings.look = 'None'; scene.view_settings.exposure = -0.15
 scene.render.resolution_x = 640; scene.render.resolution_y = 720; scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = 'PNG'; scene.render.filepath = {str(output)!r}

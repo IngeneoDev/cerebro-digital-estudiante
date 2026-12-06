@@ -174,7 +174,7 @@ def run():
         task_id=str(payload.get("task_id", "T01")),
         variant=int(payload.get("variant", 1)),
         plan_mode=str(payload.get("plan_mode", "safe")),
-        instruction=str(payload.get("instruction", "")),
+        instruction=str(payload.get("instruction") or payload.get("prompt", "")),
         urls=[str(url) for url in raw_urls][:3] if isinstance(raw_urls, list) else None,
     )
     return jsonify(result)
@@ -191,7 +191,7 @@ def run_start():
         task_id=str(payload.get("task_id", "T01")),
         variant=int(payload.get("variant", 1)),
         plan_mode=str(payload.get("plan_mode", "safe")),
-        instruction=str(payload.get("instruction", "")),
+        instruction=str(payload.get("instruction") or payload.get("prompt", "")),
         urls=[str(url) for url in raw_urls][:3] if isinstance(raw_urls, list) else None,
     )
     return jsonify(result), 202
