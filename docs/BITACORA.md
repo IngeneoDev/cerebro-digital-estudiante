@@ -169,3 +169,14 @@
   notificar automáticamente a este chat. OFF ejecuta Blender directamente.
 - El resultado muestra foto real y render lado a lado, con métrica de paleta y
   descargas.
+
+### Comparativa Maestro vs Estudiante con revelado explícito
+
+- Añadido `static/maestro/cr7_maestro.png`: referencia visual conceptual del
+  maestro generada con IA a partir de la foto de Portugal; no es una malla 3D.
+- La consola muestra Maestro vs Estudiante y oculta inicialmente el resultado del
+  Estudiante.
+- “Hacer tarea Estudiante” ejecuta y revela; “Mostrar aprendizaje Estudiante”
+  revela el último render sin ejecutar una tarea nueva.
+- Añadidas pruebas de ruta, presencia de la comparativa y servicio del recurso
+  del maestro.

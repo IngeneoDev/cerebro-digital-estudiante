@@ -247,7 +247,10 @@
       <div class="command-top"><h3>1 · Prompt</h3><span id="teacherModeLabel">modo Estudiante · ejecución directa</span></div>
       <div class="command-row">
         <textarea id="instruction" aria-label="Prompt para el Estudiante o el maestro">Crea un clon digital en 3D de CR7 lo más parecido posible a la foto real de referencia: camiseta roja de Portugal, detalles verdes, pantalón corto verde, dorsal 7 y brazos cruzados. Ejecuta Blender, genera el PNG y compara el resultado con la foto.</textarea>
-        <button class="primary" id="runBtn">Enviar al Estudiante</button>
+        <div style="display:grid;gap:8px;min-width:210px">
+          <button class="primary" id="runBtn">Hacer tarea Estudiante</button>
+          <button class="ghost" id="revealBtn">Mostrar aprendizaje Estudiante</button>
+        </div>
       </div>
       <div class="controls">
         <label class="control">Tarea <select id="taskSelect"></select></label>
@@ -260,19 +263,18 @@
     </section>
 
     <section class="panel" id="liveResult" style="padding:18px;border-color:#35566d">
-      <div class="panel-head"><h3>Resultado del Estudiante</h3><span class="badge" id="resultStatus">preparando ejecución</span></div>
+      <div class="panel-head"><h3>Comparativa · Maestro vs Estudiante</h3><span class="badge" id="resultStatus">Estudiante en espera</span></div>
       <div style="display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:20px;align-items:start;margin-top:14px">
         <div id="resultImageWrap" style="position:relative;min-height:420px;border:1px solid #2c4258;border-radius:12px;background:#050a11;display:grid;place-items:center;overflow:hidden">
           <div id="comparisonGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:1px;width:100%;background:#26384d">
-            <figure style="margin:0;background:#e5e7eb"><img id="referenceImage" src="/static/references/cr7_reference.jpg" alt="Foto real de referencia de Cristiano Ronaldo con Portugal" style="width:100%;height:560px;object-fit:cover;display:block"><figcaption style="padding:7px 9px;font-size:11px;color:#334155;background:#e5e7eb">Foto real · Getty Images</figcaption></figure>
-            <figure style="margin:0;background:#050a11"><img id="resultImage" src="/artifacts/C3/T12/T12_v1/cr7.png" alt="Resultado real del Estudiante: avatar futbolístico estilizado de CR7" style="width:100%;height:560px;object-fit:contain;display:block"><figcaption style="padding:7px 9px;font-size:11px;color:#93a7c0;background:#050a11">Estudiante · render 3D</figcaption></figure>
+            <figure id="teacherFigure" style="margin:0;background:#e5e7eb"><img id="teacherImage" src="/static/maestro/cr7_maestro.png" alt="Resultado conceptual del Maestro para CR7" style="width:100%;height:560px;object-fit:cover;display:block"><figcaption style="padding:7px 9px;font-size:11px;color:#334155;background:#e5e7eb">Maestro · render conceptual IA</figcaption></figure>
+            <figure style="margin:0;background:#050a11;position:relative;min-height:560px"><img id="resultImage" src="/artifacts/C3/T12/T12_v1/cr7.png" alt="Resultado real del Estudiante: avatar futbolístico estilizado de CR7" hidden style="width:100%;height:560px;object-fit:contain;display:block"><div id="resultPlaceholder" style="position:absolute;inset:0;background:#08111c;padding:24px;text-align:center;color:var(--muted);display:grid;place-content:center"><div style="font-size:32px;margin-bottom:10px">🎓</div><strong>Resultado del Estudiante oculto</strong><p>Pulsa <b>Hacer tarea Estudiante</b> para ejecutarlo o <b>Mostrar aprendizaje Estudiante</b> para ver su último resultado.</p></div><figcaption style="padding:7px 9px;font-size:11px;color:#93a7c0;background:#050a11">Estudiante · render 3D</figcaption></figure>
           </div>
-          <div id="resultPlaceholder" hidden style="position:absolute;inset:0;background:#08111cef;padding:30px;text-align:center;color:var(--muted);display:grid;place-content:center"><div style="font-size:34px;margin-bottom:10px">⚡</div><strong>El Estudiante está construyendo la escena…</strong><p>Blender se está ejecutando. El PNG aparecerá aquí al terminar.</p></div>
         </div>
         <div>
           <div class="eyebrow">Entregable verificable</div>
           <h3 id="resultTitle" style="font-size:22px;margin:5px 0 8px">CR7 · avatar futbolístico estilizado · T12</h3>
-          <p id="resultMeta" style="color:var(--muted);font-size:13px;margin:0 0 12px">Cargando el último resultado real del entorno.</p>
+          <p id="resultMeta" style="color:var(--muted);font-size:13px;margin:0 0 12px">El resultado del Estudiante permanece oculto hasta que lo solicites.</p>
           <div class="metrics" id="resultMetrics" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px">
             <div class="metric"><label>Objetos</label><strong id="rObjects">—</strong><small>malla 3D</small></div>
             <div class="metric"><label>Materiales</label><strong id="rMaterials">—</strong><small>PBR</small></div>
@@ -280,8 +282,8 @@
             <div class="metric"><label>Consulta</label><strong id="rConsult" style="font-size:16px">—</strong><small>latencia C3</small></div>
           </div>
           <div class="checks" id="resultChecks"></div>
-          <p id="comparisonNote" style="font-size:12px;color:var(--muted);margin:12px 0 0">Comparación de paleta y pose con la foto real. Esta métrica no verifica identidad facial ni demuestra un clon idéntico.</p>
-          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download>Abrir PNG</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download>Descargar .blend</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
+          <p id="comparisonNote" style="font-size:12px;color:var(--muted);margin:12px 0 0">El maestro muestra una referencia visual conceptual generada con IA; el Estudiante entrega una malla 3D procedural. La paleta se compara con la foto real, pero no se verifica identidad facial.</p>
+          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" href="/static/references/cr7_reference.jpg" target="_blank">Ver foto real</a><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download hidden>Abrir PNG Estudiante</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download hidden>Descargar .blend</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
         </div>
       </div>
     </section>
@@ -539,7 +541,7 @@
     function renderStudentResult(event, state) {
       const isCr7 = event.task_id === 'T12';
       const avatar = isCr7 ? (state.cr7 || {}) : (state.thor || {});
-      $('referenceImage').hidden = !isCr7;
+      $('teacherFigure').hidden = !isCr7;
       $('comparisonGrid').style.gridTemplateColumns = isCr7 ? '1fr 1fr' : '1fr';
       if (['T11', 'T12'].includes(event.task_id) && avatar.available) {
         $('resultImage').hidden = false;
@@ -572,18 +574,29 @@
       $('livePillText').textContent = passed ? 'docente en vivo · resultado verificado' : 'docente en vivo · episodio registrado';
     }
 
-    async function loadStoredArtifact(state) {
+    async function loadStoredArtifact(state, reveal = false) {
       const avatar = state.cr7?.available ? state.cr7 : (state.thor || {});
       const taskId = state.cr7?.available ? 'T12' : 'T11';
       const stem = taskId === 'T12' ? 'cr7' : 'thor';
-      $('referenceImage').hidden = taskId !== 'T12';
+      $('teacherFigure').hidden = taskId !== 'T12';
       $('comparisonGrid').style.gridTemplateColumns = taskId === 'T12' ? '1fr 1fr' : '1fr';
       $('resultTitle').textContent = taskId === 'T12' ? 'CR7 · avatar futbolístico estilizado · T12' : 'Thor nórdico estilizado · T11';
       if (!avatar.available) {
         $('resultPlaceholder').hidden = false;
         $('resultImage').hidden = true;
-        $('resultPlaceholder').innerHTML = '<strong>Todavía no hay un PNG guardado.</strong><p>El docente ejecutará la tarea en vivo.</p>';
-        $('resultStatus').textContent = 'sin resultado aún';
+        $('resultPlaceholder').innerHTML = '<strong>Todavía no hay un resultado del Estudiante.</strong><p>Pulsa “Hacer tarea Estudiante” para ejecutarlo.</p>';
+        $('resultStatus').textContent = 'Estudiante en espera';
+        return;
+      }
+      if (!reveal) {
+        $('resultPlaceholder').hidden = false;
+        $('resultImage').hidden = true;
+        $('resultPng').hidden = true;
+        $('resultBlend').hidden = true;
+        $('resultPlaceholder').innerHTML = '<div style="font-size:32px;margin-bottom:10px">🎓</div><strong>Resultado del Estudiante oculto</strong><p>Pulsa <b>Hacer tarea Estudiante</b> para ejecutarlo o <b>Mostrar aprendizaje Estudiante</b> para ver su último resultado.</p>';
+        $('resultStatus').textContent = 'Estudiante en espera';
+        $('resultStatus').className = 'badge sim';
+        $('resultMeta').textContent = 'El resultado del Estudiante permanece oculto hasta que lo solicites.';
         return;
       }
       $('resultImage').hidden = false;
@@ -631,7 +644,29 @@
         const state = await api(`/api/state?backend=${backend}`);
         renderState(state);
         await loadStoredArtifact(state);
+        return state;
       } catch (error) { toast(error.message); }
+    }
+
+    async function revealStudent() {
+      if (busy) return;
+      busy = true;
+      $('revealBtn').disabled = true;
+      $('revealBtn').textContent = 'Cargando aprendizaje…';
+      try {
+        const state = await loadState();
+        if (!state) throw Error('No se pudo cargar el estado del Estudiante');
+        await loadStoredArtifact(state, true);
+        $('resultStatus').textContent = 'aprendizaje Estudiante mostrado';
+        $('resultStatus').className = 'badge ok';
+        $('livePillText').textContent = 'Estudiante · aprendizaje mostrado';
+        toast('Se mostró el último aprendizaje guardado; no se ejecutó una tarea nueva.');
+      } catch (error) { toast(error.message); }
+      finally {
+        busy = false;
+        $('revealBtn').disabled = false;
+        $('revealBtn').textContent = 'Mostrar aprendizaje Estudiante';
+      }
     }
 
     function currentPromptPayload() {
@@ -690,7 +725,7 @@
       finally {
         busy = false;
         $('runBtn').disabled = false;
-        $('runBtn').textContent = 'Enviar al Estudiante';
+        $('runBtn').textContent = 'Hacer tarea Estudiante';
       }
     }
 
@@ -722,7 +757,7 @@
     $('masterSwitch').addEventListener('change', event => {
       const master = event.target.checked;
       $('masterSwitchLabel').textContent = master ? 'ON · Maestro' : 'OFF · Estudiante';
-      $('runBtn').textContent = master ? 'Enviar al Maestro' : 'Enviar al Estudiante';
+      $('runBtn').textContent = master ? 'Enviar al Maestro' : 'Hacer tarea Estudiante';
       $('teacherModeLabel').textContent = master ? 'modo Maestro · bandeja de este chat' : 'modo Estudiante · ejecución directa';
       $('livePillText').textContent = master ? 'modo maestro · listo para recibir prompt' : 'modo Estudiante · listo';
     });
@@ -732,6 +767,7 @@
       document.querySelectorAll('#planMode button').forEach(item => item.classList.toggle('active', item === button));
     }));
     $('runBtn').addEventListener('click', runTask);
+    $('revealBtn').addEventListener('click', revealStudent);
     $('demoBtn').addEventListener('click', async () => {
       if (busy) return;
       busy = true;

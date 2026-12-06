@@ -61,7 +61,11 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     assert 'id="masterSwitch"' in html
     assert '1 · Prompt' in html
     assert 'Crea un clon digital en 3D de CR7' in html
-    assert 'Resultado del Estudiante' in html
+    assert 'Comparativa · Maestro vs Estudiante' in html
+    assert 'id="teacherImage"' in html
+    assert 'id="revealBtn"' in html
+    assert 'id="resultImage"' in html and 'hidden style=' in html
+    assert client.get("/static/maestro/cr7_maestro.png").status_code == 200
     assert client.get("/brain3d").status_code == 200
     assert client.get("/cortex3d").status_code == 200
     assert client.get("/thor").status_code == 200

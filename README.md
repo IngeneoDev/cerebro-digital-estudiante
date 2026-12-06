@@ -125,3 +125,11 @@ La consola principal tiene un campo **Prompt** y un switch:
 
 El panel “Resultado del Estudiante” compara foto y render, y muestra episodio,
 verificaciones, métricas y descargas.
+
+### Comparativa Maestro vs Estudiante
+
+La consola muestra siempre el resultado conceptual del Maestro y mantiene oculto
+el render del Estudiante. El botón **Hacer tarea Estudiante** ejecuta Blender y
+revela su entrega; **Mostrar aprendizaje Estudiante** revela el último resultado
+guardado sin crear un episodio nuevo. La imagen del Maestro es una referencia
+visual generada con IA, no una malla `.blend` ni una reconstrucción biométrica.
