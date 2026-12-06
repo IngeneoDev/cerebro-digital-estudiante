@@ -40,6 +40,45 @@ def thor_evidence():
     return jsonify(service.thor_evidence(request.args.get("backend", "C3")))
 
 
+@app.get("/api/master/status")
+def master_status():
+    return jsonify(service.master_status(request.args.get("backend", "C3")))
+
+
+@app.post("/api/master/config")
+def master_config():
+    payload = request.get_json(silent=True) or {}
+    result = service.configure_master(
+        provider=str(payload.get("provider", "openai")),
+        model=str(payload.get("model", "")),
+        api_key=str(payload.get("api_key", "")),
+    )
+    return jsonify({"config": result, "state": service.state(str(payload.get("backend", "C3")))})
+
+
+@app.post("/api/master/run")
+def master_run():
+    payload = request.get_json(silent=True) or {}
+    result = service.run_master(
+        prompt=str(payload.get("prompt", "")),
+        backend=str(payload.get("backend", "C3")),
+        task_id=str(payload.get("task_id", "T12")),
+    )
+    return jsonify(result)
+
+
+@app.post("/api/feedback")
+def feedback():
+    payload = request.get_json(silent=True) or {}
+    result = service.rate(
+        target=str(payload.get("target", "")),
+        run_id=str(payload.get("run_id", "")),
+        rating=int(payload.get("rating", 0)),
+        backend=str(payload.get("backend", "C3")),
+    )
+    return jsonify(result)
+
+
 @app.get("/api/maestro/outbox")
 def maestro_outbox():
     return jsonify({"items": service.master_outbox()})

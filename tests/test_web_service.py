@@ -65,7 +65,14 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     assert 'id="teacherImage"' in html
     assert 'id="revealBtn"' in html
     assert 'id="resultImage"' in html and 'hidden style=' in html
+    assert 'id="masterProvider"' in html
+    assert 'id="masterLike"' in html and 'id="studentDislike"' in html
     assert client.get("/static/maestro/cr7_maestro.png").status_code == 200
+    assert client.get("/api/master/status").get_json()["configured"] is False
+    configured = client.post("/api/master/config", json={"provider": "openai", "model": "gpt-4.1-mini", "api_key": "test-secret"})
+    assert configured.status_code == 200
+    assert configured.get_json()["config"]["configured"] is True
+    assert "test-secret" not in configured.get_data(as_text=True)
     assert client.get("/brain3d").status_code == 200
     assert client.get("/cortex3d").status_code == 200
     assert client.get("/thor").status_code == 200
@@ -84,4 +91,8 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     assert client.get("/api/maestro/outbox").get_json()["items"][0]["id"] == item["id"]
     updated = client.post("/api/maestro/update", json={"id": item["id"], "status": "completed", "note": "procesado"})
     assert updated.get_json()["item"]["status"] == "completed"
+    webapp.service.get("C3").memory.add_master_run(run_id="master-route", task_id="T12", prompt="CR7", provider="openai", model="test", status="completed")
+    rated = client.post("/api/feedback", json={"target": "master", "run_id": "master-route", "rating": 1})
+    assert rated.status_code == 200
+    assert rated.get_json()["state"]["master"]["latest"]["rating"] == 1
     webapp.service.close()

@@ -13,6 +13,7 @@ import numpy as np
 from estudiante.api import Estudiante
 from estudiante.core_lite import LiteConfig, LiteCore
 from estudiante.cortical_hypothesis import observe as observe_cortical
+from estudiante.master_llm import MasterNotConfigured, execute_master, load_config, save_config
 from estudiante.memory import Episode
 from estudiante.protocol import ActionSignature
 from estudiante.tasks import run_task as run_environment_task
@@ -50,6 +51,7 @@ class BrainService:
         self._clients: dict[str, Estudiante] = {}
         self._lock = threading.RLock()
         self._run_lock = threading.Lock()
+        self._master_lock = threading.Lock()
 
     def close(self) -> None:
         with self._lock:
@@ -205,6 +207,61 @@ class BrainService:
             "memory_bytes": client.memory.path.stat().st_size,
         }
 
+    def master_status(self, backend: str = "C3") -> dict[str, Any]:
+        config = load_config(self.root)
+        with self._lock:
+            client = self.get(backend)
+            latest = client.memory.latest_master_run("T12")
+            runs = client.memory.list_master_runs(task_id="T12", limit=10)
+        return {**config.public_status(), "latest": latest, "runs": runs}
+
+    def configure_master(self, *, provider: str, model: str, api_key: str) -> dict[str, Any]:
+        config = save_config(self.root, provider=provider, model=model, api_key=api_key)
+        return config.public_status()
+
+    def run_master(self, *, prompt: str, backend: str = "C3", task_id: str = "T12") -> dict[str, Any]:
+        prompt = prompt.strip()
+        if not prompt:
+            raise ValueError("Escribe un prompt para el cerebro maestro")
+        if task_id != "T12":
+            raise ValueError("El cerebro maestro ejecuta por ahora la tarea T12 de CR7")
+        config = load_config(self.root)
+        if not config.configured:
+            raise MasterNotConfigured("El cerebro maestro no está configurado. Añade un proveedor y su clave API.")
+        run_id = f"master-{time.time_ns()}"
+        with self._lock:
+            client = self.get(backend)
+            client.memory.add_master_run(run_id=run_id, task_id=task_id, prompt=prompt, provider=config.provider, model=config.model, status="pending")
+        with self._master_lock:
+            try:
+                result = execute_master(prompt, root=self.root, task_id=task_id)
+                with self._lock:
+                    client.memory.update_master_run(
+                        run_id,
+                        status="completed",
+                        image=result["image"],
+                        blend=result["blend"],
+                        script=result["script"],
+                        explanation=f"Ejecutado con {config.provider}/{config.model}; script Blender guardado y render producido.",
+                    )
+                return {"event": {"id": run_id, "status": "completed", **result}, "state": self.state(backend)}
+            except Exception as error:
+                with self._lock:
+                    client.memory.update_master_run(run_id, status="error", error=str(error))
+                return {"event": {"id": run_id, "status": "error", "error": str(error)}, "state": self.state(backend)}
+
+    def rate(self, *, target: str, run_id: str, rating: int, backend: str = "C3") -> dict[str, Any]:
+        if target not in {"master", "student"} or rating not in {-1, 1}:
+            raise ValueError("Calificación no válida")
+        with self._lock:
+            client = self.get(backend)
+            if target == "student" and client.memory.get_episode(int(run_id)) is None:
+                raise ValueError("Episodio del Estudiante no encontrado")
+            if target == "master" and not any(item["id"] == run_id for item in client.memory.list_master_runs(limit=1000)):
+                raise ValueError("Ejecución del Maestro no encontrada")
+            client.memory.add_feedback(target=target, run_id=run_id, rating=rating)
+            return {"feedback": {"target": target, "run_id": run_id, "rating": rating}, "state": self.state(backend)}
+
     def state(self, backend: str) -> dict[str, Any]:
         with self._lock:
             client = self.get(backend)
@@ -250,6 +307,8 @@ class BrainService:
                 "cortical": observe_cortical(reversed(client.memory.list_episodes(limit=100_000))),
                 "thor": self._avatar_status(backend.upper(), "T11", "thor"),
                 "cr7": self._avatar_status(backend.upper(), "T12", "cr7"),
+                "master": self.master_status(backend.upper()),
+                "feedback": client.memory.list_feedback(limit=20),
             }
 
     def _thor_status(self, backend: str = "C3") -> dict[str, Any]:
@@ -370,14 +429,29 @@ class BrainService:
             with self._lock:
                 client = self.get(backend)
                 spec, action = self._action(task_id, variant, plan_mode)
+                learning_source = client.memory.latest_master_run(task_id, rating=1) if task_id == "T12" else None
+                if learning_source:
+                    action = ActionSignature(
+                        action.tool,
+                        action.op,
+                        {**action.params, "teacher_source": learning_source["id"]},
+                        action.context_tags,
+                    )
                 started = time.perf_counter()
                 consultation = client.consult(task_id, action)
                 consult_ms = (time.perf_counter() - started) * 1000.0
+            student_workspace = self.workspace_dir / backend.upper() / task_id
             environment = run_environment_task(
                 task_id,
                 variant=variant,
-                workspace=self.workspace_dir / backend.upper() / task_id,
+                workspace=student_workspace,
             )
+            if learning_source and learning_source.get("script") and Path(learning_source["script"]).is_file():
+                import shutil
+
+                reference_dir = student_workspace / f"{task_id}_v{variant}"
+                reference_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(learning_source["script"], reference_dir / "teacher_reference.py")
             simulated = plan_mode == "risky"
             if simulated:
                 outcome = "fail"
@@ -454,6 +528,12 @@ class BrainService:
                         "environment_checks": environment.checks,
                         "environment_metrics": environment.metrics,
                         "environment_exception": environment.exception,
+                        "learning_source": None if not learning_source else {
+                            "id": learning_source["id"],
+                            "provider": learning_source["provider"],
+                            "model": learning_source["model"],
+                            "rating": learning_source["rating"],
+                        },
                     },
                     "state": self.state(backend),
                 }

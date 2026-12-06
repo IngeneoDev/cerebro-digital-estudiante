@@ -118,18 +118,22 @@ fotogramétrica.
 La consola principal tiene un campo **Prompt** y un switch:
 
 - **OFF · Estudiante:** ejecuta la tarea directamente con Blender.
-- **ON · Maestro:** guarda el prompt en `data/web/maestro/outbox.jsonl` y deja al
-  Estudiante en espera. Como el servidor no puede escribir automáticamente en
-  este chat, el maestro de Arena lo procesa en su siguiente turno; la UI lo
-  indica expresamente.
+- **ON · Maestro LLM:** envía el prompt y la foto de referencia a OpenAI,
+  Anthropic o Gemini, ejecuta el script Blender devuelto y guarda su resultado.
 
-El panel “Resultado del Estudiante” compara foto y render, y muestra episodio,
-verificaciones, métricas y descargas.
+El usuario configura proveedor, modelo y API key en la sección **Configurar
+cerebro maestro**. La clave se guarda en `data/web/config/master.json`, con
+permisos restringidos, y nunca se devuelve por la API.
 
-### Comparativa Maestro vs Estudiante
+### Maestro vs Estudiante y calificación
 
-La consola muestra siempre el resultado conceptual del Maestro y mantiene oculto
-el render del Estudiante. El botón **Hacer tarea Estudiante** ejecuta Blender y
-revela su entrega; **Mostrar aprendizaje Estudiante** revela el último resultado
-guardado sin crear un episodio nuevo. La imagen del Maestro es una referencia
-visual generada con IA, no una malla `.blend` ni una reconstrucción biométrica.
+La comparativa muestra ambos resultados con botones **Like/Dislike** independientes.
+El Estudiante permanece oculto hasta pulsar **Hacer tarea Estudiante** o **Mostrar
+aprendizaje Estudiante**. Una ejecución del Maestro calificada con Like se guarda
+como fuente de enseñanza; su script se copia al workspace del Estudiante y su ID
+se incorpora a la firma del episodio. Un Dislike la excluye como fuente.
+
+El Estudiante sigue siendo un modelo procedural propio: aprender de un maestro
+significa usar su ejecución aprobada como referencia y registro, no copiar sus
+pesos ni afirmar que comprende como un humano. Las ejecuciones y calificaciones
+se guardan en SQLite para inspección y reproducción.

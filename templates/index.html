@@ -262,13 +262,32 @@
       </div>
     </section>
 
+    <details class="panel" style="padding:14px 18px;margin-bottom:16px">
+      <summary style="cursor:pointer;font-weight:650">Configurar cerebro maestro · LLM</summary>
+      <div style="display:grid;grid-template-columns:160px 1fr 1fr auto;gap:10px;align-items:end;margin-top:12px">
+        <label class="control">Proveedor<select id="masterProvider"><option value="openai">OpenAI · ChatGPT</option><option value="anthropic">Anthropic · Claude</option><option value="gemini">Google · Gemini</option></select></label>
+        <label class="control">Modelo<input id="masterModel" placeholder="gpt-4.1-mini"></label>
+        <label class="control">API key<input id="masterKey" type="password" placeholder="Pegar clave del proveedor" autocomplete="off"></label>
+        <button class="primary" id="saveMasterBtn">Guardar configuración</button>
+      </div>
+      <p id="masterConfigStatus" style="font-size:12px;color:var(--muted);margin:10px 0 0">Comprobando configuración del maestro…</p>
+    </details>
+
     <section class="panel" id="liveResult" style="padding:18px;border-color:#35566d">
       <div class="panel-head"><h3>Comparativa · Maestro vs Estudiante</h3><span class="badge" id="resultStatus">Estudiante en espera</span></div>
       <div style="display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:20px;align-items:start;margin-top:14px">
         <div id="resultImageWrap" style="position:relative;min-height:420px;border:1px solid #2c4258;border-radius:12px;background:#050a11;display:grid;place-items:center;overflow:hidden">
           <div id="comparisonGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:1px;width:100%;background:#26384d">
-            <figure id="teacherFigure" style="margin:0;background:#e5e7eb"><img id="teacherImage" src="/static/maestro/cr7_maestro.png" alt="Resultado conceptual del Maestro para CR7" style="width:100%;height:560px;object-fit:cover;display:block"><figcaption style="padding:7px 9px;font-size:11px;color:#334155;background:#e5e7eb">Maestro · render conceptual IA</figcaption></figure>
-            <figure style="margin:0;background:#050a11;position:relative;min-height:560px"><img id="resultImage" src="/artifacts/C3/T12/T12_v1/cr7.png" alt="Resultado real del Estudiante: avatar futbolístico estilizado de CR7" hidden style="width:100%;height:560px;object-fit:contain;display:block"><div id="resultPlaceholder" style="position:absolute;inset:0;background:#08111c;padding:24px;text-align:center;color:var(--muted);display:grid;place-content:center"><div style="font-size:32px;margin-bottom:10px">🎓</div><strong>Resultado del Estudiante oculto</strong><p>Pulsa <b>Hacer tarea Estudiante</b> para ejecutarlo o <b>Mostrar aprendizaje Estudiante</b> para ver su último resultado.</p></div><figcaption style="padding:7px 9px;font-size:11px;color:#93a7c0;background:#050a11">Estudiante · render 3D</figcaption></figure>
+            <figure id="teacherFigure" style="margin:0;background:#e5e7eb;position:relative;min-height:560px">
+              <img id="teacherImage" src="/static/maestro/cr7_maestro.png" alt="Resultado de ejecución del cerebro Maestro" hidden style="width:100%;height:560px;object-fit:contain;display:block;background:#e5e7eb">
+              <div id="masterPlaceholder" style="position:absolute;inset:0;background:#e5e7eb;padding:24px;text-align:center;color:#334155;display:grid;place-content:center"><div style="font-size:32px;margin-bottom:10px">🧠</div><strong>Maestro sin ejecutar</strong><p>Activa el switch y pulsa <b>Ejecutar Maestro</b>.</p></div>
+              <figcaption style="padding:7px 9px;font-size:11px;color:#334155;background:#e5e7eb"><span id="masterCaption">Maestro · LLM</span><div style="display:flex;gap:6px;margin-top:6px"><button id="masterLike" class="ghost" disabled style="padding:4px 8px">👍 Like</button><button id="masterDislike" class="ghost" disabled style="padding:4px 8px">👎 Dislike</button></div></figcaption>
+            </figure>
+            <figure style="margin:0;background:#050a11;position:relative;min-height:560px">
+              <img id="resultImage" src="/artifacts/C3/T12/T12_v1/cr7.png" alt="Resultado real del Estudiante: avatar futbolístico estilizado de CR7" hidden style="width:100%;height:560px;object-fit:contain;display:block">
+              <div id="resultPlaceholder" style="position:absolute;inset:0;background:#08111c;padding:24px;text-align:center;color:var(--muted);display:grid;place-content:center"><div style="font-size:32px;margin-bottom:10px">🎓</div><strong>Resultado del Estudiante oculto</strong><p>Pulsa <b>Hacer tarea Estudiante</b> para ejecutarlo o <b>Mostrar aprendizaje Estudiante</b> para ver su último resultado.</p></div>
+              <figcaption style="padding:7px 9px;font-size:11px;color:#93a7c0;background:#050a11"><span id="studentCaption">Estudiante · render 3D</span><div style="display:flex;gap:6px;margin-top:6px"><button id="studentLike" class="ghost" disabled style="padding:4px 8px">👍 Like</button><button id="studentDislike" class="ghost" disabled style="padding:4px 8px">👎 Dislike</button></div></figcaption>
+            </figure>
           </div>
         </div>
         <div>
@@ -282,8 +301,8 @@
             <div class="metric"><label>Consulta</label><strong id="rConsult" style="font-size:16px">—</strong><small>latencia C3</small></div>
           </div>
           <div class="checks" id="resultChecks"></div>
-          <p id="comparisonNote" style="font-size:12px;color:var(--muted);margin:12px 0 0">El maestro muestra una referencia visual conceptual generada con IA; el Estudiante entrega una malla 3D procedural. La paleta se compara con la foto real, pero no se verifica identidad facial.</p>
-          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" href="/static/references/cr7_reference.jpg" target="_blank">Ver foto real</a><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download hidden>Abrir PNG Estudiante</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download hidden>Descargar .blend</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
+          <p id="comparisonNote" style="font-size:12px;color:var(--muted);margin:12px 0 0">Tú eres quien ordena y califica. El Maestro ejecuta con un LLM; el Estudiante usa como fuente las ejecuciones del Maestro que recibes Like. Un Dislike impide usarla como enseñanza. La comparación no verifica identidad facial.</p>
+          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" href="/static/references/cr7_reference.jpg" target="_blank">Ver foto real</a><a class="ghost" id="masterPng" href="#" download hidden>Abrir PNG Maestro</a><a class="ghost" id="masterBlend" href="#" download hidden>Descargar .blend Maestro</a><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download hidden>Abrir PNG Estudiante</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download hidden>Descargar .blend Estudiante</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
         </div>
       </div>
     </section>
@@ -411,6 +430,8 @@
     let backend = 'C3';
     let planMode = 'safe';
     let currentState = null;
+    let currentMasterRun = null;
+    let currentStudentEpisode = null;
     let busy = false;
 
     const $ = id => document.getElementById(id);
@@ -527,6 +548,67 @@
       renderTimeline(state);
     }
 
+    function renderMasterStatus(status) {
+      if (!status) return;
+      $('masterConfigStatus').textContent = status.configured ? `Maestro configurado: ${status.provider} / ${status.model}. La clave nunca se muestra.` : 'Maestro no configurado. Elige proveedor, modelo y pega tu API key para activarlo.';
+      if (status.provider) $('masterProvider').value = status.provider;
+      if (status.model) $('masterModel').value = status.model;
+      const latest = status.latest;
+      if (latest?.status === 'completed' && latest.image) renderMasterResult(latest);
+    }
+
+    function renderMasterResult(run) {
+      currentMasterRun = run;
+      $('teacherImage').src = run.image;
+      $('teacherImage').hidden = false;
+      $('masterPlaceholder').hidden = true;
+      $('masterCaption').textContent = `Maestro · ${run.provider} / ${run.model}`;
+      $('masterPng').href = run.image;
+      $('masterPng').hidden = false;
+      $('masterBlend').href = run.blend;
+      $('masterBlend').hidden = false;
+      $('masterLike').disabled = false;
+      $('masterDislike').disabled = false;
+      $('masterLike').textContent = run.rating === 1 ? '👍 Liked' : '👍 Like';
+      $('masterDislike').textContent = run.rating === -1 ? '👎 Disliked' : '👎 Dislike';
+    }
+
+    async function rateResult(target, rating) {
+      const runId = target === 'master' ? currentMasterRun?.id : currentStudentEpisode;
+      if (!runId) return toast('Primero debe existir un resultado para calificar.');
+      try {
+        const result = await api('/api/feedback', {method:'POST', body:JSON.stringify({backend, target, run_id:String(runId), rating})});
+        currentState = result.state;
+        renderState(currentState);
+        renderMasterStatus(currentState.master);
+        if (target === 'master' && currentMasterRun) {
+          currentMasterRun.rating = rating;
+          $('masterLike').textContent = rating === 1 ? '👍 Liked' : '👍 Like';
+          $('masterDislike').textContent = rating === -1 ? '👎 Disliked' : '👎 Dislike';
+        } else {
+          $('studentLike').textContent = rating === 1 ? '👍 Liked' : '👍 Like';
+          $('studentDislike').textContent = rating === -1 ? '👎 Disliked' : '👎 Dislike';
+        }
+        toast(rating === 1 ? 'Like guardado. El Estudiante podrá aprender de este maestro.' : 'Dislike guardado. Esta ejecución no se usará como fuente de enseñanza.');
+      } catch (error) { toast(error.message); }
+    }
+
+    async function saveMasterConfig() {
+      const provider = $('masterProvider').value;
+      const model = $('masterModel').value.trim();
+      const apiKey = $('masterKey').value.trim();
+      $('saveMasterBtn').disabled = true;
+      try {
+        const result = await api('/api/master/config', {method:'POST', body:JSON.stringify({backend, provider, model, api_key:apiKey})});
+        $('masterKey').value = '';
+        currentState = result.state;
+        renderState(currentState);
+        renderMasterStatus(result.config);
+        toast('Cerebro maestro configurado.');
+      } catch (error) { toast(error.message); }
+      finally { $('saveMasterBtn').disabled = false; }
+    }
+
     function showResultRunning() {
       $('resultPlaceholder').hidden = false;
       $('resultPlaceholder').innerHTML = '<div style="font-size:34px;margin-bottom:10px">⚡</div><strong>El Estudiante está construyendo la escena…</strong><p>Blender se está ejecutando. El PNG aparecerá aquí al terminar.</p>';
@@ -540,6 +622,11 @@
 
     function renderStudentResult(event, state) {
       const isCr7 = event.task_id === 'T12';
+      currentStudentEpisode = event.id;
+      $('studentLike').disabled = false;
+      $('studentDislike').disabled = false;
+      $('studentLike').textContent = '👍 Like';
+      $('studentDislike').textContent = '👎 Dislike';
       const avatar = isCr7 ? (state.cr7 || {}) : (state.thor || {});
       $('teacherFigure').hidden = !isCr7;
       $('comparisonGrid').style.gridTemplateColumns = isCr7 ? '1fr 1fr' : '1fr';
@@ -563,14 +650,15 @@
       $('resultStatus').textContent = event.simulated ? 'fallo didáctico simulado' : (passed ? 'resultado verificado' : 'revisar resultado');
       $('resultStatus').className = `badge ${event.simulated ? 'sim' : (passed ? 'ok' : 'fail')}`;
       $('resultTitle').textContent = event.task_id === 'T12' ? 'CR7 · avatar futbolístico estilizado · T12' : (event.task_id === 'T11' ? 'Thor nórdico estilizado · T11' : `${event.task_id} · resultado del Estudiante`);
-      $('resultMeta').textContent = `Episodio #${event.id} · ${passed ? 'éxito real verificado por Blender' : (event.simulated ? 'ensayo docente; el entorno real también se ejecutó' : 'el verificador detectó un fallo')}.`;
+      const sourceText = event.learning_source ? ` Aprendió del Maestro ${event.learning_source.id} (${event.learning_source.provider}), calificado con Like.` : ' Sin una ejecución del Maestro calificada con Like como fuente.';
+      $('resultMeta').textContent = `Episodio #${event.id} · ${passed ? 'éxito real verificado por Blender' : (event.simulated ? 'ensayo docente; el entorno real también se ejecutó' : 'el verificador detectó un fallo')}.${sourceText}`;
       const metrics = event.environment_metrics || {};
       $('rObjects').textContent = metrics.objects ?? '—';
       $('rMaterials').textContent = metrics.materials ?? '—';
       $('rSize').textContent = metrics.size ? metrics.size.join(' × ') : '—';
       $('rConsult').textContent = `${Number(event.consult_ms).toFixed(2)} ms`;
       $('resultChecks').innerHTML = Object.entries(event.environment_checks || {}).map(([name, ok]) => `<span class="check ${ok ? '' : 'fail'}">${ok ? '✓' : '×'} ${name}</span>`).join('');
-      $('comparisonNote').textContent = isCr7 ? `Similitud de paleta con la foto: ${(Number(metrics.reference_palette_similarity || 0) * 100).toFixed(1)} %. Pose de referencia: brazos cruzados. Esta métrica no verifica identidad facial ni demuestra un clon idéntico.` : 'Esta tarea no usa la foto de referencia de CR7.';
+      $('comparisonNote').textContent = isCr7 ? `Similitud de paleta con la foto: ${(Number(metrics.reference_palette_similarity || 0) * 100).toFixed(1)} %. El Estudiante aprende de los maestros que calificas con Like; esta métrica no verifica identidad facial.` : 'Esta tarea no usa la foto de referencia de CR7.';
       $('livePillText').textContent = passed ? 'docente en vivo · resultado verificado' : 'docente en vivo · episodio registrado';
     }
 
@@ -601,6 +689,12 @@
       }
       $('resultImage').hidden = false;
       $('resultPlaceholder').hidden = true;
+      const latestEpisode = state.episodes.find(episode => episode.task_id === taskId);
+      currentStudentEpisode = latestEpisode?.id || null;
+      $('studentLike').disabled = !currentStudentEpisode;
+      $('studentDislike').disabled = !currentStudentEpisode;
+      $('studentLike').textContent = '👍 Like';
+      $('studentDislike').textContent = '👎 Dislike';
       $('resultImage').src = avatar.image;
       $('resultPng').href = avatar.image;
       $('resultBlend').href = avatar.blend;
@@ -643,6 +737,7 @@
       try {
         const state = await api(`/api/state?backend=${backend}`);
         renderState(state);
+        renderMasterStatus(state.master);
         await loadStoredArtifact(state);
         return state;
       } catch (error) { toast(error.message); }
@@ -680,24 +775,34 @@
       if (busy) return;
       busy = true;
       $('runBtn').disabled = true;
-      $('runBtn').textContent = 'Enviando al maestro…';
+      $('runBtn').textContent = 'Maestro ejecutando…';
+      $('masterPlaceholder').hidden = false;
+      $('teacherImage').hidden = true;
+      $('masterPlaceholder').innerHTML = '<div style="font-size:32px;margin-bottom:10px">🧠</div><strong>El cerebro Maestro está ejecutando</strong><p>El LLM está generando la escena y Blender está renderizando. Puede tardar unos minutos.</p>';
+      $('livePillText').textContent = 'Maestro · ejecutando LLM y Blender';
       try {
         const payload = currentPromptPayload();
-        const result = await api('/api/maestro/outbox', {method:'POST', body:JSON.stringify(payload)});
-        $('resultPlaceholder').hidden = false;
-        $('resultPlaceholder').innerHTML = '<div style="font-size:34px;margin-bottom:10px">👨‍🏫</div><strong>Prompt enviado a la bandeja del maestro</strong><p>El Estudiante queda en espera. El servidor no puede escribir automáticamente en este chat: escribe <b>“revisa la bandeja”</b> en la conversación para que yo lo procese.</p>';
-        $('resultStatus').textContent = 'pendiente del maestro';
-        $('resultStatus').className = 'badge sim';
-        $('resultMeta').textContent = `Prompt #${result.item.id} guardado. No se ha ejecutado ningún episodio todavía.`;
-        $('livePillText').textContent = 'modo maestro · prompt pendiente';
-        $('teacherModeLabel').textContent = 'modo Maestro · bandeja de este chat';
-        toast('Prompt guardado. Escribe “revisa la bandeja” en el chat.');
+        const result = await api('/api/master/run', {method:'POST', body:JSON.stringify(payload)});
+        currentState = result.state;
+        renderState(currentState);
+        renderMasterStatus(currentState.master);
+        if (result.event.status === 'completed') {
+          renderMasterResult(currentMasterRun || result.event);
+          $('livePillText').textContent = 'Maestro · resultado listo para calificar';
+          toast('Resultado del Maestro listo. Califícalo con Like o Dislike.');
+        } else {
+          $('masterPlaceholder').innerHTML = `<strong>El Maestro no pudo completar la tarea</strong><p>${String(result.event.error || 'Error desconocido').slice(0, 500)}</p>`;
+          $('livePillText').textContent = 'Maestro · error de ejecución';
+          toast(result.event.error || 'Error del cerebro maestro');
+        }
       } catch (error) {
+        $('masterPlaceholder').innerHTML = `<strong>Maestro no disponible</strong><p>${String(error.message).slice(0, 500)}</p>`;
+        $('livePillText').textContent = 'Maestro · no configurado';
         toast(error.message);
       } finally {
         busy = false;
         $('runBtn').disabled = false;
-        $('runBtn').textContent = 'Enviar al Maestro';
+        $('runBtn').textContent = 'Ejecutar Maestro';
       }
     }
 
@@ -756,10 +861,10 @@
     $('taskSelect').addEventListener('change', event => markTask(event.target.value));
     $('masterSwitch').addEventListener('change', event => {
       const master = event.target.checked;
-      $('masterSwitchLabel').textContent = master ? 'ON · Maestro' : 'OFF · Estudiante';
-      $('runBtn').textContent = master ? 'Enviar al Maestro' : 'Hacer tarea Estudiante';
-      $('teacherModeLabel').textContent = master ? 'modo Maestro · bandeja de este chat' : 'modo Estudiante · ejecución directa';
-      $('livePillText').textContent = master ? 'modo maestro · listo para recibir prompt' : 'modo Estudiante · listo';
+      $('masterSwitchLabel').textContent = master ? 'ON · Maestro LLM' : 'OFF · Estudiante';
+      $('runBtn').textContent = master ? 'Ejecutar Maestro' : 'Hacer tarea Estudiante';
+      $('teacherModeLabel').textContent = master ? 'modo Maestro · ejecución con LLM' : 'modo Estudiante · ejecución directa';
+      $('livePillText').textContent = master ? 'Maestro · listo para ejecutar' : 'Estudiante · listo';
     });
     $('backend').addEventListener('change', async event => { backend = event.target.value; await loadState(); });
     document.querySelectorAll('#planMode button').forEach(button => button.addEventListener('click', () => {
@@ -768,6 +873,11 @@
     }));
     $('runBtn').addEventListener('click', runTask);
     $('revealBtn').addEventListener('click', revealStudent);
+    $('saveMasterBtn').addEventListener('click', saveMasterConfig);
+    $('masterLike').addEventListener('click', () => rateResult('master', 1));
+    $('masterDislike').addEventListener('click', () => rateResult('master', -1));
+    $('studentLike').addEventListener('click', () => rateResult('student', 1));
+    $('studentDislike').addEventListener('click', () => rateResult('student', -1));
     $('demoBtn').addEventListener('click', async () => {
       if (busy) return;
       busy = true;

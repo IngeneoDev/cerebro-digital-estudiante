@@ -180,3 +180,19 @@
   revela el último render sin ejecutar una tarea nueva.
 - Añadidas pruebas de ruta, presencia de la comparativa y servicio del recurso
   del maestro.
+
+### Cerebro maestro LLM y calificación del comandante
+
+- Añadido `master_llm.py` con proveedores OpenAI, Anthropic y Gemini, envío de la
+  foto real, validación básica del script y ejecución Blender headless.
+- Añadida configuración web de proveedor/modelo/API key; la clave se guarda en
+  `data/web/config/master.json` y no se expone por la API.
+- Añadidas tablas SQLite `master_runs` y `feedback`, con endpoints de ejecución,
+  estado y calificación.
+- El switch ON ejecuta al Maestro; OFF ejecuta al Estudiante. El resultado del
+  Estudiante sigue oculto hasta el botón correspondiente.
+- Like/Dislike son independientes para Maestro y Estudiante. Solo los maestros
+  con Like se copian como `teacher_reference.py` y se incorporan a la firma del
+  episodio del Estudiante.
+- La imagen conceptual previa del maestro queda como recurso visual, no como
+  resultado de una ejecución LLM.

@@ -61,6 +61,28 @@ CREATE TABLE IF NOT EXISTS runs(
   master_tokens INTEGER NOT NULL,
   consult_ms REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS master_runs(
+  id TEXT PRIMARY KEY,
+  task_id TEXT NOT NULL,
+  prompt TEXT NOT NULL,
+  provider TEXT NOT NULL,
+  model TEXT NOT NULL,
+  status TEXT NOT NULL,
+  image TEXT,
+  blend TEXT,
+  script TEXT,
+  explanation TEXT,
+  error TEXT,
+  rating INTEGER,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS feedback(
+  id INTEGER PRIMARY KEY,
+  target TEXT NOT NULL,
+  run_id TEXT NOT NULL,
+  rating INTEGER NOT NULL,
+  created_at TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS idx_episodes_task ON episodes(task_id);
 CREATE INDEX IF NOT EXISTS idx_episodes_signature ON episodes(action_signature);
 """
@@ -287,3 +309,68 @@ class Memory:
             )
             for row in rows
         ]
+
+    def add_master_run(self, *, run_id: str, task_id: str, prompt: str, provider: str, model: str, status: str = "pending") -> None:
+        self.connection.execute(
+            "INSERT INTO master_runs(id, task_id, prompt, provider, model, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (run_id, task_id, prompt, provider, model, status, utc_now()),
+        )
+        self.connection.commit()
+
+    def update_master_run(self, run_id: str, **fields: Any) -> None:
+        allowed = {"status", "image", "blend", "script", "explanation", "error", "rating"}
+        if not fields or not set(fields).issubset(allowed):
+            raise ValueError("Campos no válidos para master_runs")
+        assignments = ", ".join(f"{key} = ?" for key in fields)
+        self.connection.execute(f"UPDATE master_runs SET {assignments} WHERE id = ?", (*fields.values(), run_id))
+        self.connection.commit()
+
+    @staticmethod
+    def _master_dict(row: sqlite3.Row) -> dict[str, Any]:
+        return {
+            "id": str(row["id"]),
+            "task_id": str(row["task_id"]),
+            "prompt": str(row["prompt"]),
+            "provider": str(row["provider"]),
+            "model": str(row["model"]),
+            "status": str(row["status"]),
+            "image": row["image"],
+            "blend": row["blend"],
+            "script": row["script"],
+            "explanation": row["explanation"],
+            "error": row["error"],
+            "rating": row["rating"],
+            "created_at": str(row["created_at"]),
+        }
+
+    def list_master_runs(self, *, task_id: str | None = None, limit: int = 30) -> list[dict[str, Any]]:
+        if task_id:
+            rows = self.connection.execute("SELECT * FROM master_runs WHERE task_id = ? ORDER BY rowid DESC LIMIT ?", (task_id, limit)).fetchall()
+        else:
+            rows = self.connection.execute("SELECT * FROM master_runs ORDER BY rowid DESC LIMIT ?", (limit,)).fetchall()
+        return [self._master_dict(row) for row in rows]
+
+    def latest_master_run(self, task_id: str, *, rating: int | None = None) -> dict[str, Any] | None:
+        if rating is None:
+            row = self.connection.execute("SELECT * FROM master_runs WHERE task_id = ? ORDER BY rowid DESC LIMIT 1", (task_id,)).fetchone()
+        else:
+            row = self.connection.execute("SELECT * FROM master_runs WHERE task_id = ? AND rating = ? ORDER BY rowid DESC LIMIT 1", (task_id, rating)).fetchone()
+        return None if row is None else self._master_dict(row)
+
+    def add_feedback(self, *, target: str, run_id: str, rating: int) -> None:
+        if target not in {"master", "student"} or rating not in {-1, 1}:
+            raise ValueError("Calificación no válida")
+        self.connection.execute(
+            "INSERT INTO feedback(target, run_id, rating, created_at) VALUES (?, ?, ?, ?)",
+            (target, run_id, rating, utc_now()),
+        )
+        if target == "master":
+            self.connection.execute("UPDATE master_runs SET rating = ? WHERE id = ?", (rating, run_id))
+        self.connection.commit()
+
+    def list_feedback(self, *, target: str | None = None, limit: int = 50) -> list[dict[str, Any]]:
+        if target:
+            rows = self.connection.execute("SELECT * FROM feedback WHERE target = ? ORDER BY id DESC LIMIT ?", (target, limit)).fetchall()
+        else:
+            rows = self.connection.execute("SELECT * FROM feedback ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+        return [{"id": int(row["id"]), "target": str(row["target"]), "run_id": str(row["run_id"]), "rating": int(row["rating"]), "created_at": str(row["created_at"])} for row in rows]
