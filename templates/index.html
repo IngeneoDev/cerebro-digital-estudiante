@@ -214,7 +214,8 @@
           <option value="C2">C2 · Naive Bayes</option>
         </select>
         <a class="ghost" href="/brain3d">Ver cerebro 3D</a>
-        <a class="ghost" href="/cortex3d">Córtex + Thor</a>
+        <a class="ghost" href="/thor">⚡ Enseñar a Thor en vivo</a>
+        <a class="ghost" href="/cortex3d">Córtex 3D</a>
         <button class="ghost" id="demoBtn">Ver demostración</button>
         <button class="ghost" id="resetBtn">Reiniciar cerebro</button>
       </div>
@@ -232,8 +233,14 @@
       </div>
     </section>
 
+    <section class="panel" style="padding:16px;display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;border-color:#37657d;background:linear-gradient(120deg,#102b3b,#101925)">
+      <img src="/artifacts/C3/T11/T11_v1/thor.png" alt="Thor nórdico estilizado generado por el Estudiante" style="width:150px;height:140px;object-fit:cover;border-radius:10px;border:1px solid #34536a">
+      <div><div class="eyebrow">Habilidad T11 · lista para observar</div><h3 style="margin:4px 0;font-size:21px">Mira el PNG y enseña a construirlo en vivo</h3><p style="margin:0;color:var(--muted);font-size:13px">El docente muestra el objetivo, inyecta un fallo didáctico, corrige la causa y verifica el plan seguro. Verás la firma que aprende, sus KC activas, el cambio de riesgo y las sinapsis modificadas.</p></div>
+      <a class="primary" href="/thor" style="white-space:nowrap;padding:11px 15px;border-radius:9px;font-size:13px">▶ Enseñar a Thor en vivo</a>
+    </section>
+
     <section class="panel command">
-      <div class="command-top"><h3>1 · Encomienda una tarea</h3><span>parser por palabras clave + catálogo T01–T10</span></div>
+      <div class="command-top"><h3>1 · Encomienda una tarea</h3><span>parser por palabras clave + catálogo T01–T11</span></div>
       <div class="command-row">
         <textarea id="instruction" placeholder="Ej.: etiqueta los correos de boletines, o crea una escena con cubos sin solapes..."></textarea>
         <button class="primary" id="runBtn">Encomendar y ejecutar</button>

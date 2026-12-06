@@ -32,5 +32,12 @@ def test_cortical_model_disclaims_biology_and_grows_only_with_evidence(tmp_path)
         (artifact_dir / "thor.png").write_bytes(b"png")
         (artifact_dir / "thor.blend").write_bytes(b"blend")
         assert service.state("C3")["thor"]["available"] is True
+        evidence = service.thor_evidence("C3")
+        assert evidence["available"] is True
+        assert evidence["neutral_mean_risk"] == evidence["learned_mean_risk"]
+        assert evidence["changed_synapses"] == 0
+        preview = service.preview(backend="C3", task_id="T11", variant=2, plan_mode="risky")
+        assert preview["action"]["params"]["detail"] == "low"
+        assert len(preview["active_kc"]) == 8
     finally:
         service.close()

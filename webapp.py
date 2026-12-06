@@ -30,6 +30,28 @@ def cortex3d():
     return render_template("cortex3d.html")
 
 
+@app.get("/thor")
+def thor():
+    return render_template("thor.html")
+
+
+@app.get("/api/thor-evidence")
+def thor_evidence():
+    return jsonify(service.thor_evidence(request.args.get("backend", "C3")))
+
+
+@app.post("/api/preview")
+def preview():
+    payload = request.get_json(silent=True) or {}
+    result = service.preview(
+        backend=str(payload.get("backend", "C3")),
+        task_id=str(payload.get("task_id", "T11")),
+        variant=int(payload.get("variant", 1)),
+        plan_mode=str(payload.get("plan_mode", "safe")),
+    )
+    return jsonify(result)
+
+
 @app.get("/artifacts/<path:filename>")
 def artifacts(filename: str):
     return send_from_directory(service.workspace_dir, filename)

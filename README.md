@@ -95,3 +95,13 @@ El crecimiento es una regla computacional transparente: no es tejido biológico,
 no afirma homología anatómica mosca→córtex humano y no está biológicamente
 validado. El alcance, las fuentes y los límites están en
 [`docs/CORTEX_T11.md`](docs/CORTEX_T11.md).
+
+### Clase de Thor en vivo
+
+`/thor` muestra el PNG verificado junto a una clase guiada de seis pasos. El
+docente presenta el objetivo, consulta una variante nueva, inyecta un fallo
+didáctico, corrige la causa y ejecuta el plan seguro. Al final compara el riesgo
+actual con un núcleo virgen, muestra las KC activas, las sinapsis KC→MBON
+modificadas y el crecimiento cortical. `/api/preview` permite consultar sin
+escribir; `/api/thor-evidence` expone esa evidencia desde el estado real de C3.
+La consola principal también muestra una miniatura de Thor y acceso directo.

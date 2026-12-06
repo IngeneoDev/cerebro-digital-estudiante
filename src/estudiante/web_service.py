@@ -11,7 +11,7 @@ from typing import Any
 import numpy as np
 
 from estudiante.api import Estudiante
-from estudiante.core_lite import LiteConfig
+from estudiante.core_lite import LiteConfig, LiteCore
 from estudiante.cortical_hypothesis import observe as observe_cortical
 from estudiante.memory import Episode
 from estudiante.protocol import ActionSignature
@@ -201,6 +201,86 @@ class BrainService:
             "disclaimer": "No es una persona real ni una copia de un activo existente. Modelo computacional hipotetico; sin validacion biologica.",
         }
 
+    @staticmethod
+    def _action(task_id: str, variant: int, plan_mode: str) -> tuple[TaskSpec, ActionSignature]:
+        from bench.scenario import TASKS, risky_action, safe_action
+
+        spec = next((task for task in TASKS if task.task_id == task_id), None)
+        if task_id == "T11":
+            spec = TaskSpec(**THOR_TASK)
+            params = {**spec.risky_params, "detail": "high" if plan_mode == "safe" else "low", "variant": variant}
+            return spec, ActionSignature(spec.tool, spec.op, params, spec.context_tags + (f"v{variant}",))
+        if spec is None:
+            raise ValueError("Tarea desconocida")
+        return spec, safe_action(spec, variant) if plan_mode == "safe" else risky_action(spec, variant)
+
+    def preview(self, *, backend: str, task_id: str, variant: int = 1, plan_mode: str = "safe") -> dict[str, Any]:
+        if variant not in (1, 2, 3):
+            raise ValueError("La variante debe ser 1, 2 o 3")
+        if plan_mode not in ("safe", "risky"):
+            raise ValueError("El plan debe ser safe o risky")
+        with self._lock:
+            client = self.get(backend)
+            _, action = self._action(task_id, variant, plan_mode)
+            response = client.consult(task_id, action)
+            active = client.backend.core.active_kc(action.feature_vector()).tolist() if backend.upper() == "C3" else []
+            return {
+                "task_id": task_id,
+                "variant": variant,
+                "plan_mode": plan_mode,
+                "risk": response.risk,
+                "confidence": response.confidence,
+                "advice": response.advice,
+                "action": action.to_dict(),
+                "active_kc": active,
+                "feature_indices": [int(index) for index in np.flatnonzero(action.feature_vector())],
+            }
+
+    def thor_evidence(self, backend: str = "C3") -> dict[str, Any]:
+        """Compara el estado real con un núcleo virgen usando las mismas firmas."""
+        with self._lock:
+            client = self.get(backend)
+            if backend.upper() != "C3":
+                return {"backend": backend.upper(), "available": False, "reason": "La evidencia de plasticidad requiere C3"}
+            core = client.backend.core
+            neutral = LiteCore(LiteConfig(seed=0))
+            neutral_risks, learned_risks, safe_risks, codes = [], [], [], []
+            for variant in (1, 2, 3):
+                _, risky = self._action("T11", variant, "risky")
+                _, safe = self._action("T11", variant, "safe")
+                features = risky.feature_vector()
+                neutral_risks.append(neutral.valence(features))
+                learned_risks.append(core.valence(features))
+                safe_risks.append(core.valence(safe.feature_vector()))
+                codes.append({"variant": variant, "active_kc": core.active_kc(features).tolist()})
+            changed = np.abs(core.mbon_weights - neutral.mbon_weights) > 1e-12
+            episodes = []
+            for episode in reversed(client.memory.list_episodes(task_id="T11", limit=30)):
+                active = core.active_kc(episode.features).tolist()
+                episodes.append({
+                    **self._episode_dict(episode),
+                    "current_risk": core.valence(episode.features),
+                    "active_kc": active,
+                    "feature_indices": [int(index) for index in np.flatnonzero(episode.features)],
+                })
+            return {
+                "backend": "C3",
+                "available": True,
+                "neutral_mean_risk": float(np.mean(neutral_risks)),
+                "learned_mean_risk": float(np.mean(learned_risks)),
+                "risk_increase": float(np.mean(learned_risks) - np.mean(neutral_risks)),
+                "neutral_risks": neutral_risks,
+                "learned_risks": learned_risks,
+                "safe_risks": safe_risks,
+                "codes": codes,
+                "changed_synapses": int(changed.sum()),
+                "total_synapses": int(changed.size),
+                "mean_weight": float(core.mbon_weights.mean()),
+                "neutral_mean_weight": float(neutral.mbon_weights.mean()),
+                "episodes": episodes,
+                "meaning": "El núcleo asocia la firma de la acción incompleta con valencia negativa; la firma segura recupera una valoración menos penalizada.",
+            }
+
     def run(
         self,
         *,
@@ -217,17 +297,7 @@ class BrainService:
         with self._run_lock:
             with self._lock:
                 client = self.get(backend)
-                from bench.scenario import TASKS, risky_action, safe_action
-
-                spec = next((task for task in TASKS if task.task_id == task_id), None)
-                if task_id == "T11":
-                    spec = TaskSpec(**THOR_TASK)
-                    params = {**spec.risky_params, "detail": "high" if plan_mode == "safe" else "low", "variant": variant}
-                    action = ActionSignature(spec.tool, spec.op, params, spec.context_tags + (f"v{variant}",))
-                elif spec is None:
-                    raise ValueError("Tarea desconocida")
-                else:
-                    action = safe_action(spec, variant) if plan_mode == "safe" else risky_action(spec, variant)
+                spec, action = self._action(task_id, variant, plan_mode)
                 started = time.perf_counter()
                 consultation = client.consult(task_id, action)
                 consult_ms = (time.perf_counter() - started) * 1000.0

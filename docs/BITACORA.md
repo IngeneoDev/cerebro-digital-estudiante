@@ -123,3 +123,14 @@
 - Añadida `/cortex3d`: visualización interactiva, eventos docentes y descargas
   del PNG y `.blend`; la consola principal incorpora T11 y enlace.
 - Documentadas fuentes y límites en `docs/CORTEX_T11.md`.
+
+### T11 · clase visible y evidencia de aprendizaje
+
+- Añadida `/thor`: PNG real destacado y clase guiada de seis pasos con pausa,
+  repetición, bitácora y evidencia final.
+- Añadidos `/api/preview` y `/api/thor-evidence`: consulta no mutante y
+  comparación del núcleo real con uno virgen, incluidas KC activas, firmas,
+  valencias y número de sinapsis modificadas.
+- La consola principal y `/cortex3d` ahora enlazan directamente a la clase y
+  muestran el avatar.
+- Corregido un cierre de función que impedía validar el JavaScript de `/cortex3d`.
