@@ -190,13 +190,13 @@ class BrainService:
             }
 
     def _thor_status(self, backend: str = "C3") -> dict[str, Any]:
-        base = self.workspace_dir / backend / "T11_v1"
+        base = self.workspace_dir / backend / "T11" / "T11_v1"
         image = base / "thor.png"
         blend = base / "thor.blend"
         return {
             "available": image.is_file() and blend.is_file(),
-            "image": f"/artifacts/{backend}/T11_v1/thor.png?t={int(image.stat().st_mtime)}" if image.is_file() else None,
-            "blend": f"/artifacts/{backend}/T11_v1/thor.blend" if blend.is_file() else None,
+            "image": f"/artifacts/{backend}/T11/T11_v1/thor.png?t={int(image.stat().st_mtime)}" if image.is_file() else None,
+            "blend": f"/artifacts/{backend}/T11/T11_v1/thor.blend" if blend.is_file() else None,
             "designation": "Thor nordico estilizado · avatar original de ficcion",
             "disclaimer": "No es una persona real ni una copia de un activo existente. Modelo computacional hipotetico; sin validacion biologica.",
         }
@@ -234,7 +234,7 @@ class BrainService:
             environment = run_environment_task(
                 task_id,
                 variant=variant,
-                workspace=self.workspace_dir / backend.upper() / f"{task_id}_v{variant}",
+                workspace=self.workspace_dir / backend.upper() / task_id,
             )
             simulated = plan_mode == "risky"
             if simulated:
@@ -307,7 +307,7 @@ class BrainService:
                         "risk": consultation.risk,
                         "confidence": consultation.confidence,
                         "advice": consultation.advice,
-                        "recommendation": "Plan seguro verificado" if consultation.risk >= 0.55 else "Plan arriesgado permitido",
+                        "recommendation": "Plan seguro verificado" if plan_mode == "safe" else ("Reintentar con plan seguro" if consultation.risk >= 0.55 else "Plan arriesgado permitido"),
                         "environment_passed": environment.passed,
                         "environment_checks": environment.checks,
                         "environment_metrics": environment.metrics,

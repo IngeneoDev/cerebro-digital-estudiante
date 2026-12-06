@@ -27,5 +27,10 @@ def test_cortical_model_disclaims_biology_and_grows_only_with_evidence(tmp_path)
         assert state["cortical"]["verified_lessons"] == 1
         assert state["cortical"]["total_neurons"] == empty["total_neurons"] + 24 + 64 + 8 + 4
         assert state["cortical"]["total_synapses"] == empty["total_synapses"] + 256
+        artifact_dir = service.workspace_dir / "C3" / "T11" / "T11_v1"
+        artifact_dir.mkdir(parents=True)
+        (artifact_dir / "thor.png").write_bytes(b"png")
+        (artifact_dir / "thor.blend").write_bytes(b"blend")
+        assert service.state("C3")["thor"]["available"] is True
     finally:
         service.close()
