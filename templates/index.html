@@ -274,19 +274,24 @@
     </details>
 
     <section class="panel" id="liveResult" style="padding:18px;border-color:#35566d">
-      <div class="panel-head"><h3>Comparativa · Maestro vs Estudiante</h3><span class="badge" id="resultStatus">Estudiante en espera</span></div>
-      <div style="display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:20px;align-items:start;margin-top:14px">
+      <div class="panel-head"><h3>Comparativa · Foto original · Maestro · Estudiante</h3><span class="badge" id="resultStatus">Estudiante en espera</span></div>
+      <p style="color:var(--muted);font-size:12px;margin:8px 0 0">La foto solo se usa como referencia visual. Maestro y Estudiante son dos ejecuciones independientes de modelos 3D en Blender, no fotografías editadas en 2D.</p>
+      <div style="display:grid;grid-template-columns:minmax(360px,560px) 1fr;gap:20px;align-items:start;margin-top:14px">
         <div id="resultImageWrap" style="position:relative;min-height:420px;border:1px solid #2c4258;border-radius:12px;background:#050a11;display:grid;place-items:center;overflow:hidden">
           <div id="comparisonGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:1px;width:100%;background:#26384d">
-            <figure id="teacherFigure" style="margin:0;background:#e5e7eb;position:relative;min-height:560px">
-              <img id="teacherImage" src="/static/maestro/cr7_maestro.png" alt="Resultado de ejecución del cerebro Maestro" hidden style="width:100%;height:560px;object-fit:contain;display:block;background:#e5e7eb">
-              <div id="masterPlaceholder" style="position:absolute;inset:0;background:#e5e7eb;padding:24px;text-align:center;color:#334155;display:grid;place-content:center"><div style="font-size:32px;margin-bottom:10px">🧠</div><strong>Maestro sin ejecutar</strong><p>Activa el switch y pulsa <b>Ejecutar Maestro</b>.</p></div>
-              <figcaption style="padding:7px 9px;font-size:11px;color:#334155;background:#e5e7eb"><span id="masterCaption">Maestro · LLM</span><div style="display:flex;gap:6px;margin-top:6px"><button id="masterLike" class="ghost" disabled style="padding:4px 8px">👍 Like</button><button id="masterDislike" class="ghost" disabled style="padding:4px 8px">👎 Dislike</button></div></figcaption>
+            <figure id="photoFigure" style="margin:0;background:#e5e7eb;position:relative;min-height:380px">
+              <img id="referenceImage" src="/static/references/cr7_reference.jpg" alt="Foto original de referencia de Portugal" style="width:100%;height:380px;object-fit:cover;display:block;background:#e5e7eb">
+              <figcaption style="padding:7px 9px;font-size:11px;color:#334155;background:#e5e7eb"><b>01 · Foto original</b> · referencia, no render</figcaption>
             </figure>
-            <figure style="margin:0;background:#050a11;position:relative;min-height:560px">
-              <img id="resultImage" src="/artifacts/C3/T12/T12_v1/cr7.png" alt="Resultado real del Estudiante: avatar futbolístico estilizado de CR7" hidden style="width:100%;height:560px;object-fit:contain;display:block">
+            <figure id="teacherFigure" style="margin:0;background:#e5e7eb;position:relative;min-height:380px">
+              <img id="teacherImage" alt="Render de la edición Blender del agente maestro" hidden style="width:100%;height:380px;object-fit:contain;display:block;background:#e5e7eb">
+              <div id="masterPlaceholder" style="position:absolute;inset:0;background:#e5e7eb;padding:24px;text-align:center;color:#334155;display:grid;place-content:center"><div style="font-size:32px;margin-bottom:10px">🧠</div><strong>Maestro sin ejecutar</strong><p>Activa el switch y pulsa <b>Ejecutar Maestro</b>.</p></div>
+              <figcaption style="padding:7px 9px;font-size:11px;color:#334155;background:#e5e7eb"><span id="masterCaption">02 · Maestro · edición Blender del agente</span><div style="display:flex;gap:6px;margin-top:6px"><button id="masterLike" class="ghost" disabled style="padding:4px 8px">👍 Like</button><button id="masterDislike" class="ghost" disabled style="padding:4px 8px">👎 Dislike</button></div></figcaption>
+            </figure>
+            <figure style="margin:0;background:#050a11;position:relative;min-height:380px">
+              <img id="resultImage" alt="Resultado real del Estudiante: avatar futbolístico estilizado de CR7" hidden style="width:100%;height:380px;object-fit:contain;display:block">
               <div id="resultPlaceholder" style="position:absolute;inset:0;background:#08111c;padding:24px;text-align:center;color:var(--muted);display:grid;place-content:center"><div style="font-size:32px;margin-bottom:10px">🎓</div><strong>Resultado del Estudiante oculto</strong><p>Pulsa <b>Hacer tarea Estudiante</b> para ejecutarlo o <b>Mostrar aprendizaje Estudiante</b> para ver su último resultado.</p></div>
-              <figcaption style="padding:7px 9px;font-size:11px;color:#93a7c0;background:#050a11"><span id="studentCaption">Estudiante · render 3D</span><div style="display:flex;gap:6px;margin-top:6px"><button id="studentLike" class="ghost" disabled style="padding:4px 8px">👍 Like</button><button id="studentDislike" class="ghost" disabled style="padding:4px 8px">👎 Dislike</button></div></figcaption>
+              <figcaption style="padding:7px 9px;font-size:11px;color:#93a7c0;background:#050a11"><span id="studentCaption">03 · Estudiante · render 3D</span><div style="display:flex;gap:6px;margin-top:6px"><button id="studentLike" class="ghost" disabled style="padding:4px 8px">👍 Like</button><button id="studentDislike" class="ghost" disabled style="padding:4px 8px">👎 Dislike</button></div></figcaption>
             </figure>
           </div>
         </div>
@@ -301,7 +306,7 @@
             <div class="metric"><label>Consulta</label><strong id="rConsult" style="font-size:16px">—</strong><small>latencia C3</small></div>
           </div>
           <div class="checks" id="resultChecks"></div>
-          <p id="comparisonNote" style="font-size:12px;color:var(--muted);margin:12px 0 0">Tú eres quien ordena y califica. El Maestro ejecuta con un LLM; el Estudiante usa como fuente las ejecuciones del Maestro que recibes Like. Un Dislike impide usarla como enseñanza. La comparación no verifica identidad facial.</p>
+          <p id="comparisonNote" style="font-size:12px;color:var(--muted);margin:12px 0 0">Tú ordenas y calificas. En este momento el Maestro soy yo, el agente que edita el modelo 3D y lo ejecuta en Blender; no es una fotografía retocada. La API de LLM queda para después. Estudiante y Maestro tienen renders y archivos .blend independientes; la comparación no verifica identidad facial.</p>
           <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" href="/static/references/cr7_reference.jpg" target="_blank">Ver foto real</a><a class="ghost" id="masterPng" href="#" download hidden>Abrir PNG Maestro</a><a class="ghost" id="masterBlend" href="#" download hidden>Descargar .blend Maestro</a><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download hidden>Abrir PNG Estudiante</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download hidden>Descargar .blend Estudiante</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
         </div>
       </div>
@@ -546,6 +551,19 @@
       renderMetrics(state.metrics);
       renderNeuromod(state);
       renderTimeline(state);
+      renderAgentMaster(state.agent_master);
+    }
+
+    function renderAgentMaster(master) {
+      if (!master?.available) return;
+      $('teacherImage').src = master.image;
+      $('teacherImage').hidden = false;
+      $('masterPlaceholder').hidden = true;
+      $('masterCaption').textContent = '02 · Maestro · mi edición Blender';
+      $('masterPng').href = master.image;
+      $('masterPng').hidden = false;
+      $('masterBlend').href = master.blend;
+      $('masterBlend').hidden = false;
     }
 
     function renderMasterStatus(status) {
@@ -629,6 +647,7 @@
       $('studentDislike').textContent = '👎 Dislike';
       const avatar = isCr7 ? (state.cr7 || {}) : (state.thor || {});
       $('teacherFigure').hidden = !isCr7;
+      $('photoFigure').hidden = !isCr7;
       $('comparisonGrid').style.gridTemplateColumns = isCr7 ? '1fr 1fr' : '1fr';
       if (['T11', 'T12'].includes(event.task_id) && avatar.available) {
         $('resultImage').hidden = false;
@@ -667,6 +686,7 @@
       const taskId = state.cr7?.available ? 'T12' : 'T11';
       const stem = taskId === 'T12' ? 'cr7' : 'thor';
       $('teacherFigure').hidden = taskId !== 'T12';
+      $('photoFigure').hidden = taskId !== 'T12';
       $('comparisonGrid').style.gridTemplateColumns = taskId === 'T12' ? '1fr 1fr' : '1fr';
       $('resultTitle').textContent = taskId === 'T12' ? 'CR7 · avatar futbolístico estilizado · T12' : 'Thor nórdico estilizado · T11';
       if (!avatar.available) {
@@ -778,18 +798,18 @@
       $('runBtn').textContent = 'Maestro ejecutando…';
       $('masterPlaceholder').hidden = false;
       $('teacherImage').hidden = true;
-      $('masterPlaceholder').innerHTML = '<div style="font-size:32px;margin-bottom:10px">🧠</div><strong>El cerebro Maestro está ejecutando</strong><p>El LLM está generando la escena y Blender está renderizando. Puede tardar unos minutos.</p>';
-      $('livePillText').textContent = 'Maestro · ejecutando LLM y Blender';
+      $('masterPlaceholder').innerHTML = '<div style="font-size:32px;margin-bottom:10px">🧠</div><strong>El Maestro está editando en Blender</strong><p>El agente maestro ejecutará su modelo 3D y renderizará una imagen independiente. La foto original se conserva aparte.</p>';
+      $('livePillText').textContent = 'Maestro · ejecutando Blender';
       try {
         const payload = currentPromptPayload();
-        const result = await api('/api/master/run', {method:'POST', body:JSON.stringify(payload)});
+        const result = await api('/api/master/agent', {method:'POST', body:JSON.stringify(payload)});
         currentState = result.state;
         renderState(currentState);
         renderMasterStatus(currentState.master);
         if (result.event.status === 'completed') {
-          renderMasterResult(currentMasterRun || result.event);
-          $('livePillText').textContent = 'Maestro · resultado listo para calificar';
-          toast('Resultado del Maestro listo. Califícalo con Like o Dislike.');
+          renderAgentMaster(result.master);
+          $('livePillText').textContent = 'Maestro · render Blender listo';
+          toast('Render del Maestro listo. La foto original y el Estudiante están en paneles separados.');
         } else {
           $('masterPlaceholder').innerHTML = `<strong>El Maestro no pudo completar la tarea</strong><p>${String(result.event.error || 'Error desconocido').slice(0, 500)}</p>`;
           $('livePillText').textContent = 'Maestro · error de ejecución';

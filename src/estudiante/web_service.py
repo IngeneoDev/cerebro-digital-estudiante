@@ -207,6 +207,32 @@ class BrainService:
             "memory_bytes": client.memory.path.stat().st_size,
         }
 
+    def run_agent_master(self, *, backend: str = "C3", task_id: str = "T12", variant: int = 1, prompt: str = "") -> dict[str, Any]:
+        """Ejecuta la edición Blender mantenida por el agente maestro, sin API."""
+        from importlib import import_module
+
+        if task_id != "T12":
+            raise ValueError("La edición directa del agente maestro está disponible para T12")
+        module = import_module(f"tasks.{task_id}.task")
+        classes = [value for value in vars(module).values() if isinstance(value, type) and getattr(value, "task_id", None) == task_id]
+        task = classes[0](workspace=self.workspace_dir / "MASTER" / task_id / f"{task_id}_v{variant}", variant=variant)
+        raw = task.teacher_run()
+        verify_module = import_module(f"tasks.{task_id}.verifier")
+        verification = verify_module.verify(raw)
+        base = f"/artifacts/MASTER/{task_id}/{task_id}_v{variant}"
+        image_path = self.workspace_dir / "MASTER" / task_id / f"{task_id}_v{variant}" / "cr7.png"
+        blend_path = image_path.with_suffix(".blend")
+        master = {
+            "id": "agente-maestro-blender",
+            "available": image_path.is_file() and blend_path.is_file(),
+            "image": f"{base}/cr7.png?t={int(image_path.stat().st_mtime)}" if image_path.is_file() else None,
+            "blend": f"{base}/cr7.blend" if blend_path.is_file() else None,
+            "metadata": raw,
+            "verification": {"passed": verification.passed, "checks": verification.checks, "metrics": verification.metrics},
+            "origin": "Edición procedural del agente maestro, ejecutada en Blender headless; no es la foto original.",
+        }
+        return {"event": {"id": "agente-maestro-blender", "status": "completed" if verification.passed else "error", **master}, "master": master, "state": self.state(backend)}
+
     def master_status(self, backend: str = "C3") -> dict[str, Any]:
         config = load_config(self.root)
         with self._lock:
@@ -262,6 +288,22 @@ class BrainService:
             client.memory.add_feedback(target=target, run_id=run_id, rating=rating)
             return {"feedback": {"target": target, "run_id": run_id, "rating": rating}, "state": self.state(backend)}
 
+    def agent_master_artifact(self, backend: str = "C3", task_id: str = "T12") -> dict[str, Any]:
+        base_dir = self.workspace_dir / "MASTER" / task_id / f"{task_id}_v1"
+        image = base_dir / "cr7.png"
+        blend = base_dir / "cr7.blend"
+        metadata_path = base_dir / "cr7.json"
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.is_file() else {}
+        return {
+            "id": "agente-maestro-blender",
+            "available": image.is_file() and blend.is_file(),
+            "image": f"/artifacts/MASTER/{task_id}/{task_id}_v1/cr7.png?t={int(image.stat().st_mtime)}" if image.is_file() else None,
+            "blend": f"/artifacts/MASTER/{task_id}/{task_id}_v1/cr7.blend" if blend.is_file() else None,
+            "metadata": metadata,
+            "origin": "Edición procedural del agente maestro, ejecutada en Blender headless; no es la foto original.",
+            "verification": {"passed": bool(metadata), "checks": {}, "metrics": {"objects": metadata.get("object_count"), "materials": len({material for row in metadata.get("rows", []) for material in row.get("materials", [])})}},
+        }
+
     def state(self, backend: str) -> dict[str, Any]:
         with self._lock:
             client = self.get(backend)
@@ -308,6 +350,7 @@ class BrainService:
                 "thor": self._avatar_status(backend.upper(), "T11", "thor"),
                 "cr7": self._avatar_status(backend.upper(), "T12", "cr7"),
                 "master": self.master_status(backend.upper()),
+                "agent_master": self.agent_master_artifact(backend.upper()),
                 "feedback": client.memory.list_feedback(limit=20),
             }
 

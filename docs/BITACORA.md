@@ -206,3 +206,12 @@
 - La pose de brazos cruzados y la paleta se mantienen alineadas con el retrato.
 - La similitud de paleta HSV subió a 0,70; sigue sin ser una verificación de
   identidad facial.
+
+### Separación explícita: foto, Maestro y Estudiante
+
+- La comparación ahora muestra tres paneles: foto original, render del Maestro y
+  render del Estudiante, con descargas PNG/.blend independientes para ambos.
+- El Maestro sin API se ejecuta en `workspaces/MASTER/T12/T12_v1`; el Estudiante
+  sigue en `workspaces/C3/T12/T12_v1`. No se edita la fotografía original.
+- Añadida la ruta `/api/master/agent` y la fuente `agent_master` en el estado.
+- Corregida la metadata del editor para que cada ejecución identifique su origen.

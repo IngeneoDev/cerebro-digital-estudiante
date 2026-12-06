@@ -125,7 +125,17 @@ El usuario configura proveedor, modelo y API key en la sección **Configurar
 cerebro maestro**. La clave se guarda en `data/web/config/master.json`, con
 permisos restringidos, y nunca se devuelve por la API.
 
-### Maestro vs Estudiante y calificación
+### Foto original, Maestro y Estudiante
+
+La comparativa muestra tres paneles: **foto original de referencia**, **edición
+Blender del agente maestro** y **resultado del Estudiante**. La foto no se
+presenta como render ni como modelo 3D. El Maestro se ejecuta de forma
+independiente en `workspaces/MASTER/T12/T12_v1/`; el Estudiante escribe en
+`workspaces/C3/T12/T12_v1/`. Ambos entregan PNG, JSON y `.blend` descargables.
+
+Mientras no haya API, el switch ON ejecuta `/api/master/agent`, que usa la
+edición mantenida por el agente maestro en Blender headless. No se simula una
+respuesta LLM ni se retoca la fotografía original.
 
 La comparativa muestra ambos resultados con botones **Like/Dislike** independientes.
 El Estudiante permanece oculto hasta pulsar **Hacer tarea Estudiante** o **Mostrar

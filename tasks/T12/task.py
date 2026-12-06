@@ -17,6 +17,17 @@ class CR7CloneTask(BaseTask):
     task_id = "T12"
     family = "blender"
 
+    def teacher_run(self) -> dict[str, Any]:
+        """Edición Blender del maestro: mismo algoritmo, entrega en MASTER/T12."""
+        import builtins
+        builtins._cr7_editor = "agente_maestro_blender"
+        try:
+            result = self.run()
+        finally:
+            del builtins._cr7_editor
+        result["editor"] = "agente_maestro_blender"
+        return result
+
     def run(self) -> dict[str, Any]:
         jersey_color, trim_color, shorts_color, label = PARAMS[self.variant]
         output = self.workspace / "cr7.png"
@@ -255,7 +266,7 @@ for obj in scene.objects:
     if obj.type == 'MESH':
         rows.append({{'name':obj.name,'materials':[m.name for m in obj.data.materials]}})
 with open({str(metadata)!r},'w',encoding='utf-8') as handle:
-    json.dump({{'label':{label!r},'variant':{self.variant},'object_count':len(rows),'rows':rows,'camera':scene.camera is not None,'lights':sum(o.type=='LIGHT' for o in scene.objects),'reference':'static/references/cr7_reference.jpg','reference_pose':'arms_crossed','identity_claim':False,'editor':'agente_maestro'}},handle)
+    json.dump({{'label':{label!r},'variant':{self.variant},'object_count':len(rows),'rows':rows,'camera':scene.camera is not None,'lights':sum(o.type=='LIGHT' for o in scene.objects),'reference':'static/references/cr7_reference.jpg','reference_pose':'arms_crossed','identity_claim':False,'editor':{getattr(__import__('builtins'), '_cr7_editor', 'estudiante')!r}}},handle)
 """
         result = BlenderEnvironment(self.workspace).execute(script, output_json=metadata, timeout=180)
         result.update({"variant": self.variant, "output": str(output), "blend": str(blend)})

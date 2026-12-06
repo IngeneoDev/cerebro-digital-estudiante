@@ -79,6 +79,17 @@ def feedback():
     return jsonify(result)
 
 
+@app.post("/api/master/agent")
+def master_agent():
+    payload = request.get_json(silent=True) or {}
+    return jsonify(service.run_agent_master(
+        backend=str(payload.get("backend", "C3")),
+        task_id=str(payload.get("task_id", "T12")),
+        variant=int(payload.get("variant", 1)),
+        prompt=str(payload.get("prompt", "")),
+    ))
+
+
 @app.get("/api/maestro/outbox")
 def maestro_outbox():
     return jsonify({"items": service.master_outbox()})

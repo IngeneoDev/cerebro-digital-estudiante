@@ -61,7 +61,8 @@ def test_flask_console_routes(tmp_path, monkeypatch):
     assert 'id="masterSwitch"' in html
     assert '1 · Prompt' in html
     assert 'Crea un clon digital en 3D de CR7' in html
-    assert 'Comparativa · Maestro vs Estudiante' in html
+    assert 'Comparativa · Foto original · Maestro · Estudiante' in html
+    assert 'id="referenceImage"' in html and 'id="teacherImage"' in html
     assert 'id="teacherImage"' in html
     assert 'id="revealBtn"' in html
     assert 'id="resultImage"' in html and 'hidden style=' in html
