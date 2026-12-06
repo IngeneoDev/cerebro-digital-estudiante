@@ -23,6 +23,7 @@ RUN apt-get update \
         ca-certificates curl xz-utils \
         libgl1 libegl1 libx11-6 libxfixes3 libxi6 libxrender1 \
         libxkbcommon0 libxkbcommon-x11-0 libsm6 libxrandr6 libgomp1 \
+        libxxf86vm1 libxcursor1 libxinerama1 libxshmfence1 \
         libxcb1 libglib2.0-0 libnss3 libnspr4 libdbus-1-3 \
         libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
         libxcomposite1 libxdamage1 libxext6 libgbm1 libasound2 \
