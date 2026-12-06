@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: estudiante-cerebro-aprendiz
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: PYTHONPATH
+        value: "/app/src:/app"
+      - key: ESTUDIANTE_WEB_ROOT
+        value: /var/data
+      - key: PLAYWRIGHT_BROWSERS_PATH
+        value: /ms-playwright
+    # El plan free usa disco efímero. Para conservar episodios entre
+    # despliegues, activa un disco en un plan compatible y descomenta:
+    # disk:
+    #   name: cerebro-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

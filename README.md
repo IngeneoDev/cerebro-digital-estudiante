@@ -204,3 +204,11 @@ Instalación del navegador en un entorno nuevo:
 ```bash
 make browser-install
 ```
+
+## Despliegue en Render
+
+El repositorio incluye `Dockerfile`, `render.yaml` y `requirements.txt` para un
+servicio Docker con Blender 4.3.2 y Chromium headless. La guía completa está en
+[`docs/PUBLICAR_RENDER.md`](docs/PUBLICAR_RENDER.md). El plan free usa disco
+efímero; para conservar episodios entre despliegues se necesita un disco
+compatible montado en `/var/data`.
