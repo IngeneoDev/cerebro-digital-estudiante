@@ -1,0 +1,21 @@
+{
+  "blend": "/home/user/estudiante/results/cr7_v7_1/CR7_v7_1.blend",
+  "sha256": "57d6ed7e3746be59c7a17638fd51307ecc032c019a86e9065b30fca1c8c979c4",
+  "opens": true,
+  "head_vertices": 12416,
+  "head_polygons": 12290,
+  "nonmanifold_edges": 0,
+  "signed_volume": 0.031181931378851252,
+  "shape_keys": [
+    "Basis",
+    "Smile",
+    "Concentration",
+    "Tension",
+    "BrowRaise",
+    "EyesClosed"
+  ],
+  "collection": "Cabeza_v7_1",
+  "collection_objects": 36,
+  "identity_verified": false,
+  "photorealism_verified": false
+}
