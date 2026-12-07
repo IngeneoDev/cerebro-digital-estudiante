@@ -32,3 +32,24 @@ def test_tampered_archive_is_rejected(tmp_path):
         for n,v in parts.items(): z.writestr(n,v)
     with pytest.raises(ValueError,match='Hash'): restore_c3(tmp_path/'tampered.zip',tmp_path/'out.sqlite')
     assert not (tmp_path/'out.sqlite').exists();service.close()
+
+
+def test_service_checkpoint_isolated_restoration_preserves_exact_risk(tmp_path):
+    from estudiante.persistence.checkpoint import export_service_c3, restore_service_c3
+    from estudiante.protocol import ActionSignature
+    service=BrainService(tmp_path/'live_service')
+    service.brain_teach(task_id='T12',tool='blender.cr7',op='test',outcome='fail',cause='fallo comprobado',verified=True,agent='test',model='test',external_id='iso-test')
+    source=service.get('C3'); source.backend.core.grow(32)
+    pattern=ActionSignature('blender.cr7','test',{},()).feature_vector()
+    source.backend.core.punish(pattern); source._last_risk['T12']=0.111
+    before=source.backend.core.valence(pattern)
+    export_service_c3(service,tmp_path/'service-checkpoint.zip')
+    isolated=BrainService(tmp_path/'isolated_service'); restored=restore_service_c3(isolated,tmp_path/'service-checkpoint.zip')
+    try:
+        assert restored.backend.core.valence(pattern)==before
+        assert isolated.get('C3') is restored
+        assert isolated.brain_snapshot('C3')['metrics']['episodes']==1
+        assert isolated.brain_snapshot('C3')['episodes'][0]['cause_hypothesis']=='fallo comprobado'
+        with pytest.raises(FileExistsError): restore_service_c3(isolated,tmp_path/'service-checkpoint.zip')
+    finally:
+        service.close(); isolated.close()

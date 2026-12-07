@@ -109,3 +109,21 @@ def restore_c3(archive, db_path):
         if created:
             db_path.unlink(missing_ok=True)
         raise
+
+
+def export_service_c3(service, output):
+    """Bloquea operaciones del servicio durante una captura C3 local."""
+    with service._run_lock:
+        with service._lock:
+            return export_c3(service.get('C3'), output)
+
+
+def restore_service_c3(service, archive):
+    """Restaurar solo a una instancia vacía, nunca reemplaza un cliente en uso."""
+    with service._run_lock:
+        with service._lock:
+            if 'C3' in service._clients or service._db_path('C3').exists():
+                raise FileExistsError('C3 ya existe; usar un directorio aislado nuevo')
+            client=restore_c3(archive, service._db_path('C3'))
+            service._clients['C3']=client
+            return client
