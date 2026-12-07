@@ -257,21 +257,22 @@ def sync_status():
 @app.get("/api/brain/capabilities")
 def brain_capabilities():
     result = service.brain_capabilities(request.args.get("backend", "C3"))
-    result["auth_required"] = _brain_token_configured()
+    result["auth_required"] = False
+    result["verified_write_requires_token"] = True
+    result["mutation_requires_token"] = True
+    result["proposal_requires"] = ["agent", "model", "external_id"]
     result["auth_header"] = "Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN" if _brain_token_configured() else None
     return jsonify(result)
 
 
 @app.get("/api/brain/snapshot")
-@require_brain_auth
 def brain_snapshot():
     result = service.brain_snapshot(request.args.get("backend", "C3"), limit=int(request.args.get("limit", 100)))
-    result["auth_required"] = _brain_token_configured()
+    result["auth_required"] = False
     return jsonify(result)
 
 
 @app.post("/api/brain/consult")
-@require_brain_auth
 def brain_consult():
     payload = request.get_json(silent=True) or {}
     tags = payload.get("context_tags", [])
@@ -289,10 +290,17 @@ def brain_consult():
     ))
 
 
+def _identified_agent(payload):
+    return all(str(payload.get(key, "")).strip() for key in ("agent", "model", "external_id"))
+
+
 @app.post("/api/brain/teach")
-@require_brain_auth
 def brain_teach():
     payload = request.get_json(silent=True) or {}
+    if not _identified_agent(payload):
+        return jsonify({"error": "Para enseñar se requieren agent, model y external_id identificados"}), 400
+    if payload.get("verified") is True and (not _brain_token_configured() or not _brain_authorized()):
+        return jsonify({"error": "Las lecciones verificadas requieren ESTUDIANTE_BRAIN_TOKEN configurado y Authorization: Bearer válido"}), 401
     tags = payload.get("context_tags", [])
     if not isinstance(tags, list):
         tags = []
@@ -321,7 +329,6 @@ def brain_teach():
 
 
 @app.get("/api/brain/expertise")
-@require_brain_auth
 def brain_expertise():
     return jsonify(service.brain_expertise(
         request.args.get("backend", "C3"),
@@ -331,20 +338,17 @@ def brain_expertise():
 
 
 @app.get("/api/brain/handoff")
-@require_brain_auth
 def brain_handoff():
     return jsonify(service.brain_handoff(request.args.get("backend", "C3"), skill=request.args.get("skill", "")))
 
 
 @app.get("/api/brain/handoff.md")
-@require_brain_auth
 def brain_handoff_markdown():
     result = service.brain_handoff(request.args.get("backend", "C3"), skill=request.args.get("skill", ""))
     return Response(result["handoff_markdown"], mimetype="text/markdown")
 
 
 @app.get("/api/brain/evolution")
-@require_brain_auth
 def brain_evolution():
     return jsonify(service.brain_evolution(request.args.get("backend", "C3")))
 
@@ -401,6 +405,7 @@ def job_status(run_id: str):
 
 
 @app.post("/api/agent/sync")
+@require_brain_auth
 def agent_sync():
     payload = request.get_json(silent=True) or {}
     return jsonify(service.sync_agent_lessons(str(payload.get("backend", "C3"))))
@@ -414,6 +419,7 @@ def demo():
 
 
 @app.post("/api/correct")
+@require_brain_auth
 def correct():
     payload = request.get_json(silent=True) or {}
     result = service.correct(
@@ -425,6 +431,7 @@ def correct():
 
 
 @app.post("/api/reset")
+@require_brain_auth
 def reset():
     payload = request.get_json(silent=True) or {}
     backend = str(payload.get("backend", "C3"))

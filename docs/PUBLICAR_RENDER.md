@@ -70,3 +70,17 @@ guarden allí. Haz una copia de seguridad antes de migrar o borrar el disco.
   en variables de entorno. No se guardan en Git.
 - El modelo CR7 sigue siendo procedural estilizado; no verifica identidad
   biométrica.
+
+### Token obligatorio para escritura verificada
+
+En Render > Environment añade `ESTUDIANTE_BRAIN_TOKEN` con un secreto largo y
+guárdalo en un gestor de contraseñas. No uses `sync: false` con un valor escrito
+en el repositorio. Tras guardar, Render redespliega. Comprueba:
+
+```bash
+curl https://estudiante-cerebro-aprendiz.onrender.com/api/brain/capabilities
+```
+
+Las lecturas siguen siendo públicas. Una propuesta necesita identificación; una
+lección verificada necesita `Authorization: Bearer <token>`. MCP remoto nunca
+debe marcarse como verificado sin un ejecutor y evidencias.

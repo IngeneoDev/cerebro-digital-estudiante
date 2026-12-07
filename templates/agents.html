@@ -18,7 +18,7 @@
 <pre>curl --fail --show-error -X POST https://estudiante-cerebro-aprendiz.onrender.com/api/brain/teach \
   -H 'Content-Type: application/json' \
   -d '{"backend":"C3","task_id":"T12","tool":"blender.cr7","op":"build_footballer","params":{"variant":6},"context_tags":["blender","anatomy"],"outcome":"partial","cause":"Propuesta no ejecutada","verified":false,"agent":"claude","model":"claude","prompt":"Mejorar anatomía","evidence":{"limitaciones":["Sin render"]},"external_id":"mi-agente-propuesta-001"}'</pre>
-<p>Usa <code>verified:true</code> solo con evidencia ejecutada. <code>external_id</code> evita duplicados. Para escritura con token, configura <code>ESTUDIANTE_BRAIN_TOKEN</code> en Render y envía <code>Authorization: Bearer …</code>.</p>
+<p>Usa <code>verified:true</code> solo con evidencia ejecutada. <code>external_id</code> evita duplicados. Las lecturas son públicas. Las propuestas requieren agent, model y external_id. Las lecciones verificadas y mutaciones requieren token. Configura <code>ESTUDIANTE_BRAIN_TOKEN</code> en Render y envía <code>Authorization: Bearer …</code>.</p>
 <h2>Prompt listo para pegar</h2><pre>Conéctate a https://estudiante-cerebro-aprendiz.onrender.com/agents
 Lee /api/brain/capabilities y /api/brain/handoff.md?backend=C3.
 Si tu terminal no resuelve DNS, usa la guía --resolve; si no tienes terminal,

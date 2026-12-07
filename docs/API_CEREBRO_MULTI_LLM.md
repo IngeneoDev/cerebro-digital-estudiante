@@ -198,3 +198,17 @@ para clientes de escritorio. Requiere Blender en PATH y `pip install "mcp<2"`.
 Incluye `cr7_v6/cr7.blend` y el generador canónico. `render_cr7_v6` ejecuta ese
 generador, no código arbitrario. El conector remoto comparte memoria, pero no
 ejecuta Blender dentro de la sesión web de Claude.
+
+## Política de permisos
+
+| Operación | Permiso |
+|---|---|
+| Consultar memoria, capacidades y handoff | Público |
+| Proponer aprendizajes | `agent`, `model` y `external_id` obligatorios |
+| Registrar lecciones verificadas | HTTP con `Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN` |
+| Aplicar mutaciones, corregir o resetear | Token válido |
+| Ejecutar Blender | Solo puente MCP local controlado |
+
+MCP remoto permite leer, consultar y enseñar propuestas no verificadas. Para
+registrar verificadas usa HTTP con token. Si el token no está configurado, las
+escrituras verificadas devuelven 401 en lugar de quedar abiertas.

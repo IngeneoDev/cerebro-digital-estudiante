@@ -77,7 +77,9 @@ def test_brain_api_routes_and_optional_token(tmp_path, monkeypatch):
     assert initial_state["agent_master"]["hands_image"].endswith("cr7_hands.png")
     assert initial_state["agent_master"]["verification"]["metrics"]["symmetry_pairs"] >= 20
 
-    taught = client.post("/api/brain/teach", json=TEACHING)
+    monkeypatch.setenv("ESTUDIANTE_BRAIN_TOKEN", "secret-test")
+    auth = {"Authorization": "Bearer secret-test"}
+    taught = client.post("/api/brain/teach", json=TEACHING, headers=auth)
     assert taught.status_code == 200
     assert taught.get_json()["added"] is True
     assert client.get("/api/brain/snapshot?backend=C3").get_json()["contributions"]
@@ -88,20 +90,19 @@ def test_brain_api_routes_and_optional_token(tmp_path, monkeypatch):
     preview = client.post("/api/preview", json={"backend": "C3", "task_id": "T12", "variant": 4, "plan_mode": "safe"})
     assert preview.status_code == 200
     assert preview.get_json()["action"]["params"]["detail"] == "macroscopic"
-    benchmark = client.post("/api/brain/evolve", json={"backend": "C3", "action": "benchmark", "mutation_id": "mut-kc-neurogenesis-32"})
+    benchmark = client.post("/api/brain/evolve", json={"backend": "C3", "action": "benchmark", "mutation_id": "mut-kc-neurogenesis-32"}, headers=auth)
     assert benchmark.status_code == 200
     evidence = benchmark.get_json()["benchmark"]
     assert evidence["benchmark_passed"] is True
     applied = client.post("/api/brain/evolve", json={
         "backend": "C3", "action": "apply_mutation", "mutation_id": "mut-kc-neurogenesis-32",
         "verified": True, "evidence": {"benchmark_sha256": evidence["benchmark_sha256"]},
-    })
+    }, headers=auth)
     assert applied.status_code == 200
     assert applied.get_json()["evolution"]["core"]["n_kc"] == 2032
 
-    monkeypatch.setenv("ESTUDIANTE_BRAIN_TOKEN", "secret-test")
-    assert client.get("/api/brain/capabilities").get_json()["auth_required"] is True
-    assert client.get("/api/brain/snapshot").status_code == 401
+    assert client.get("/api/brain/capabilities").get_json()["auth_required"] is False
+    assert client.get("/api/brain/snapshot").status_code == 200
     authorized = client.get("/api/brain/snapshot", headers={"Authorization": "Bearer secret-test"})
     assert authorized.status_code == 200
     webapp.service.close()

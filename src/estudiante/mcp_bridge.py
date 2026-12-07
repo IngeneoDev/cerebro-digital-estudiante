@@ -41,9 +41,10 @@ def dispatch(service, method: str, params: dict) -> dict:
     if name == "brain_consult":
         return mcp_result(service.brain_consult(backend=backend, task_id=str(args.get("task_id", "T12")), tool=str(args.get("tool", "blender.cr7")), op=str(args.get("op", "build_footballer")), params=args.get("params") or {}, context_tags=args.get("context_tags") or [], agent=str(args.get("agent", "mcp-agent")), model=str(args.get("model", "unknown"))))
     if name == "brain_teach":
-        if not args.get("external_id"):
-            raise ValueError("external_id es obligatorio")
-        if args.get("verified") is not True:
-            args = {**args, "verified": False}
+        if not all(str(args.get(key, "")).strip() for key in ("agent", "model", "external_id")):
+            raise ValueError("agent, model y external_id son obligatorios")
+        if args.get("verified") is True:
+            raise ValueError("brain_teach por MCP solo admite propuestas identified; las lecciones verificadas requieren HTTP con Bearer token")
+        args = {**args, "verified": False}
         return mcp_result(service.brain_teach(backend=backend, task_id=str(args.get("task_id", "")), tool=str(args.get("tool", "")), op=str(args.get("op", "")), params=args.get("params") or {}, context_tags=args.get("context_tags") or [], outcome=str(args.get("outcome", "partial")), cause=str(args.get("cause", "")), remedy=str(args.get("remedy", "")), verified=args["verified"], agent=str(args.get("agent", "mcp-agent")), model=str(args.get("model", "unknown")), prompt=str(args.get("prompt", "")), evidence=args.get("evidence") or {}, external_id=str(args["external_id"])))
     return mcp_result({"error": f"Herramienta desconocida: {name}"}, True)
