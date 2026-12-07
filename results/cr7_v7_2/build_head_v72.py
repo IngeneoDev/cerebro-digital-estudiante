@@ -532,5 +532,6 @@ meta = {'version': '7.2', 'iteration': 3,
  'eye_vertex_counts': eye_counts,
  'identity_verified': False, 'photorealism_verified': False}
 bpy.ops.wm.save_as_mainfile(filepath=str(BLEND))
+meta['blend_sha256'] = hashlib.sha256(BLEND.read_bytes()).hexdigest()
 (OUT/'build_meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2))
 print('META', json.dumps(meta, ensure_ascii=False))
