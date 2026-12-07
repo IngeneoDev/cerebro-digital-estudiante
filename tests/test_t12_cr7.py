@@ -57,3 +57,13 @@ def test_cr7_service_exposes_action_and_artifact_contract(tmp_path):
         assert "estilizado" in state["cr7"]["designation"]
     finally:
         service.close()
+
+
+def test_cr7_refined_variant_has_measured_anatomical_ratios(tmp_path):
+    result = run_task("T12", variant=6, workspace=tmp_path)
+    assert result.passed, [result.exception or result.checks]
+    ratios = result.metrics["anatomical_ratios"]
+    assert 0.135 <= ratios["head_height"] <= 0.165
+    assert 0.32 <= ratios["shoulder_width"] <= 0.39
+    assert 0.72 <= ratios["neck_to_head_width"] <= 0.88
+    assert result.metrics["symmetry_pairs"] >= 20

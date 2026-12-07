@@ -140,3 +140,13 @@ El verificador exige 24 segmentos de dedos, 10 músculos, 20 pares anatómicos y
  render verificado y comparación visual con `static/references/cr7_reference.jpg`.
 El panel Maestro usa el artefacto estático `static/verified/cr7_v5/`, verificado en
 sandbox; no atribuye una ejecución Blender online.
+
+### Propuesta externa y refinamiento v6
+
+La propuesta `cr7-v5-anatomy-rebalance-001` se enseñó como episodio parcial no
+verificado. Las medidas ortográficas de v5 no confirmaron su diagnóstico visual:
+cabeza 0.153H, rodilla 0.286H y pie 0.159H ya estaban dentro de los objetivos.
+La v6 conserva esas proporciones, reduce hombros de 0.412H a 0.374H, aumenta la
+relación cuello/cabeza a 0.750 y define puntera y talón. No se aplicaron el
+contrapposto ni la reducción de cabeza. Los ratios se calculan sobre la geometría
+evaluada en coordenadas de mundo, no sobre píxeles de una captura en perspectiva.

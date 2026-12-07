@@ -24,3 +24,8 @@ variants:
     trim: [0.005, 0.24, 0.095, 1.0]
     shorts: [0.006, 0.20, 0.075, 1.0]
     name: CR7 anatómico Portugal
+  - variant: 6
+    jersey: [0.56, 0.006, 0.018, 1.0]
+    trim: [0.005, 0.24, 0.095, 1.0]
+    shorts: [0.006, 0.20, 0.075, 1.0]
+    name: CR7 refinado Portugal

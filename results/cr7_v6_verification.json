@@ -1,0 +1,87 @@
+{
+  "schema": "estudiante.verified_master_artifact.v3",
+  "id": "agente-maestro-blender-refinado-verificado",
+  "image": "cr7.png",
+  "detail_image": "cr7_detail.png",
+  "hands_image": "cr7_hands.png",
+  "blend": "cr7.blend",
+  "metadata": "cr7.json",
+  "caption": "02 · Maestro · CR7 refinado v6 · render verificado en sandbox",
+  "origin": "Render CR7 v6 ejecutado y verificado en Blender Cycles headless en sandbox. Integra selectivamente la propuesta externa cr7-v5-anatomy-rebalance-001 tras medir ortográficamente v5: conserva cabeza, rodilla y pie; reduce hombros, refuerza cuello/trapecio y define puntera y talón. No es la foto original ni se ejecutó en Render free.",
+  "verification": {
+    "passed": true,
+    "checks": {
+      "object_count": true,
+      "required_parts": true,
+      "materials": true,
+      "material_count": true,
+      "camera": true,
+      "lights": true,
+      "png_dimensions": true,
+      "non_empty": true,
+      "blend_exists": true,
+      "reference_present": true,
+      "identity_not_claimed": true,
+      "triangle_budget": true,
+      "hair_strands": true,
+      "detail_parts": true,
+      "adult_proportion": true,
+      "detail_render": true,
+      "hands_render": true,
+      "finger_segments": true,
+      "muscles": true,
+      "symmetry_pairs": true,
+      "macroscopic_symmetry": true,
+      "measured_head_proportion": true,
+      "measured_shoulder_width": true,
+      "measured_neck_ratio": true,
+      "measured_knee_height": true,
+      "measured_foot_length": true
+    },
+    "metrics": {
+      "objects": 244,
+      "size": [
+        900,
+        1000
+      ],
+      "materials": 24,
+      "reference_palette_similarity": 0.8683006539940834,
+      "reference_red_coverage": 0.2144775390625,
+      "rendered_red_coverage": 0.0211181640625,
+      "reference_green_coverage": 0.0712890625,
+      "rendered_green_coverage": 0.021484375,
+      "identity_verified": false,
+      "triangles": 240859,
+      "hair_strands": 21,
+      "detail_parts": 67,
+      "detail_render_size": [
+        900,
+        900
+      ],
+      "hands_render_size": [
+        900,
+        700
+      ],
+      "finger_segments": 28,
+      "muscles": 14,
+      "symmetry_pairs": 28,
+      "symmetry_max_center_error": 0.0,
+      "symmetry_max_size_error": 1.7881393432617188e-07,
+      "anatomical_ratios": {
+        "head_height": 0.15278728511749787,
+        "shoulder_width": 0.3740560976891421,
+        "neck_to_head_width": 0.7504287682355721,
+        "knee_height": 0.28594571745035446,
+        "foot_length": 0.15936254643271486
+      }
+    }
+  },
+  "identity_verified": false,
+  "sha256": {
+    "cr7.blend": "91dfeca5ab24ab013be3f5c3cc0c96498053195ca9bc7cab7f95833d3cfd8be6",
+    "cr7.json": "458075f23f60fa248e11dff2efbdabbe721c1c994fe268a4ed8309cd0018890b",
+    "cr7.png": "f126cb410977a375bed627e5b78cd6add785530adbff870e04f51c7ceebe111a",
+    "cr7_detail.png": "cb9aa71b18388f5ed4be770208eb5e41470727d52b1fb2c4f51e36557adedba9",
+    "cr7_hands.png": "dde0bf2cabd0458c52fc698d78e77ced66a19f0683464dfd3429fe9c76b536b9"
+  }
+}

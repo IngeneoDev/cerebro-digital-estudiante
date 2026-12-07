@@ -13,6 +13,7 @@ PARAMS = {
     3: ((0.025, 0.04, 0.075, 1.0), (0.72, 0.46, 0.06, 1.0), (0.02, 0.025, 0.045, 1.0), "CR7 entrenamiento"),
     4: ((0.56, 0.006, 0.018, 1.0), (0.005, 0.24, 0.095, 1.0), (0.006, 0.20, 0.075, 1.0), "CR7 macroscópico Portugal"),
     5: ((0.56, 0.006, 0.018, 1.0), (0.005, 0.24, 0.095, 1.0), (0.006, 0.20, 0.075, 1.0), "CR7 anatómico Portugal"),
+    6: ((0.56, 0.006, 0.018, 1.0), (0.005, 0.24, 0.095, 1.0), (0.006, 0.20, 0.075, 1.0), "CR7 refinado Portugal"),
 }
 
 
@@ -38,8 +39,8 @@ class CR7CloneTask(BaseTask):
         hands_output = self.workspace / "cr7_hands.png"
         metadata = self.workspace / "cr7.json"
         blend = self.workspace / "cr7.blend"
-        if self.variant in {4, 5}:
-            filename = "cr7_detailed.py" if self.variant == 4 else "cr7_anatomical.py"
+        if self.variant in {4, 5, 6}:
+            filename = {4: "cr7_detailed.py", 5: "cr7_anatomical.py", 6: "cr7_refined.py"}[self.variant]
             script = Path(__file__).with_name(filename).read_text(encoding="utf-8")
             replacements = {
                 "__OUTPUT__": repr(str(output)),

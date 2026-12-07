@@ -13,8 +13,8 @@ def verify(result: dict[str, Any]) -> VerificationResult:
     names = {row["name"] for row in result["rows"]}
     required = {"Torso", "Head", "Hair", "JerseyNumber7", "PortugalCrest", "Antebrazo_-1", "Antebrazo_1", "Bota_-1", "Bota_1", "Podio"}
     materials = {name for row in result["rows"] for name in row["materials"]}
-    detailed = result["variant"] in {4, 5}
-    anatomical = result["variant"] == 5
+    detailed = result["variant"] in {4, 5, 6}
+    anatomical = result["variant"] in {5, 6}
     if detailed:
         required |= {"OjoBlanco_-1", "Iris_-1", "Ceja_-1", "MechonFrontal_0", "LenguaBota_-1_0", "Dedo_-1_0", "PuñoVerde_1"}
     with Image.open(result["output"]) as image:
@@ -78,7 +78,7 @@ def verify(result: dict[str, Any]) -> VerificationResult:
         })
     if anatomical:
         required |= {"Muslo_-1", "Muslo_1", "Musculo_Biceps_-1", "Musculo_Biceps_1", "Pomulo_-1", "Pomulo_1", "Dedo_-1_0_2", "Dedo_1_0_2", "Pulgar_-1_1", "Pulgar_1_1", "Una_-1_0", "Una_1_0"}
-        required.discard("Dedo_-1_0")  # v5 usa tres falanges explícitas por dedo.
+        required.discard("Dedo_-1_0")  # v5/v6 usan tres falanges explícitas por dedo.
         checks.update({
             "required_parts": required.issubset(names),
             "hands_render": hands_size == (900, 700) and any(low != high for low, high in hands_extrema),
@@ -93,6 +93,15 @@ def verify(result: dict[str, Any]) -> VerificationResult:
         checks["reference_palette"] = palette_similarity >= 0.72
         checks["red_kit_coverage"] = out_red >= 0.08
         checks["green_kit_coverage"] = out_green >= 0.03
+    if result["variant"] == 6:
+        ratios = result.get("anatomical_ratios", {})
+        checks.update({
+            "measured_head_proportion": 0.135 <= float(ratios.get("head_height", 0)) <= 0.165,
+            "measured_shoulder_width": 0.32 <= float(ratios.get("shoulder_width", 1)) <= 0.39,
+            "measured_neck_ratio": 0.72 <= float(ratios.get("neck_to_head_width", 0)) <= 0.88,
+            "measured_knee_height": 0.27 <= float(ratios.get("knee_height", 0)) <= 0.30,
+            "measured_foot_length": 0.14 <= float(ratios.get("foot_length", 0)) <= 0.16,
+        })
     metrics = {
         "objects": result["object_count"],
         "size": list(size),
@@ -113,5 +122,6 @@ def verify(result: dict[str, Any]) -> VerificationResult:
         "symmetry_pairs": int(result.get("symmetry_pairs", 0)),
         "symmetry_max_center_error": float(result.get("symmetry_max_center_error", 0)),
         "symmetry_max_size_error": float(result.get("symmetry_max_size_error", 0)),
+        "anatomical_ratios": result.get("anatomical_ratios", {}),
     }
     return VerificationResult(passed=all(checks.values()), checks=checks, metrics=metrics)
