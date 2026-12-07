@@ -1159,13 +1159,24 @@ class BrainService:
                     source=f"cerebro {backend}",
                     metadata=brain,
                 )
-                return {
-                    "added": True,
-                    "episode_id": episode_id,
-                    "contribution": contribution.to_dict(),
-                    "brain": brain,
-                    "state": self.state(backend),
-                }
+        result = {
+            "added": True,
+            "episode_id": episode_id,
+            "contribution": contribution.to_dict(),
+            "brain": brain,
+            "state": self.state(backend),
+        }
+        # El respaldo ocurre fuera de los candados para no bloquear lecturas.
+        backup = None
+        if backend == "C3":
+            from estudiante.persistence.auto_backup import backup_after_teach
+            try:
+                backup = backup_after_teach(self)
+            except Exception as exc:  # se informa, no se oculta
+                backup = {"error": f"{type(exc).__name__}: {exc}"}
+        if backup is not None:
+            result["backup"] = backup
+        return result
 
     def brain_expertise(self, backend: str = "C3", skill: str = "", limit: int = 30) -> dict[str, Any]:
         backend = backend.upper()

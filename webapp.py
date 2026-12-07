@@ -16,6 +16,16 @@ from estudiante.web_service import BrainService
 app = Flask(__name__, template_folder="templates", static_folder="static")
 service = BrainService(os.environ.get("ESTUDIANTE_WEB_ROOT", "data/web"))
 
+# Si la base local desapareció (reinicio de Render) y hay respaldo remoto,
+# restaurar el último checkpoint C3 antes de aceptar peticiones.
+if os.environ.get("ESTUDIANTE_PG_DSN", "").strip():
+    try:
+        from estudiante.persistence.auto_backup import restore_if_empty as _restore_if_empty
+        _restore_state = _restore_if_empty(service)
+    except Exception as _exc:  # no ocultar: queda visible en logs y en /api/health si se consulta
+        _restore_state = {"restored": False, "error": f"{type(_exc).__name__}: {_exc}"}
+    app.config["ESTUDIANTE_RESTORE_STATE"] = _restore_state
+
 
 def _brain_token_configured() -> bool:
     return bool(os.environ.get("ESTUDIANTE_BRAIN_TOKEN", "").strip())
