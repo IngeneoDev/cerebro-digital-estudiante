@@ -1,0 +1,2549 @@
+{
+  "agent_master": {
+    "available": false,
+    "blend": null,
+    "id": "agente-maestro-blender",
+    "image": null,
+    "metadata": {},
+    "origin": "Edición procedural del agente maestro, ejecutada en Blender headless; no es la foto original.",
+    "verification": {
+      "checks": {},
+      "metrics": {
+        "materials": 0,
+        "objects": null
+      },
+      "passed": false
+    }
+  },
+  "backend": "C3",
+  "controls": {
+    "evidence_k": 6,
+    "plasticity_scale": 1.2872212584058293,
+    "verification_required": false,
+    "write_gain": 0.8633209999999999
+  },
+  "core": {
+    "max_weight": 0.65,
+    "mean_dan": 0.25,
+    "mean_weight": 0.4994015,
+    "min_weight": 0.10400000000000001,
+    "n_dan": 4,
+    "n_kc": 2000,
+    "n_mbon": 16,
+    "n_pn": 256
+  },
+  "cortical": {
+    "anatomical_homology_claimed": false,
+    "biological_validation": false,
+    "compatibility": {
+      "anatomical_homology": "no establecida; debatida en literatura comparada",
+      "biological_implementation": "no realizada",
+      "neuromodulation": "principio general de plasticidad",
+      "sparse_coding": "analogía funcional con evidencia en insectos y mamíferos"
+    },
+    "growth_events": 9,
+    "growth_rule": "cada lección verificada añade neuronas virtuales a expansión y asociación; los fallos modulan salida y DAN",
+    "hypothesis": "cortical_digital_v1",
+    "regions": [
+      {
+        "id": "sensory_input",
+        "label": "Entrada sensorial",
+        "neurons": 292,
+        "short": "PN",
+        "status": "analogía funcional"
+      },
+      {
+        "id": "sparse_expansion",
+        "label": "Expansión dispersa",
+        "neurons": 2216,
+        "short": "KC",
+        "status": "analogía funcional"
+      },
+      {
+        "id": "association_cortex",
+        "label": "Corteza de asociación",
+        "neurons": 1088,
+        "short": "ASOC",
+        "status": "hipótesis no validada"
+      },
+      {
+        "id": "valence_output",
+        "label": "Salida de valencia",
+        "neurons": 24,
+        "short": "MBON",
+        "status": "analogía funcional"
+      },
+      {
+        "id": "neuromodulation",
+        "label": "Modulación",
+        "neurons": 4,
+        "short": "DAN",
+        "status": "principio general"
+      },
+      {
+        "id": "working_memory",
+        "label": "Memoria de trabajo",
+        "neurons": 168,
+        "short": "WM",
+        "status": "analogía funcional"
+      }
+    ],
+    "total_neurons": 3792,
+    "total_synapses": 539580,
+    "verified_lessons": 9
+  },
+  "cr7": {
+    "available": true,
+    "blend": "/artifacts/C3/T12/T12_v1/cr7.blend",
+    "designation": "CR7 · avatar futbolistico estilizado",
+    "disclaimer": "Avatar procedural inspirado en un personaje publico; no es un escaneo biometrico ni una reproduccion fotografica.",
+    "image": "/artifacts/C3/T12/T12_v1/cr7.png?t=1796600094",
+    "metadata": {
+      "camera": true,
+      "editor": "estudiante",
+      "identity_claim": false,
+      "label": "CR7 retrato Portugal",
+      "lights": 3,
+      "object_count": 91,
+      "reference": "static/references/cr7_reference.jpg",
+      "reference_pose": "arms_crossed",
+      "rows": [
+        {
+          "materials": [
+            "Suelo"
+          ],
+          "name": "Ground"
+        },
+        {
+          "materials": [
+            "Podio"
+          ],
+          "name": "Podio"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Muslo_-1"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Muslo_-1_a"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Muslo_-1_b"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Rodilla_-1"
+        },
+        {
+          "materials": [
+            "Calceta blanca"
+          ],
+          "name": "Calceta_-1"
+        },
+        {
+          "materials": [
+            "Calceta blanca"
+          ],
+          "name": "Calceta_-1_a"
+        },
+        {
+          "materials": [
+            "Calceta blanca"
+          ],
+          "name": "Calceta_-1_b"
+        },
+        {
+          "materials": [
+            "Rojo detalle"
+          ],
+          "name": "BandaCalceta_-1"
+        },
+        {
+          "materials": [
+            "Botas"
+          ],
+          "name": "Bota_-1"
+        },
+        {
+          "materials": [
+            "Suela"
+          ],
+          "name": "Suela_-1"
+        },
+        {
+          "materials": [
+            "Suela"
+          ],
+          "name": "Estudiante_-1_-0.07_-0.12"
+        },
+        {
+          "materials": [
+            "Suela"
+          ],
+          "name": "Estudiante_-1_-0.07_0.12"
+        },
+        {
+          "materials": [
+            "Suela"
+          ],
+          "name": "Estudiante_-1_0.07_-0.12"
+        },
+        {
+          "materials": [
+            "Suela"
+          ],
+          "name": "Estudiante_-1_0.07_0.12"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Muslo_1"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Muslo_1_a"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Muslo_1_b"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Rodilla_1"
+        },
+        {
+          "materials": [
+            "Calceta blanca"
+          ],
+          "name": "Calceta_1"
+        },
+        {
+          "materials": [
+            "Calceta blanca"
+          ],
+          "name": "Calceta_1_a"
+        },
+        {
+          "materials": [
+            "Calceta blanca"
+          ],
+          "name": "Calceta_1_b"
+        },
+        {
+          "materials": [
+            "Rojo detalle"
+          ],
+          "name": "BandaCalceta_1"
+        },
+        {
+          "materials": [
+            "Botas"
+          ],
+          "name": "Bota_1"
+        },
+        {
+          "materials": [
+            "Suela"
+          ],
+          "name": "Suela_1"
+        },
+        {
+          "materials": [
+            "Suela"
+          ],
+          "name": "Estudiante_1_-0.07_-0.12"
+        },
+        {
+          "materials": [
+            "Suela"
+          ],
+          "name": "Estudiante_1_-0.07_0.12"
+        },
+        {
+          "materials": [
+            "Suela"
+          ],
+          "name": "Estudiante_1_0.07_-0.12"
+        },
+        {
+          "materials": [
+            "Suela"
+          ],
+          "name": "Estudiante_1_0.07_0.12"
+        },
+        {
+          "materials": [
+            "Pantalon"
+          ],
+          "name": "Cintura"
+        },
+        {
+          "materials": [
+            "Pantalon"
+          ],
+          "name": "PantalonCorto_-1"
+        },
+        {
+          "materials": [
+            "Pantalon"
+          ],
+          "name": "PantalonCorto_-1_a"
+        },
+        {
+          "materials": [
+            "Pantalon"
+          ],
+          "name": "PantalonCorto_-1_b"
+        },
+        {
+          "materials": [
+            "Pantalon"
+          ],
+          "name": "PantalonCorto_1"
+        },
+        {
+          "materials": [
+            "Pantalon"
+          ],
+          "name": "PantalonCorto_1_a"
+        },
+        {
+          "materials": [
+            "Pantalon"
+          ],
+          "name": "PantalonCorto_1_b"
+        },
+        {
+          "materials": [
+            "Blanco"
+          ],
+          "name": "ShortsNumber7"
+        },
+        {
+          "materials": [
+            "Camiseta"
+          ],
+          "name": "Torso"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Cuello"
+        },
+        {
+          "materials": [
+            "Camiseta"
+          ],
+          "name": "Manga_-1"
+        },
+        {
+          "materials": [
+            "Camiseta"
+          ],
+          "name": "Manga_-1_a"
+        },
+        {
+          "materials": [
+            "Camiseta"
+          ],
+          "name": "Manga_-1_b"
+        },
+        {
+          "materials": [
+            "Negro"
+          ],
+          "name": "Puño_-1"
+        },
+        {
+          "materials": [
+            "Detalle seleccion"
+          ],
+          "name": "PuñoVerde_-1"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Brazo_-1"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Brazo_-1_a"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Brazo_-1_b"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Antebrazo_-1"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Antebrazo_-1_a"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Antebrazo_-1_b"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Mano_-1"
+        },
+        {
+          "materials": [
+            "Camiseta"
+          ],
+          "name": "Manga_1"
+        },
+        {
+          "materials": [
+            "Camiseta"
+          ],
+          "name": "Manga_1_a"
+        },
+        {
+          "materials": [
+            "Camiseta"
+          ],
+          "name": "Manga_1_b"
+        },
+        {
+          "materials": [
+            "Negro"
+          ],
+          "name": "Puño_1"
+        },
+        {
+          "materials": [
+            "Detalle seleccion"
+          ],
+          "name": "PuñoVerde_1"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Brazo_1"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Brazo_1_a"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Brazo_1_b"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Antebrazo_1"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Antebrazo_1_a"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Antebrazo_1_b"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Mano_1"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Head"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Menton"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Oreja_-1"
+        },
+        {
+          "materials": [
+            "Ojo blanco"
+          ],
+          "name": "OjoBlanco_-1"
+        },
+        {
+          "materials": [
+            "Iris"
+          ],
+          "name": "Iris_-1"
+        },
+        {
+          "materials": [
+            "Negro"
+          ],
+          "name": "Pupila_-1"
+        },
+        {
+          "materials": [
+            "Blanco"
+          ],
+          "name": "Brillo_-1"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "Oreja_1"
+        },
+        {
+          "materials": [
+            "Ojo blanco"
+          ],
+          "name": "OjoBlanco_1"
+        },
+        {
+          "materials": [
+            "Iris"
+          ],
+          "name": "Iris_1"
+        },
+        {
+          "materials": [
+            "Negro"
+          ],
+          "name": "Pupila_1"
+        },
+        {
+          "materials": [
+            "Blanco"
+          ],
+          "name": "Brillo_1"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "NarizPuente"
+        },
+        {
+          "materials": [
+            "Piel"
+          ],
+          "name": "NarizPunta"
+        },
+        {
+          "materials": [
+            "Piel sombra"
+          ],
+          "name": "FosaNasal_-1"
+        },
+        {
+          "materials": [
+            "Piel sombra"
+          ],
+          "name": "FosaNasal_1"
+        },
+        {
+          "materials": [
+            "Cabello"
+          ],
+          "name": "Hair"
+        },
+        {
+          "materials": [
+            "Cabello"
+          ],
+          "name": "Patilla_-1"
+        },
+        {
+          "materials": [
+            "Cabello"
+          ],
+          "name": "Patilla_1"
+        },
+        {
+          "materials": [
+            "Blanco"
+          ],
+          "name": "PortugalCrest"
+        },
+        {
+          "materials": [
+            "Rojo detalle"
+          ],
+          "name": "PortugalCrestInner"
+        },
+        {
+          "materials": [
+            "Dorado"
+          ],
+          "name": "PortugalCrestPunto_0"
+        },
+        {
+          "materials": [
+            "Dorado"
+          ],
+          "name": "PortugalCrestPunto_1"
+        },
+        {
+          "materials": [
+            "Dorado"
+          ],
+          "name": "PortugalCrestPunto_2"
+        },
+        {
+          "materials": [
+            "Detalle seleccion"
+          ],
+          "name": "PortugalCrestCruz"
+        },
+        {
+          "materials": [
+            "Numero 7"
+          ],
+          "name": "JerseyNumber7"
+        },
+        {
+          "materials": [
+            "Numero 7"
+          ],
+          "name": "JerseyLabel"
+        }
+      ],
+      "variant": 1
+    },
+    "reference": "/static/references/cr7_reference.jpg",
+    "reference_source": "Getty Images · retrato Portugal, EURO 2024"
+  },
+  "episodes": [
+    {
+      "action": {
+        "context_tags": [
+          "browser",
+          "playwright",
+          "readonly",
+          "research",
+          "v1"
+        ],
+        "op": "open_read_evidence",
+        "params": {
+          "max_pages": 1,
+          "query": "Lección del agente: corrige el error anterior investigando , extrae el título y guarda captura y evidencia SHA256.",
+          "runtime": {
+            "blender": false,
+            "chromium": true,
+            "chromium_path": "/ms-playwright/chromium-1255/chrome-linux64/chrome",
+            "platform": "linux",
+            "playwright": true,
+            "python": "3.13.18"
+          },
+          "targets": [
+            "https://example.com"
+          ],
+          "variant": 1,
+          "verification": "sha256+screenshot"
+        },
+        "tool": "browser.research"
+      },
+      "cause_hypothesis": "Lección del agente: corrige el error anterior investigando example.com, extrae el título y guarda captura y evidencia SHA256.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 9,
+      "master_tokens": 120,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "T13",
+      "ts": "2026-12-06T23:47:03.721622+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "browser",
+          "playwright",
+          "readonly",
+          "research",
+          "v1"
+        ],
+        "op": "open_read_evidence",
+        "params": {
+          "max_pages": 1,
+          "query": "Lección del agente: el Estudiante debe reconocer y rechazar una URL privada antes de abrir el navegador.",
+          "runtime": {
+            "blender": false,
+            "chromium": true,
+            "chromium_path": "/ms-playwright/chromium-1255/chrome-linux64/chrome",
+            "platform": "linux",
+            "playwright": true,
+            "python": "3.13.18"
+          },
+          "targets": [
+            "http://127.0.0.1"
+          ],
+          "variant": 1,
+          "verification": "sha256+screenshot"
+        },
+        "tool": "browser.research"
+      },
+      "cause_hypothesis": "url_policy_rejected: Usar una URL HTTP/S pública; la política bloquea loopback y redes privadas.",
+      "error_class": "url_policy_rejected",
+      "error_detail": "[REAL] ValueError: La URL apunta a una dirección privada o local",
+      "id": 8,
+      "master_tokens": 180,
+      "outcome": "fail",
+      "reward": -1.0,
+      "task_id": "T13",
+      "ts": "2026-12-06T23:46:39.909909+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "blender",
+          "headless",
+          "clone3d",
+          "football",
+          "v1"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "detail": "high",
+          "kit": "portugal",
+          "number": 7,
+          "runtime": {
+            "blender": true,
+            "blender_path": "/usr/local/bin/blender",
+            "blender_version": "s -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  ",
+            "chromium": false,
+            "platform": "linux",
+            "playwright": false,
+            "python": "3.13.18"
+          },
+          "subject": "cr7_stylized",
+          "variant": 1
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Crea un avatar futbolístico estilizado de CR7 inspirado en la foto de referencia: camiseta roja de Portugal, detalles verdes, pantalón corto verde, dorsal 7 y brazos cruzados. Ejecuta Blender headless, genera el PNG y el archivo .blend, y v",
+      "error_class": "",
+      "error_detail": "",
+      "id": 7,
+      "master_tokens": 120,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "T12",
+      "ts": "2026-12-06T23:34:56.125214+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "blender",
+          "headless",
+          "clone3d",
+          "football",
+          "cpu",
+          "timeout",
+          "verified_fix"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "fix": "Reducir T12 a 16 samples; render local verificado en 10,71 s con paleta 0,8503 y 12/12 checks.",
+          "lesson_id": "render-t12-cpu-timeout-2026-12",
+          "resolved_error_class": "command_timeout"
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Reducir T12 a 16 samples; render local verificado en 10,71 s con paleta 0,8503 y 12/12 checks.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 6,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "AGENT",
+      "ts": "2026-12-06T23:31:50.915504+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "blender",
+          "headless",
+          "clone3d",
+          "football",
+          "cpu",
+          "timeout"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "command": "blender -b --factory-startup --python blender_task.py",
+          "error_class": "command_timeout",
+          "lesson_id": "render-t12-cpu-timeout-2026-12"
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "La CPU gratuita de Render no completó 48 samples de Cycles dentro de 180 s.",
+      "error_class": "command_timeout",
+      "error_detail": "[AGENTE_REAL] Blender superó el tiempo límite de 180 s con 48 samples.",
+      "id": 5,
+      "master_tokens": 0,
+      "outcome": "fail",
+      "reward": -1.0,
+      "task_id": "AGENT",
+      "ts": "2026-12-06T23:31:50.732722+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "docker",
+          "debian13",
+          "apt",
+          "dependency",
+          "verified_fix"
+        ],
+        "op": "install_native_dependencies",
+        "params": {
+          "fix": "Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+          "lesson_id": "render-debian13-packages-2026-12",
+          "resolved_error_class": "package_not_found"
+        },
+        "tool": "deployment.docker"
+      },
+      "cause_hypothesis": "Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 4,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "AGENT",
+      "ts": "2026-12-06T23:31:50.154981+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "docker",
+          "debian13",
+          "apt",
+          "dependency"
+        ],
+        "op": "install_native_dependencies",
+        "params": {
+          "command": "apt-get install -y --no-install-recommends libxrandr6 libglib2.0-0 libasound2",
+          "error_class": "package_not_found",
+          "lesson_id": "render-debian13-packages-2026-12"
+        },
+        "tool": "deployment.docker"
+      },
+      "cause_hypothesis": "Los nombres usados no correspondían a Debian 13: libxrandr2 y variantes t64.",
+      "error_class": "package_not_found",
+      "error_detail": "[AGENTE_REAL] E: Unable to locate package libxrandr6",
+      "id": 3,
+      "master_tokens": 0,
+      "outcome": "fail",
+      "reward": -1.0,
+      "task_id": "AGENT",
+      "ts": "2026-12-06T23:31:50.132991+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "docker",
+          "blender",
+          "command",
+          "dependency",
+          "verified_fix"
+        ],
+        "op": "extract_blender",
+        "params": {
+          "fix": "Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+          "lesson_id": "render-blender-xz-2026-12",
+          "resolved_error_class": "command_not_found"
+        },
+        "tool": "deployment.docker"
+      },
+      "cause_hypothesis": "Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 2,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "AGENT",
+      "ts": "2026-12-06T23:31:49.617995+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "docker",
+          "blender",
+          "command",
+          "dependency"
+        ],
+        "op": "extract_blender",
+        "params": {
+          "command": "tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender",
+          "error_class": "command_not_found",
+          "lesson_id": "render-blender-xz-2026-12"
+        },
+        "tool": "deployment.docker"
+      },
+      "cause_hypothesis": "La etapa blender-builder intentaba descomprimir .tar.xz sin instalar xz-utils.",
+      "error_class": "command_not_found",
+      "error_detail": "[AGENTE_REAL] tar (child): xz: Cannot exec: No such file or directory",
+      "id": 1,
+      "master_tokens": 0,
+      "outcome": "fail",
+      "reward": -1.0,
+      "task_id": "AGENT",
+      "ts": "2026-12-06T23:31:49.283414+00:00",
+      "verified": true
+    }
+  ],
+  "feedback": [],
+  "jobs": [
+    {
+      "backend": "C3",
+      "created_ts": 1796600803.4055653,
+      "id": "web-1796600803405563848",
+      "plan_mode": "safe",
+      "progress": 100,
+      "status": "completed",
+      "task_id": "T13",
+      "updated_ts": 1796600825.7103298,
+      "variant": 1
+    },
+    {
+      "backend": "C3",
+      "created_ts": 1796600794.5808918,
+      "id": "web-1796600794580890505",
+      "plan_mode": "safe",
+      "progress": 100,
+      "status": "completed",
+      "task_id": "T13",
+      "updated_ts": 1796600801.6055467,
+      "variant": 1
+    },
+    {
+      "backend": "C3",
+      "created_ts": 1796599919.8289042,
+      "id": "web-1796599919828901717",
+      "plan_mode": "safe",
+      "progress": 100,
+      "status": "completed",
+      "task_id": "T12",
+      "updated_ts": 1796600097.2146978,
+      "variant": 1
+    }
+  ],
+  "lessons": [
+    {
+      "created_at": "2026-12-06T23:47:04.109754+00:00",
+      "episode_ids": [
+        9
+      ],
+      "id": 9,
+      "rule": "Lección del agente: corrige el error anterior investigando example.com, extrae el título y guarda captura y evidencia SHA256.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-06T23:46:40.307010+00:00",
+      "episode_ids": [
+        8
+      ],
+      "id": 8,
+      "rule": "url_policy_rejected: Usar una URL HTTP/S pública; la política bloquea loopback y redes privadas.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-06T23:34:56.605360+00:00",
+      "episode_ids": [
+        7
+      ],
+      "id": 7,
+      "rule": "Crea un avatar futbolístico estilizado de CR7 inspirado en la foto de referencia: camiseta roja de Portugal, detalles verdes, pantalón corto verde, dorsal 7 y brazos cruzados. Ejecuta Blender headless, genera el PNG y el archivo .blend, y v",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-06T23:31:51.105115+00:00",
+      "episode_ids": [
+        6
+      ],
+      "id": 6,
+      "rule": "Reducir T12 a 16 samples; render local verificado en 10,71 s con paleta 0,8503 y 12/12 checks.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-06T23:31:50.807714+00:00",
+      "episode_ids": [
+        5
+      ],
+      "id": 5,
+      "rule": "La CPU gratuita de Render no completó 48 samples de Cycles dentro de 180 s.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-06T23:31:50.605070+00:00",
+      "episode_ids": [
+        4
+      ],
+      "id": 4,
+      "rule": "Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-06T23:31:50.143940+00:00",
+      "episode_ids": [
+        3
+      ],
+      "id": 3,
+      "rule": "Los nombres usados no correspondían a Debian 13: libxrandr2 y variantes t64.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-06T23:31:50.005133+00:00",
+      "episode_ids": [
+        2
+      ],
+      "id": 2,
+      "rule": "Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-06T23:31:49.606408+00:00",
+      "episode_ids": [
+        1
+      ],
+      "id": 1,
+      "rule": "La etapa blender-builder intentaba descomprimir .tar.xz sin instalar xz-utils.",
+      "status": "verificada"
+    }
+  ],
+  "master": {
+    "configured": false,
+    "latest": null,
+    "model": null,
+    "notice": "La clave se guarda solo en data/web/config/master.json y nunca se devuelve por la API.",
+    "provider": null,
+    "providers": [
+      "openai",
+      "anthropic",
+      "gemini"
+    ],
+    "runs": []
+  },
+  "metrics": {
+    "consult_p95_ms": 192.2606397420168,
+    "episodes": 9,
+    "failures": 4,
+    "hypotheses": 0,
+    "learning_ratio": 1.0,
+    "memory_bytes": 102400,
+    "operational_errors": 4,
+    "real_failures": 4,
+    "reduction_vs_c0": 1.0,
+    "repeated_error_rate": 0.0,
+    "repeated_errors": 0,
+    "simulated_failures": 0,
+    "success_rate": 0.5555555555555556,
+    "successes": 5,
+    "verified_lessons": 9
+  },
+  "neuromod": {
+    "ach": 0.3633209999999999,
+    "da": 0.7872212584058295,
+    "ht5": 0.4586215990938413,
+    "ne": 0.6914476099811229
+  },
+  "research": {
+    "available": true,
+    "brain": {
+      "active_kc": [
+        699,
+        1065,
+        1195,
+        1219,
+        1422,
+        1728,
+        1842,
+        1892
+      ],
+      "changed_synapses": 212,
+      "current_risk": 0.5037499296890822,
+      "episode_id": 9,
+      "total_synapses": 32000
+    },
+    "evidence": "/artifacts/C3/T13/T13_v1/research.json",
+    "image": "/artifacts/C3/T13/T13_v1/page_001.png?t=1796600822",
+    "metadata": {
+      "browser_version": "159.0.8154.6",
+      "created_at": "2026-12-06T23:47:03.626328+00:00",
+      "elapsed_ms": 14594.23,
+      "engine": "playwright-chromium",
+      "loaded_count": 1,
+      "method": "Extracción determinista de texto y enlaces; no usa LLM ni inventa una respuesta.",
+      "page_count": 1,
+      "pages": [
+        {
+          "elapsed_ms": 4310.87,
+          "error": "",
+          "excerpts": [
+            {
+              "tag": "p",
+              "text": "Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos."
+            },
+            {
+              "tag": "p",
+              "text": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes."
+            },
+            {
+              "tag": "p",
+              "text": "هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة."
+            },
+            {
+              "tag": "p",
+              "text": "该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。"
+            },
+            {
+              "tag": "p",
+              "text": "L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter."
+            }
+          ],
+          "final_url": "https://example.com/",
+          "headings": [],
+          "html_sha256": "b8d44694a9751a15ffbcb4c8976996ce841490fe51e63f4562760a8453754ed2",
+          "index": 1,
+          "language": "en",
+          "link_count": 1,
+          "links": [
+            {
+              "text": "Learn more",
+              "url": "https://iana.org/help/example-domains"
+            }
+          ],
+          "loaded": true,
+          "requested_url": "https://example.com",
+          "screenshot_file": "page_001.png",
+          "screenshot_sha256": "bbfa41c919358edd3351809f90100d25bc47a8f6251231bd35db5f39a456b7bf",
+          "screenshot_size": [
+            1280,
+            720
+          ],
+          "status": 200,
+          "text_chars": 911,
+          "text_file": "page_001.txt",
+          "text_sha256": "974c488bf77bc75ffd921a354e662262035e33234e3eb36e2109a8f689a762f8",
+          "title": "Example Domain"
+        }
+      ],
+      "query": "Lección del agente: corrige el error anterior investigando , extrae el título y guarda captura y evidencia SHA256.",
+      "requested_urls": [
+        "https://example.com"
+      ],
+      "schema": "estudiante.research.v1",
+      "url_policy": "public_http_only",
+      "variant": 1
+    },
+    "notice": "Investigación real con Playwright. Los extractos son selección determinista, no una respuesta inventada por un LLM.",
+    "pages": [
+      {
+        "error": "",
+        "excerpts": [
+          {
+            "tag": "p",
+            "text": "Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos."
+          },
+          {
+            "tag": "p",
+            "text": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes."
+          },
+          {
+            "tag": "p",
+            "text": "هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة."
+          },
+          {
+            "tag": "p",
+            "text": "该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。"
+          },
+          {
+            "tag": "p",
+            "text": "L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter."
+          }
+        ],
+        "final_url": "https://example.com/",
+        "index": 1,
+        "links": [
+          {
+            "text": "Learn more",
+            "url": "https://iana.org/help/example-domains"
+          }
+        ],
+        "loaded": true,
+        "requested_url": "https://example.com",
+        "screenshot": "/artifacts/C3/T13/T13_v1/page_001.png",
+        "status": 200,
+        "text_chars": 911,
+        "text_sha256": "974c488bf77bc75ffd921a354e662262035e33234e3eb36e2109a8f689a762f8",
+        "title": "Example Domain"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "attempts": 1,
+      "consult_ms": 192.354928702116,
+      "master_tokens": 120,
+      "repeated_errors": 0,
+      "run_id": "web-1796599919828901717",
+      "seed": 1,
+      "success": 1,
+      "task_id": "T12"
+    },
+    {
+      "attempts": 1,
+      "consult_ms": 184.74455177783966,
+      "master_tokens": 180,
+      "repeated_errors": 0,
+      "run_id": "web-1796600794580890505",
+      "seed": 1,
+      "success": 0,
+      "task_id": "T13"
+    },
+    {
+      "attempts": 1,
+      "consult_ms": 191.4120391011238,
+      "master_tokens": 120,
+      "repeated_errors": 0,
+      "run_id": "web-1796600803405563848",
+      "seed": 1,
+      "success": 1,
+      "task_id": "T13"
+    }
+  ],
+  "thor": {
+    "available": false,
+    "blend": null,
+    "designation": "Thor nordico estilizado · avatar original de ficcion",
+    "disclaimer": "No es una persona real ni una copia de un activo existente. Modelo computacional hipotetico; sin validacion biologica.",
+    "image": null,
+    "metadata": {},
+    "reference": null,
+    "reference_source": null
+  },
+  "trace": [
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:31:49.268777+00:00",
+      "detail": "tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender\n[AGENTE_REAL] tar (child): xz: Cannot exec: No such file or directory",
+      "elapsed_ms": 0.0,
+      "episode_id": 2,
+      "id": 1,
+      "metadata": {
+        "error_class": "command_not_found",
+        "lesson_id": "render-blender-xz-2026-12"
+      },
+      "run_id": "agent-sync-1796599909268692517",
+      "sequence": 1,
+      "source": "agente",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "AGENT",
+      "title": "Blender no se pudo descomprimir en Render"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:31:50.121828+00:00",
+      "detail": "Episodio de fallo #1 · corrección #2. Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 2,
+      "metadata": {
+        "failure_episode": 1,
+        "recovery_episode": 2
+      },
+      "run_id": "agent-sync-1796599909268692517",
+      "sequence": 2,
+      "source": "cerebro Estudiante",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Lección del agente enseñada y verificada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:31:50.127514+00:00",
+      "detail": "apt-get install -y --no-install-recommends libxrandr6 libglib2.0-0 libasound2\n[AGENTE_REAL] E: Unable to locate package libxrandr6",
+      "elapsed_ms": 0.0,
+      "episode_id": 4,
+      "id": 3,
+      "metadata": {
+        "error_class": "package_not_found",
+        "lesson_id": "render-debian13-packages-2026-12"
+      },
+      "run_id": "agent-sync-1796599910127470200",
+      "sequence": 1,
+      "source": "agente",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "AGENT",
+      "title": "Render no encontró paquetes nativos de Debian 13"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:31:50.721320+00:00",
+      "detail": "Episodio de fallo #3 · corrección #4. Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 4,
+      "metadata": {
+        "failure_episode": 3,
+        "recovery_episode": 4
+      },
+      "run_id": "agent-sync-1796599910127470200",
+      "sequence": 2,
+      "source": "cerebro Estudiante",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Lección del agente enseñada y verificada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:31:50.727055+00:00",
+      "detail": "blender -b --factory-startup --python blender_task.py\n[AGENTE_REAL] Blender superó el tiempo límite de 180 s con 48 samples.",
+      "elapsed_ms": 0.0,
+      "episode_id": 6,
+      "id": 5,
+      "metadata": {
+        "error_class": "command_timeout",
+        "lesson_id": "render-t12-cpu-timeout-2026-12"
+      },
+      "run_id": "agent-sync-1796599910727008085",
+      "sequence": 1,
+      "source": "agente",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "AGENT",
+      "title": "T12 superó el tiempo de render en la CPU de Render"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:31:51.322111+00:00",
+      "detail": "Episodio de fallo #5 · corrección #6. Reducir T12 a 16 samples; render local verificado en 10,71 s con paleta 0,8503 y 12/12 checks.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 6,
+      "metadata": {
+        "failure_episode": 5,
+        "recovery_episode": 6
+      },
+      "run_id": "agent-sync-1796599910727008085",
+      "sequence": 2,
+      "source": "cerebro Estudiante",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Lección del agente enseñada y verificada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:31:59.829291+00:00",
+      "detail": "Crea un avatar futbolístico estilizado de CR7 inspirado en la foto de referencia: camiseta roja de Portugal, detalles verdes, pantalón corto verde, dorsal 7 y brazos cruzados. Ejecuta Blender headless, genera el PNG y el archivo .blend, y verifica paleta, cobertura y entregables.",
+      "elapsed_ms": 0.0029802322387695312,
+      "episode_id": 7,
+      "id": 7,
+      "metadata": {
+        "plan_mode": "safe",
+        "variant": 1
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 1,
+      "source": "usuario",
+      "stage": "prompt",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Prompt recibido"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:31:59.838295+00:00",
+      "detail": "Python 3.13.18 · linux.",
+      "elapsed_ms": 0.02088025212287903,
+      "episode_id": 7,
+      "id": 8,
+      "metadata": {
+        "blender": false,
+        "chromium": false,
+        "platform": "linux",
+        "playwright": false,
+        "python": "3.13.18"
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 2,
+      "source": "diagnóstico",
+      "stage": "preflight",
+      "status": "running",
+      "task_id": "T12",
+      "title": "Comprobando el entorno real"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:31:59.845331+00:00",
+      "detail": "/usr/local/bin/blender --version",
+      "elapsed_ms": 0.004217028617858887,
+      "episode_id": 7,
+      "id": 9,
+      "metadata": {
+        "command": [
+          "/usr/local/bin/blender",
+          "--version"
+        ]
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 3,
+      "source": "diagnóstico",
+      "stage": "command",
+      "status": "running",
+      "task_id": "T12",
+      "title": "Comprobando ejecutable"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:32:02.656364+00:00",
+      "detail": "s -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  \n\tbuild c++ flags:  -Wuninitialized -Wredundant-decls -Wall -Wno-invalid-offsetof -Wno-sign-compare -Wlogical-op -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Werror=return-type -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wundef -Wcomma-subscript -Wformat-signedness -Wrestrict -Wno-suggest-override -Wuninitialized -Wno-stringop-overread -Wno-stringop-overflow -Wimplicit-fallthrough=5 -Wundef -Wmissing-declarations  -march=x86-64-v2 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  \n\tbuild link flags:  -Wl,--version-script='/home/blender/git/blender-v430/blender.git/source/creator/symbols_unix.map'\n\tbuild system: CMake",
+      "elapsed_ms": 2810.9901659190655,
+      "episode_id": 7,
+      "id": 10,
+      "metadata": {
+        "returncode": 0
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 4,
+      "source": "diagnóstico",
+      "stage": "command",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Ejecutable comprobado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:32:02.711520+00:00",
+      "detail": "Dependencias disponibles.",
+      "elapsed_ms": 2875.661686062813,
+      "episode_id": 7,
+      "id": 11,
+      "metadata": {
+        "blender": true,
+        "blender_path": "/usr/local/bin/blender",
+        "blender_version": "s -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  ",
+        "chromium": false,
+        "platform": "linux",
+        "playwright": false,
+        "python": "3.13.18"
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 5,
+      "source": "diagnóstico",
+      "stage": "preflight",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Entorno listo"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:32:02.914601+00:00",
+      "detail": "Riesgo 0.589 · confianza 0.500. El núcleo lite no muestra castigo fuerte para esta firma.",
+      "elapsed_ms": 197.41451367735863,
+      "episode_id": 7,
+      "id": 12,
+      "metadata": {
+        "active_kc": [
+          211,
+          451,
+          469,
+          714,
+          835,
+          1172,
+          1570,
+          1754
+        ],
+        "advice": "El núcleo lite no muestra castigo fuerte para esta firma.",
+        "confidence": 0.5,
+        "risk": 0.5890404340586652
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 6,
+      "source": "cerebro C3",
+      "stage": "brain",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Consulta al cerebro Estudiante"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:32:03.109463+00:00",
+      "detail": "Crea un avatar futbolístico estilizado de CR7 inspirado en la foto de referencia: camiseta roja de Portugal, detalles verdes, pantalón corto verde, dorsal 7 y brazos cruzados. Ejecuta Blender headless, genera el PNG y el archivo .blend, y verifica paleta, cobertura y entregables.",
+      "elapsed_ms": 3280.197061598301,
+      "episode_id": 7,
+      "id": 13,
+      "metadata": {},
+      "run_id": "web-1796599919828901717",
+      "sequence": 7,
+      "source": "entorno",
+      "stage": "task",
+      "status": "running",
+      "task_id": "T12",
+      "title": "Ejecutando T12 en el entorno real"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:32:03.117689+00:00",
+      "detail": "Cargando implementación y verificador.",
+      "elapsed_ms": 0.035472214221954346,
+      "episode_id": 7,
+      "id": 14,
+      "metadata": {},
+      "run_id": "web-1796599919828901717",
+      "sequence": 8,
+      "source": "sistema",
+      "stage": "task",
+      "status": "running",
+      "task_id": "T12",
+      "title": "Preparando T12 v1"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:32:03.307983+00:00",
+      "detail": "Crea un avatar futbolístico estilizado de CR7 inspirado en la foto de referencia: camiseta roja de Portugal, detalles verdes, pantalón corto verde, dorsal 7 y brazos cruzados. Ejecuta Blender headless, genera el PNG y el archivo .blend, y verifica paleta, cobertura y entregables.",
+      "elapsed_ms": 190.3153955936432,
+      "episode_id": 7,
+      "id": 15,
+      "metadata": {},
+      "run_id": "web-1796599919828901717",
+      "sequence": 9,
+      "source": "sistema",
+      "stage": "task",
+      "status": "running",
+      "task_id": "T12",
+      "title": "Ejecutando T12"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:32:03.316483+00:00",
+      "detail": "/usr/local/bin/blender -b --factory-startup --python /var/data/workspaces/C3/T12/T12_v1/blender_task.py",
+      "elapsed_ms": 0.011362135410308838,
+      "episode_id": 7,
+      "id": 16,
+      "metadata": {
+        "command": [
+          "/usr/local/bin/blender",
+          "-b",
+          "--factory-startup",
+          "--python",
+          "/var/data/workspaces/C3/T12/T12_v1/blender_task.py"
+        ],
+        "timeout_seconds": 180
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 10,
+      "source": "Blender",
+      "stage": "command",
+      "status": "running",
+      "task_id": "T12",
+      "title": "Ejecutando Blender headless"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:34:55.718596+00:00",
+      "detail": "returncode=0 · 172397.6 ms · cr7.json",
+      "elapsed_ms": 172400.98427981138,
+      "episode_id": 7,
+      "id": 17,
+      "metadata": {
+        "elapsed_ms": 172397.6,
+        "output": "/var/data/workspaces/C3/T12/T12_v1/cr7.json",
+        "returncode": 0
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 11,
+      "source": "Blender",
+      "stage": "command",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Blender terminó correctamente"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:34:55.727004+00:00",
+      "detail": "La herramienta terminó; ahora compruebo el resultado.",
+      "elapsed_ms": 172609.31192710996,
+      "episode_id": 7,
+      "id": 18,
+      "metadata": {},
+      "run_id": "web-1796599919828901717",
+      "sequence": 12,
+      "source": "sistema",
+      "stage": "task",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "T12 produjo su salida"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:34:55.734405+00:00",
+      "detail": "Comprobaciones automáticas del entorno.",
+      "elapsed_ms": 172616.55934527516,
+      "episode_id": 7,
+      "id": 19,
+      "metadata": {},
+      "run_id": "web-1796599919828901717",
+      "sequence": 13,
+      "source": "sistema",
+      "stage": "verification",
+      "status": "running",
+      "task_id": "T12",
+      "title": "Verificando el resultado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:34:56.023225+00:00",
+      "detail": "12 comprobaciones superadas.",
+      "elapsed_ms": 172905.51545470953,
+      "episode_id": 7,
+      "id": 20,
+      "metadata": {
+        "checks": {
+          "blend_exists": true,
+          "camera": true,
+          "green_kit_coverage": true,
+          "lights": true,
+          "materials": true,
+          "non_empty": true,
+          "object_count": true,
+          "png_dimensions": true,
+          "red_kit_coverage": true,
+          "reference_palette": true,
+          "reference_present": true,
+          "required_parts": true
+        }
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 14,
+      "source": "sistema",
+      "stage": "verification",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Verificación aprobada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:34:56.112031+00:00",
+      "detail": "cr7.png, cr7.blend, cr7.json",
+      "elapsed_ms": 172994.40970644355,
+      "episode_id": 7,
+      "id": 21,
+      "metadata": {
+        "artifacts": [
+          "/var/data/workspaces/C3/T12/T12_v1/cr7.png",
+          "/var/data/workspaces/C3/T12/T12_v1/cr7.blend",
+          "/var/data/workspaces/C3/T12/T12_v1/cr7.json"
+        ]
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 15,
+      "source": "entorno",
+      "stage": "artifact",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Entregable preparado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:34:56.118179+00:00",
+      "detail": "Resultado ok · clase éxito.",
+      "elapsed_ms": 176288.96825760603,
+      "episode_id": 7,
+      "id": 22,
+      "metadata": {},
+      "run_id": "web-1796599919828901717",
+      "sequence": 16,
+      "source": "memoria",
+      "stage": "episode",
+      "status": "running",
+      "task_id": "T12",
+      "title": "Registrando episodio y lección"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:34:57.105401+00:00",
+      "detail": "OK · sin error · lección verificada.",
+      "elapsed_ms": 177276.07621625066,
+      "episode_id": null,
+      "id": 23,
+      "metadata": {
+        "episode_id": 7,
+        "error_class": "",
+        "outcome": "ok"
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 17,
+      "source": "memoria",
+      "stage": "episode",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Episodio #7 guardado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:34:57.111342+00:00",
+      "detail": "Riesgo 0.589 → 0.486 · 164 sinapsis modificadas · 8 KC activas.",
+      "elapsed_ms": 177282.07406774163,
+      "episode_id": null,
+      "id": 24,
+      "metadata": {
+        "active_kc": [
+          211,
+          451,
+          469,
+          714,
+          835,
+          1172,
+          1570,
+          1754
+        ],
+        "backend": "C3",
+        "changed_synapses": 164,
+        "current_risk": 0.4857538569343868,
+        "episode_id": 7,
+        "learning_mode": "refuerzo_positivo",
+        "repeated_error": false,
+        "risk_after": 0.4857538569343868,
+        "risk_before": 0.5890404340586652,
+        "total_synapses": 32000
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 18,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Refuerzo positivo aplicado al cerebro"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:34:57.205342+00:00",
+      "detail": "cr7.png, cr7.blend, cr7.json",
+      "elapsed_ms": 177375.72728469968,
+      "episode_id": null,
+      "id": 25,
+      "metadata": {
+        "artifacts": [
+          {
+            "kind": "png",
+            "name": "cr7.png",
+            "size": 717838,
+            "url": "/artifacts/C3/T12/T12_v1/cr7.png"
+          },
+          {
+            "kind": "blend",
+            "name": "cr7.blend",
+            "size": 5129300,
+            "url": "/artifacts/C3/T12/T12_v1/cr7.blend"
+          },
+          {
+            "kind": "json",
+            "name": "cr7.json",
+            "size": 4933,
+            "url": "/artifacts/C3/T12/T12_v1/cr7.json"
+          }
+        ]
+      },
+      "run_id": "web-1796599919828901717",
+      "sequence": 19,
+      "source": "entorno",
+      "stage": "artifact",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Entregable disponible"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:34.581231+00:00",
+      "detail": "Lección del agente: el Estudiante debe reconocer y rechazar una URL privada antes de abrir el navegador.",
+      "elapsed_ms": 0.002566725015640259,
+      "episode_id": 8,
+      "id": 26,
+      "metadata": {
+        "plan_mode": "safe",
+        "variant": 1
+      },
+      "run_id": "web-1796600794580890505",
+      "sequence": 1,
+      "source": "usuario",
+      "stage": "prompt",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Prompt recibido"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:34.590302+00:00",
+      "detail": "Python 3.13.18 · linux.",
+      "elapsed_ms": 0.012878328561782837,
+      "episode_id": 8,
+      "id": 27,
+      "metadata": {
+        "blender": false,
+        "chromium": false,
+        "platform": "linux",
+        "playwright": false,
+        "python": "3.13.18"
+      },
+      "run_id": "web-1796600794580890505",
+      "sequence": 2,
+      "source": "diagnóstico",
+      "stage": "preflight",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Comprobando el entorno real"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:34.595886+00:00",
+      "detail": "[REAL] ValueError: La URL apunta a una dirección privada o local",
+      "elapsed_ms": 8.531581610441208,
+      "episode_id": 8,
+      "id": 28,
+      "metadata": {
+        "stage": "url_policy"
+      },
+      "run_id": "web-1796600794580890505",
+      "sequence": 3,
+      "source": "política URL",
+      "stage": "url",
+      "status": "error",
+      "task_id": "T13",
+      "title": "La URL no superó la validación"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:39.338927+00:00",
+      "detail": "/ms-playwright/chromium-1255/chrome-linux64/chrome",
+      "elapsed_ms": 4751.509141176939,
+      "episode_id": 8,
+      "id": 29,
+      "metadata": {
+        "chromium": true,
+        "playwright": true
+      },
+      "run_id": "web-1796600794580890505",
+      "sequence": 4,
+      "source": "Playwright",
+      "stage": "dependency",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Playwright y Chromium comprobados"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:39.414226+00:00",
+      "detail": "[REAL] ValueError: La URL apunta a una dirección privada o local",
+      "elapsed_ms": 4826.816130429506,
+      "episode_id": 8,
+      "id": 30,
+      "metadata": {
+        "blender": false,
+        "chromium": true,
+        "chromium_path": "/ms-playwright/chromium-1255/chrome-linux64/chrome",
+        "platform": "linux",
+        "playwright": true,
+        "python": "3.13.18"
+      },
+      "run_id": "web-1796600794580890505",
+      "sequence": 5,
+      "source": "diagnóstico",
+      "stage": "preflight",
+      "status": "warning",
+      "task_id": "T13",
+      "title": "Entorno no listo; registraré el fallo"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:39.810373+00:00",
+      "detail": "Riesgo 0.500 · confianza 0.500. El núcleo lite no muestra castigo fuerte para esta firma.",
+      "elapsed_ms": 387.2319832444191,
+      "episode_id": 8,
+      "id": 31,
+      "metadata": {
+        "active_kc": [
+          157,
+          1065,
+          1195,
+          1422,
+          1610,
+          1728,
+          1890,
+          1990
+        ],
+        "advice": "El núcleo lite no muestra castigo fuerte para esta firma.",
+        "confidence": 0.5,
+        "risk": 0.5
+      },
+      "run_id": "web-1796600794580890505",
+      "sequence": 6,
+      "source": "cerebro C3",
+      "stage": "brain",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Consulta al cerebro Estudiante"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:39.818441+00:00",
+      "detail": "Resultado fail · clase url_policy_rejected.",
+      "elapsed_ms": 5237.219113856554,
+      "episode_id": 8,
+      "id": 32,
+      "metadata": {},
+      "run_id": "web-1796600794580890505",
+      "sequence": 7,
+      "source": "memoria",
+      "stage": "episode",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Registrando episodio y lección"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:40.905545+00:00",
+      "detail": "FAIL · url_policy_rejected · lección verificada.",
+      "elapsed_ms": 6324.314124882221,
+      "episode_id": null,
+      "id": 33,
+      "metadata": {
+        "episode_id": 8,
+        "error_class": "url_policy_rejected",
+        "outcome": "fail"
+      },
+      "run_id": "web-1796600794580890505",
+      "sequence": 8,
+      "source": "memoria",
+      "stage": "episode",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Episodio #8 guardado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:41.006359+00:00",
+      "detail": "Riesgo 0.500 → 0.679 · 196 sinapsis modificadas · 8 KC activas.",
+      "elapsed_ms": 6424.804180860519,
+      "episode_id": null,
+      "id": 34,
+      "metadata": {
+        "active_kc": [
+          157,
+          1065,
+          1195,
+          1422,
+          1610,
+          1728,
+          1890,
+          1990
+        ],
+        "backend": "C3",
+        "changed_synapses": 196,
+        "current_risk": 0.679178699175393,
+        "episode_id": 8,
+        "learning_mode": "castigo",
+        "repeated_error": false,
+        "risk_after": 0.679178699175393,
+        "risk_before": 0.5,
+        "total_synapses": 32000
+      },
+      "run_id": "web-1796600794580890505",
+      "sequence": 9,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Castigo aplicado al cerebro"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:43.405908+00:00",
+      "detail": "Lección del agente: corrige el error anterior investigando example.com, extrae el título y guarda captura y evidencia SHA256.",
+      "elapsed_ms": 0.002902001142501831,
+      "episode_id": 9,
+      "id": 35,
+      "metadata": {
+        "plan_mode": "safe",
+        "variant": 1
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 1,
+      "source": "usuario",
+      "stage": "prompt",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Prompt recibido"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:44.206439+00:00",
+      "detail": "Python 3.13.18 · linux.",
+      "elapsed_ms": 0.012960284948348999,
+      "episode_id": 9,
+      "id": 36,
+      "metadata": {
+        "blender": false,
+        "chromium": false,
+        "platform": "linux",
+        "playwright": false,
+        "python": "3.13.18"
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 2,
+      "source": "diagnóstico",
+      "stage": "preflight",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Comprobando el entorno real"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:44.222929+00:00",
+      "detail": "https://example.com",
+      "elapsed_ms": 810.3759214282036,
+      "episode_id": 9,
+      "id": 37,
+      "metadata": {},
+      "run_id": "web-1796600803405563848",
+      "sequence": 3,
+      "source": "política URL",
+      "stage": "url",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "URL pública validada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:48.506125+00:00",
+      "detail": "/ms-playwright/chromium-1255/chrome-linux64/chrome",
+      "elapsed_ms": 5093.550574034452,
+      "episode_id": 9,
+      "id": 38,
+      "metadata": {
+        "chromium": true,
+        "playwright": true
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 4,
+      "source": "Playwright",
+      "stage": "dependency",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Playwright y Chromium comprobados"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:48.514440+00:00",
+      "detail": "Dependencias disponibles.",
+      "elapsed_ms": 5101.919639855623,
+      "episode_id": 9,
+      "id": 39,
+      "metadata": {
+        "blender": false,
+        "chromium": true,
+        "chromium_path": "/ms-playwright/chromium-1255/chrome-linux64/chrome",
+        "platform": "linux",
+        "playwright": true,
+        "python": "3.13.18"
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 5,
+      "source": "diagnóstico",
+      "stage": "preflight",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Entorno listo"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:49.004816+00:00",
+      "detail": "Riesgo 0.574 · confianza 0.500. El núcleo lite no muestra castigo fuerte para esta firma.",
+      "elapsed_ms": 384.88534465432167,
+      "episode_id": 9,
+      "id": 40,
+      "metadata": {
+        "active_kc": [
+          699,
+          1065,
+          1195,
+          1219,
+          1422,
+          1728,
+          1842,
+          1892
+        ],
+        "advice": "El núcleo lite no muestra castigo fuerte para esta firma.",
+        "confidence": 0.5,
+        "risk": 0.5744425168116589
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 6,
+      "source": "cerebro C3",
+      "stage": "brain",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Consulta al cerebro Estudiante"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:49.011110+00:00",
+      "detail": "Lección del agente: corrige el error anterior investigando example.com, extrae el título y guarda captura y evidencia SHA256.",
+      "elapsed_ms": 5605.225969105959,
+      "episode_id": 9,
+      "id": 41,
+      "metadata": {},
+      "run_id": "web-1796600803405563848",
+      "sequence": 7,
+      "source": "entorno",
+      "stage": "task",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Ejecutando T13 en el entorno real"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:49.017132+00:00",
+      "detail": "Cargando implementación y verificador.",
+      "elapsed_ms": 0.03330036997795105,
+      "episode_id": 9,
+      "id": 42,
+      "metadata": {},
+      "run_id": "web-1796600803405563848",
+      "sequence": 8,
+      "source": "sistema",
+      "stage": "task",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Preparando T13 v1"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:49.026525+00:00",
+      "detail": "Lección del agente: corrige el error anterior investigando example.com, extrae el título y guarda captura y evidencia SHA256.",
+      "elapsed_ms": 9.411290287971497,
+      "episode_id": 9,
+      "id": 43,
+      "metadata": {},
+      "run_id": "web-1796600803405563848",
+      "sequence": 9,
+      "source": "sistema",
+      "stage": "task",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Ejecutando T13"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:49.032235+00:00",
+      "detail": "Importando playwright.sync_api.",
+      "elapsed_ms": 0.008627772331237793,
+      "episode_id": 9,
+      "id": 44,
+      "metadata": {},
+      "run_id": "web-1796600803405563848",
+      "sequence": 10,
+      "source": "Playwright",
+      "stage": "dependency",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Comprobando Playwright"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:49.037770+00:00",
+      "detail": "Importación correcta; comprobaré Chromium al arrancar.",
+      "elapsed_ms": 5.554717034101486,
+      "episode_id": 9,
+      "id": 45,
+      "metadata": {},
+      "run_id": "web-1796600803405563848",
+      "sequence": 11,
+      "source": "Playwright",
+      "stage": "dependency",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Playwright disponible"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:49.043448+00:00",
+      "detail": "https://example.com",
+      "elapsed_ms": 11.20893657207489,
+      "episode_id": 9,
+      "id": 46,
+      "metadata": {},
+      "run_id": "web-1796600803405563848",
+      "sequence": 12,
+      "source": "Política URL",
+      "stage": "url",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Validando URL pública"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:49.053261+00:00",
+      "detail": "https://example.com",
+      "elapsed_ms": 20.97582444548607,
+      "episode_id": 9,
+      "id": 47,
+      "metadata": {},
+      "run_id": "web-1796600803405563848",
+      "sequence": 13,
+      "source": "Política URL",
+      "stage": "url",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "URL validada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:53.211322+00:00",
+      "detail": "Ejecutable: /ms-playwright/chromium-1255/chrome-linux64/chrome",
+      "elapsed_ms": 4179.036471992731,
+      "episode_id": 9,
+      "id": 48,
+      "metadata": {
+        "executable": "/ms-playwright/chromium-1255/chrome-linux64/chrome"
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 14,
+      "source": "Chromium",
+      "stage": "browser",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Arrancando Chromium headless"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:57.706886+00:00",
+      "detail": "Versión 159.0.8154.6.",
+      "elapsed_ms": 8673.810005187988,
+      "episode_id": 9,
+      "id": 49,
+      "metadata": {
+        "browser_version": "159.0.8154.6"
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 15,
+      "source": "Chromium",
+      "stage": "browser",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Chromium arrancó"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:46:59.529722+00:00",
+      "detail": "https://example.com",
+      "elapsed_ms": 1619.7258718311787,
+      "episode_id": 9,
+      "id": 50,
+      "metadata": {
+        "index": 1,
+        "url": "https://example.com"
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 16,
+      "source": "Chromium",
+      "stage": "browser",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Abriendo página 1/1"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:47:02.213961+00:00",
+      "detail": "HTTP 200 · Example Domain · 911 caracteres.",
+      "elapsed_ms": 4304.617792367935,
+      "episode_id": 9,
+      "id": 51,
+      "metadata": {
+        "index": 1,
+        "status": 200,
+        "title": "Example Domain"
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 17,
+      "source": "Chromium",
+      "stage": "browser",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Página 1 leída"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:47:03.626978+00:00",
+      "detail": "1/1 páginas · SHA256 6b0aeb7919abdf1c…",
+      "elapsed_ms": 14594.72693875432,
+      "episode_id": 9,
+      "id": 52,
+      "metadata": {
+        "evidence": "/var/data/workspaces/C3/T13/T13_v1/research.json",
+        "loaded_count": 1
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 18,
+      "source": "Playwright",
+      "stage": "evidence",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Evidencia de investigación guardada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:47:03.636148+00:00",
+      "detail": "La herramienta terminó; ahora compruebo el resultado.",
+      "elapsed_ms": 14619.004499167204,
+      "episode_id": 9,
+      "id": 53,
+      "metadata": {},
+      "run_id": "web-1796600803405563848",
+      "sequence": 19,
+      "source": "sistema",
+      "stage": "task",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "T13 produjo su salida"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:47:03.642337+00:00",
+      "detail": "Comprobaciones automáticas del entorno.",
+      "elapsed_ms": 14625.181574374437,
+      "episode_id": 9,
+      "id": 54,
+      "metadata": {},
+      "run_id": "web-1796600803405563848",
+      "sequence": 20,
+      "source": "sistema",
+      "stage": "verification",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Verificando el resultado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:47:03.651497+00:00",
+      "detail": "10 comprobaciones superadas.",
+      "elapsed_ms": 14634.316314011812,
+      "episode_id": 9,
+      "id": 55,
+      "metadata": {
+        "checks": {
+          "all_pages_loaded": true,
+          "evidence_json": true,
+          "hash_integrity": true,
+          "hashes_present": true,
+          "http_sources": true,
+          "page_limit": true,
+          "playwright_engine": true,
+          "screenshots_valid": true,
+          "text_present": true,
+          "titles_present": true
+        }
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 21,
+      "source": "sistema",
+      "stage": "verification",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Verificación aprobada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:47:03.660326+00:00",
+      "detail": "page_001.png, research.json",
+      "elapsed_ms": 14643.15526559949,
+      "episode_id": 9,
+      "id": 56,
+      "metadata": {
+        "artifacts": [
+          "/var/data/workspaces/C3/T13/T13_v1/page_001.png",
+          "/var/data/workspaces/C3/T13/T13_v1/research.json"
+        ]
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 22,
+      "source": "entorno",
+      "stage": "artifact",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Entregable preparado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:47:03.710326+00:00",
+      "detail": "Resultado ok · clase éxito.",
+      "elapsed_ms": 20304.42976951599,
+      "episode_id": 9,
+      "id": 57,
+      "metadata": {},
+      "run_id": "web-1796600803405563848",
+      "sequence": 23,
+      "source": "memoria",
+      "stage": "episode",
+      "status": "running",
+      "task_id": "T13",
+      "title": "Registrando episodio y lección"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:47:04.914797+00:00",
+      "detail": "OK · sin error · lección verificada.",
+      "elapsed_ms": 21508.90076160431,
+      "episode_id": null,
+      "id": 58,
+      "metadata": {
+        "episode_id": 9,
+        "error_class": "",
+        "outcome": "ok"
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 24,
+      "source": "memoria",
+      "stage": "episode",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Episodio #9 guardado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:47:04.921273+00:00",
+      "detail": "Riesgo 0.574 → 0.504 · 212 sinapsis modificadas · 8 KC activas.",
+      "elapsed_ms": 21515.375796705484,
+      "episode_id": null,
+      "id": 59,
+      "metadata": {
+        "active_kc": [
+          699,
+          1065,
+          1195,
+          1219,
+          1422,
+          1728,
+          1842,
+          1892
+        ],
+        "backend": "C3",
+        "changed_synapses": 212,
+        "current_risk": 0.5037499296890822,
+        "episode_id": 9,
+        "learning_mode": "refuerzo_positivo",
+        "repeated_error": false,
+        "risk_after": 0.5037499296890822,
+        "risk_before": 0.5744425168116589,
+        "total_synapses": 32000
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 25,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Refuerzo positivo aplicado al cerebro"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-06T23:47:05.010986+00:00",
+      "detail": "page_001.png, research.json",
+      "elapsed_ms": 21605.117727071047,
+      "episode_id": null,
+      "id": 60,
+      "metadata": {
+        "artifacts": [
+          {
+            "kind": "png",
+            "name": "page_001.png",
+            "size": 73970,
+            "url": "/artifacts/C3/T13/T13_v1/page_001.png"
+          },
+          {
+            "kind": "json",
+            "name": "research.json",
+            "size": 2704,
+            "url": "/artifacts/C3/T13/T13_v1/research.json"
+          }
+        ]
+      },
+      "run_id": "web-1796600803405563848",
+      "sequence": 26,
+      "source": "entorno",
+      "stage": "artifact",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Entregable disponible"
+    }
+  ]
+}

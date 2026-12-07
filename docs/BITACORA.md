@@ -307,3 +307,20 @@
 - Añadido el timeout real de T12 como tercera lección permanente del agente.
   La sincronización idempotente lo recupera tras un redeploy aunque el disco
   efímero de Render se reinicie.
+
+### API de cerebro compartido para múltiples LLMs
+
+- Añadida la tabla `contributions` con procedencia agente/modelo, prompt,
+  evidencia y `external_id` idempotente.
+- Nuevos endpoints: `/api/brain/capabilities`, `/api/brain/snapshot`,
+  `/api/brain/consult`, `/api/brain/teach`, `/api/brain/expertise`,
+  `/api/brain/handoff` y `/api/brain/handoff.md`.
+- Autenticación opcional recomendada con `ESTUDIANTE_BRAIN_TOKEN` y header
+  `Authorization: Bearer`; sin token se mantiene el modo demostración.
+- La consola muestra los agentes que han aportado episodios.
+- Guía completa y prompt de conexión para Grok/Gemini en
+  `docs/API_CEREBRO_MULTI_LLM.md`.
+- Copia previa del cerebro online guardada en
+  `results/render_brain_backup_pre_multillm.json` para restaurarla tras el
+  redespliegue y no perder las lecciones T12/T13.
+- Suite final: 64 pruebas superadas en 103,12 s.

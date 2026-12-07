@@ -724,6 +724,306 @@ class BrainService:
             "notice": "Investigación real con Playwright. Los extractos son selección determinista, no una respuesta inventada por un LLM.",
         }
 
+    def brain_capabilities(self, backend: str = "C3") -> dict[str, Any]:
+        backend = backend.upper()
+        with self._lock:
+            client = self.get(backend)
+            episodes = client.memory.list_episodes(limit=1000)
+            skills = sorted({episode.task_id for episode in episodes if episode.task_id != "AGENT"})
+            tags = sorted({tag for episode in episodes for tag in episode.action_signature.context_tags})
+            metrics = self._metrics(client)
+        return {
+            "schema": "estudiante.brain.capabilities.v1",
+            "brain": "Estudiante",
+            "backend": backend,
+            "shared": True,
+            "purpose": "Cerebro online compartido para que múltiples agentes LLM consulten, aprendan y continúen el proyecto.",
+            "skills": skills,
+            "tags": tags,
+            "metrics": metrics,
+            "endpoints": {
+                "snapshot": "GET /api/brain/snapshot?backend=C3",
+                "consult": "POST /api/brain/consult",
+                "teach": "POST /api/brain/teach",
+                "expertise": "GET /api/brain/expertise?skill=video",
+                "handoff": "GET /api/brain/handoff?backend=C3",
+                "handoff_markdown": "GET /api/brain/handoff.md?backend=C3",
+            },
+            "protocol": [
+                "1. Leer snapshot o expertise antes de actuar.",
+                "2. Consultar el riesgo antes de ejecutar una acción.",
+                "3. Enseñar el resultado verificado con agent, model y evidencia.",
+                "4. Usar external_id para evitar duplicados.",
+            ],
+        }
+
+    def _workspace_artifacts(self, backend: str, limit: int = 100) -> list[dict[str, Any]]:
+        root = self.workspace_dir / backend.upper()
+        if not root.is_dir():
+            return []
+        files = [path for path in root.rglob("*") if path.is_file() and not path.name.endswith(".blend1")]
+        files.sort(key=lambda path: path.stat().st_mtime, reverse=True)
+        artifacts = []
+        for path in files[:limit]:
+            relative = path.relative_to(self.workspace_dir)
+            artifacts.append(
+                {
+                    "name": path.name,
+                    "url": f"/artifacts/{relative.as_posix()}",
+                    "size": path.stat().st_size,
+                    "kind": path.suffix.lower().lstrip(".") or "file",
+                    "modified_ts": path.stat().st_mtime,
+                }
+            )
+        return artifacts
+
+    def brain_snapshot(self, backend: str = "C3", limit: int = 100) -> dict[str, Any]:
+        backend = backend.upper()
+        state = self.state(backend)
+        with self._lock:
+            contributions = self.get(backend).memory.list_contributions(limit=limit)
+        return {
+            "schema": "estudiante.brain.snapshot.v1",
+            "backend": backend,
+            "capabilities": self.brain_capabilities(backend),
+            "metrics": state["metrics"],
+            "core": state["core"],
+            "episodes": state["episodes"],
+            "lessons": state["lessons"],
+            "trace": state["trace"],
+            "contributions": [item.to_dict() for item in contributions],
+            "artifacts": self._workspace_artifacts(backend, limit=limit),
+            "notice": "Memoria compartida del Estudiante. Solo las lecciones verificadas deben tratarse como conocimiento experto.",
+        }
+
+    def brain_consult(
+        self,
+        *,
+        backend: str = "C3",
+        task_id: str,
+        tool: str,
+        op: str,
+        params: dict[str, Any] | None = None,
+        context_tags: list[str] | tuple[str, ...] = (),
+        agent: str = "external",
+        model: str = "unknown",
+    ) -> dict[str, Any]:
+        backend = backend.upper()
+        action = ActionSignature(tool, op, params or {}, tuple(context_tags))
+        run_id = f"external-consult-{time.time_ns()}"
+        with self._lock:
+            client = self.get(backend)
+            response = client.consult(task_id, action)
+            active = client.backend.core.active_kc(action.feature_vector()).tolist() if backend == "C3" else []
+            self._record_step(
+                run_id=run_id,
+                backend=backend,
+                task_id=task_id,
+                stage="brain",
+                status="ok",
+                title=f"Consulta externa de {agent}/{model}",
+                detail=f"Riesgo {response.risk:.3f} · confianza {response.confidence:.3f}. {response.advice}",
+                source=f"agente externo {agent}/{model}",
+                metadata={"risk": response.risk, "confidence": response.confidence, "active_kc": active},
+            )
+        return {
+            "schema": "estudiante.brain.consult.v1",
+            "backend": backend,
+            "task_id": task_id,
+            "action": action.to_dict(),
+            "risk": response.risk,
+            "confidence": response.confidence,
+            "evidence": response.evidence,
+            "advice": response.advice,
+            "active_kc": active,
+            "agent": agent,
+            "model": model,
+        }
+
+    def brain_teach(
+        self,
+        *,
+        backend: str = "C3",
+        task_id: str,
+        tool: str,
+        op: str,
+        params: dict[str, Any] | None = None,
+        context_tags: list[str] | tuple[str, ...] = (),
+        outcome: str,
+        error_class: str = "",
+        error_detail: str = "",
+        cause: str = "",
+        remedy: str = "",
+        verified: bool = False,
+        reward: float | None = None,
+        agent: str = "external",
+        model: str = "unknown",
+        prompt: str = "",
+        evidence: dict[str, Any] | None = None,
+        external_id: str | None = None,
+    ) -> dict[str, Any]:
+        from estudiante.protocol import Registro
+
+        backend = backend.upper()
+        if outcome not in {"ok", "fail", "partial"}:
+            raise ValueError("outcome debe ser ok, fail o partial")
+        action = ActionSignature(tool, op, params or {}, tuple(context_tags))
+        run_id = f"external-teach-{time.time_ns()}"
+        with self._run_lock:
+            with self._lock:
+                client = self.get(backend)
+                if external_id:
+                    existing = client.memory.find_contribution(external_id)
+                    if existing is not None:
+                        return {
+                            "added": False,
+                            "episode_id": existing.episode_id,
+                            "contribution": existing.to_dict(),
+                            "state": self.state(backend),
+                        }
+                self._record_step(
+                    run_id=run_id,
+                    backend=backend,
+                    task_id=task_id,
+                    stage="agent",
+                    status="error" if outcome != "ok" else "ok",
+                    title=f"Enseñanza recibida de {agent}/{model}",
+                    detail=prompt or cause or f"Resultado {outcome} para {task_id}.",
+                    source=f"agente externo {agent}/{model}",
+                    metadata={"external_id": external_id, "verified": verified},
+                )
+                episode_id = client.record(
+                    Registro(
+                        task_id=task_id,
+                        action_signature=action,
+                        outcome=outcome,
+                        error_class=error_class,
+                        error_detail=error_detail[:240],
+                        cause_hypothesis=cause or remedy or prompt[:240] or f"Enseñanza de {agent}/{model}",
+                        verified_by_retry=bool(verified),
+                        reward=float(reward) if reward is not None else (1.0 if outcome == "ok" else -1.0),
+                        master_tokens=0,
+                    )
+                )
+                contribution = client.memory.add_contribution(
+                    episode_id=episode_id,
+                    agent=agent,
+                    model=model,
+                    kind="verified_lesson" if verified else "hypothesis",
+                    external_id=external_id,
+                    prompt=prompt,
+                    detail=remedy or cause,
+                    evidence=evidence,
+                )
+                client.memory.attach_learning_steps(run_id=run_id, episode_id=episode_id)
+                brain = self._research_brain(client, episode_id)
+                brain.update({"backend": backend, "learning_mode": "castigo" if outcome != "ok" else "refuerzo_positivo"})
+                self._record_step(
+                    run_id=run_id,
+                    backend=backend,
+                    task_id=task_id,
+                    stage="learning",
+                    status="ok",
+                    title="Aprendizaje externo aplicado" if verified else "Hipótesis externa registrada",
+                    detail=(
+                        f"Episodio #{episode_id} · {agent}/{model} · "
+                        f"{brain.get('changed_synapses', 0)} sinapsis modificadas."
+                        if backend == "C3"
+                        else f"Episodio #{episode_id} guardado en la memoria {backend}."
+                    ),
+                    source=f"cerebro {backend}",
+                    metadata=brain,
+                )
+                return {
+                    "added": True,
+                    "episode_id": episode_id,
+                    "contribution": contribution.to_dict(),
+                    "brain": brain,
+                    "state": self.state(backend),
+                }
+
+    def brain_expertise(self, backend: str = "C3", skill: str = "", limit: int = 30) -> dict[str, Any]:
+        backend = backend.upper()
+        needle = skill.strip().lower()
+        with self._lock:
+            client = self.get(backend)
+            episodes = list(reversed(client.memory.list_episodes(limit=1000)))
+            if needle:
+                selected = []
+                for episode in episodes:
+                    action = episode.action_signature
+                    haystack = " ".join(
+                        [
+                            episode.task_id,
+                            action.tool,
+                            action.op,
+                            " ".join(action.context_tags),
+                            episode.cause_hypothesis,
+                        ]
+                    ).lower()
+                    if needle in haystack:
+                        selected.append(episode)
+            else:
+                selected = episodes
+            selected = selected[:limit]
+            ids = {episode.id for episode in selected}
+            lessons = [lesson for lesson in client.memory.list_lessons() if ids.intersection(lesson.episode_ids)]
+            contributions = [
+                item.to_dict()
+                for item in client.memory.list_contributions(limit=100)
+                if item.episode_id in ids
+            ]
+        return {
+            "schema": "estudiante.brain.expertise.v1",
+            "backend": backend,
+            "skill": skill,
+            "episodes": [self._episode_dict(episode) for episode in selected],
+            "lessons": [
+                {"id": lesson.id, "episode_ids": lesson.episode_ids, "rule": lesson.rule, "status": lesson.status, "created_at": lesson.created_at}
+                for lesson in lessons
+            ],
+            "contributions": contributions,
+            "notice": (
+                "No hay episodios verificados para esta habilidad; no se debe afirmar experiencia."
+                if not selected
+                else "Experiencia basada únicamente en episodios registrados; verificar evidencia antes de reutilizar."
+            ),
+        }
+
+    def brain_handoff(self, backend: str = "C3", skill: str = "") -> dict[str, Any]:
+        expertise = self.brain_expertise(backend, skill=skill, limit=50)
+        snapshot = self.brain_snapshot(backend, limit=50)
+        lines = [
+            "# Estudiante · transferencia de cerebro a otro agente LLM",
+            "",
+            f"- Backend: `{backend.upper()}`",
+            f"- Habilidad consultada: `{skill or 'todas'}`",
+            f"- Episodios totales: {snapshot['metrics']['episodes']}",
+            f"- Lecciones verificadas: {snapshot['metrics']['verified_lessons']}",
+            f"- Errores operativos: {snapshot['metrics']['operational_errors']}",
+            "",
+            "## Protocolo para el agente receptor",
+            "",
+            "1. Lee esta memoria antes de actuar.",
+            "2. Consulta `/api/brain/consult` con la acción prevista.",
+            "3. Ejecuta la tarea y conserva evidencia.",
+            "4. Enseña el resultado con `/api/brain/teach`, indicando agente, modelo y `external_id`.",
+            "5. No presentes episodios no verificados como conocimiento experto.",
+            "",
+            "## Lecciones transferibles",
+            "",
+        ]
+        if expertise["lessons"]:
+            for lesson in expertise["lessons"][:20]:
+                lines.append(f"- Episodios {lesson['episode_ids']} · {lesson['status']}: {lesson['rule']}")
+        else:
+            lines.append("- No hay lecciones para esta habilidad.")
+        lines.extend(["", "## Artefactos recientes", ""])
+        for artifact in snapshot["artifacts"][:20]:
+            lines.append(f"- {artifact['name']} · {artifact['url']}")
+        markdown = "\n".join(lines) + "\n"
+        return {**expertise, "handoff_markdown": markdown, "artifacts": snapshot["artifacts"], "metrics": snapshot["metrics"]}
+
     def sync_status(self, backend: str) -> dict[str, Any]:
         with self._lock:
             client = self.get(backend)
@@ -731,6 +1031,7 @@ class BrainService:
             return {
                 "backend": backend.upper(),
                 "trace": [step.to_dict() for step in steps],
+                "contributions": [item.to_dict() for item in client.memory.list_contributions(limit=50)],
                 "jobs": self._public_jobs(),
             }
 
@@ -784,6 +1085,7 @@ class BrainService:
                 "master": self.master_status(backend.upper()),
                 "agent_master": self.agent_master_artifact(backend.upper()),
                 "feedback": client.memory.list_feedback(limit=20),
+                "contributions": [item.to_dict() for item in client.memory.list_contributions(limit=30)],
                 "trace": [step.to_dict() for step in steps],
                 "jobs": self._public_jobs(),
             }

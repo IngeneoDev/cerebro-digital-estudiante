@@ -3,16 +3,44 @@
 
 from __future__ import annotations
 
+import hmac
 import os
+from functools import wraps
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request, send_from_directory
+from flask import Flask, Response, jsonify, render_template, request, send_from_directory
 
 from estudiante.web_service import BrainService
 
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
 service = BrainService(os.environ.get("ESTUDIANTE_WEB_ROOT", "data/web"))
+
+
+def _brain_token_configured() -> bool:
+    return bool(os.environ.get("ESTUDIANTE_BRAIN_TOKEN", "").strip())
+
+
+def _brain_authorized() -> bool:
+    if not _brain_token_configured():
+        return True
+    expected = os.environ.get("ESTUDIANTE_BRAIN_TOKEN", "").strip()
+    supplied = request.headers.get("Authorization", "").strip()
+    if supplied.lower().startswith("bearer "):
+        supplied = supplied[7:].strip()
+    if not supplied:
+        supplied = request.headers.get("X-Estudiante-Token", "").strip()
+    return bool(supplied) and hmac.compare_digest(supplied, expected)
+
+
+def require_brain_auth(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if not _brain_authorized():
+            return jsonify({"error": "Token de cerebro requerido o inválido"}), 401
+        return view(*args, **kwargs)
+
+    return wrapped
 
 
 @app.errorhandler(ValueError)
@@ -156,6 +184,95 @@ def state():
 @app.get("/api/sync")
 def sync_status():
     return jsonify(service.sync_status(request.args.get("backend", "C3")))
+
+
+@app.get("/api/brain/capabilities")
+def brain_capabilities():
+    result = service.brain_capabilities(request.args.get("backend", "C3"))
+    result["auth_required"] = _brain_token_configured()
+    result["auth_header"] = "Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN" if _brain_token_configured() else None
+    return jsonify(result)
+
+
+@app.get("/api/brain/snapshot")
+@require_brain_auth
+def brain_snapshot():
+    result = service.brain_snapshot(request.args.get("backend", "C3"), limit=int(request.args.get("limit", 100)))
+    result["auth_required"] = _brain_token_configured()
+    return jsonify(result)
+
+
+@app.post("/api/brain/consult")
+@require_brain_auth
+def brain_consult():
+    payload = request.get_json(silent=True) or {}
+    tags = payload.get("context_tags", [])
+    if not isinstance(tags, list):
+        tags = []
+    return jsonify(service.brain_consult(
+        backend=str(payload.get("backend", "C3")),
+        task_id=str(payload.get("task_id", "T12")),
+        tool=str(payload.get("tool", "blender.cr7")),
+        op=str(payload.get("op", "build_footballer")),
+        params=payload.get("params", {}) if isinstance(payload.get("params", {}), dict) else {},
+        context_tags=[str(tag) for tag in tags],
+        agent=str(payload.get("agent", "external")),
+        model=str(payload.get("model", "unknown")),
+    ))
+
+
+@app.post("/api/brain/teach")
+@require_brain_auth
+def brain_teach():
+    payload = request.get_json(silent=True) or {}
+    tags = payload.get("context_tags", [])
+    if not isinstance(tags, list):
+        tags = []
+    evidence = payload.get("evidence", {})
+    reward = payload.get("reward")
+    return jsonify(service.brain_teach(
+        backend=str(payload.get("backend", "C3")),
+        task_id=str(payload.get("task_id", "T12")),
+        tool=str(payload.get("tool", "blender.cr7")),
+        op=str(payload.get("op", "build_footballer")),
+        params=payload.get("params", {}) if isinstance(payload.get("params", {}), dict) else {},
+        context_tags=[str(tag) for tag in tags],
+        outcome=str(payload.get("outcome", "ok")),
+        error_class=str(payload.get("error_class", "")),
+        error_detail=str(payload.get("error_detail", "")),
+        cause=str(payload.get("cause", "")),
+        remedy=str(payload.get("remedy", "")),
+        verified=bool(payload.get("verified", False)),
+        reward=None if reward is None else float(reward),
+        agent=str(payload.get("agent", "external")),
+        model=str(payload.get("model", "unknown")),
+        prompt=str(payload.get("prompt", "")),
+        evidence=evidence if isinstance(evidence, dict) else {},
+        external_id=str(payload["external_id"]) if payload.get("external_id") else None,
+    ))
+
+
+@app.get("/api/brain/expertise")
+@require_brain_auth
+def brain_expertise():
+    return jsonify(service.brain_expertise(
+        request.args.get("backend", "C3"),
+        skill=request.args.get("skill", ""),
+        limit=int(request.args.get("limit", 30)),
+    ))
+
+
+@app.get("/api/brain/handoff")
+@require_brain_auth
+def brain_handoff():
+    return jsonify(service.brain_handoff(request.args.get("backend", "C3"), skill=request.args.get("skill", "")))
+
+
+@app.get("/api/brain/handoff.md")
+@require_brain_auth
+def brain_handoff_markdown():
+    result = service.brain_handoff(request.args.get("backend", "C3"), skill=request.args.get("skill", ""))
+    return Response(result["handoff_markdown"], mimetype="text/markdown")
 
 
 @app.get("/api/benchmark")

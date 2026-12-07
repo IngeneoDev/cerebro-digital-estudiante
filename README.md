@@ -82,6 +82,19 @@ cerebro funcional: PN, KC, MBON, DAN y anillos de memoria. Se puede girar,
 acercar, pausar y enseñar fallos o refuerzos en vivo. La animación es una
 visualización didáctica del estado real de C3, no un atlas anatómico completo.
 
+## Cerebro compartido para múltiples LLMs
+
+Claude, Grok, Gemini u otro agente puede conectarse al mismo cerebro online y
+continuar el trabajo sin copiar SQLite. La API permite descubrir capacidades,
+leer snapshots, consultar riesgo, filtrar experiencia por habilidad, enseñar
+resultados verificados y generar una transferencia Markdown. Cada contribución
+guarda agente, modelo, prompt, evidencia y un `external_id` idempotente.
+
+La guía completa, ejemplos `curl` y un prompt listo para otro LLM están en
+[`docs/API_CEREBRO_MULTI_LLM.md`](docs/API_CEREBRO_MULTI_LLM.md). La variable
+`ESTUDIANTE_BRAIN_TOKEN` protege las rutas con `Authorization: Bearer` cuando
+está configurada en Render.
+
 ## Estructura
 
 ```text

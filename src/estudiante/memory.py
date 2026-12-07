@@ -99,6 +99,20 @@ CREATE TABLE IF NOT EXISTS learning_steps(
   metadata TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS contributions(
+  id INTEGER PRIMARY KEY,
+  episode_id INTEGER NOT NULL,
+  agent TEXT NOT NULL,
+  model TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  external_id TEXT,
+  prompt TEXT NOT NULL,
+  detail TEXT NOT NULL,
+  evidence TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_contributions_external ON contributions(external_id) WHERE external_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_contributions_episode ON contributions(episode_id);
 CREATE INDEX IF NOT EXISTS idx_learning_steps_run ON learning_steps(run_id, sequence);
 CREATE INDEX IF NOT EXISTS idx_learning_steps_backend ON learning_steps(backend, id);
 CREATE INDEX IF NOT EXISTS idx_episodes_task ON episodes(task_id);
@@ -184,6 +198,34 @@ class LearningStep:
             "elapsed_ms": self.elapsed_ms,
             "episode_id": self.episode_id,
             "metadata": self.metadata,
+            "created_at": self.created_at,
+        }
+
+
+@dataclass(frozen=True)
+class Contribution:
+    id: int
+    episode_id: int
+    agent: str
+    model: str
+    kind: str
+    external_id: str | None
+    prompt: str
+    detail: str
+    evidence: dict[str, Any]
+    created_at: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "episode_id": self.episode_id,
+            "agent": self.agent,
+            "model": self.model,
+            "kind": self.kind,
+            "external_id": self.external_id,
+            "prompt": self.prompt,
+            "detail": self.detail,
+            "evidence": self.evidence,
             "created_at": self.created_at,
         }
 
@@ -472,6 +514,97 @@ class Memory:
             (episode_id, run_id),
         )
         self.connection.commit()
+
+    def add_contribution(
+        self,
+        *,
+        episode_id: int,
+        agent: str,
+        model: str,
+        kind: str,
+        external_id: str | None,
+        prompt: str,
+        detail: str,
+        evidence: dict[str, Any] | None = None,
+    ) -> Contribution:
+        cursor = self.connection.execute(
+            """
+            INSERT INTO contributions(
+              episode_id, agent, model, kind, external_id, prompt, detail, evidence, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                episode_id,
+                agent,
+                model,
+                kind,
+                external_id,
+                prompt,
+                detail,
+                json.dumps(evidence or {}, ensure_ascii=False, sort_keys=True),
+                utc_now(),
+            ),
+        )
+        self.connection.commit()
+        return Contribution(
+            id=int(cursor.lastrowid),
+            episode_id=episode_id,
+            agent=agent,
+            model=model,
+            kind=kind,
+            external_id=external_id,
+            prompt=prompt,
+            detail=detail,
+            evidence=evidence or {},
+            created_at=utc_now(),
+        )
+
+    def find_contribution(self, external_id: str) -> Contribution | None:
+        row = self.connection.execute(
+            "SELECT * FROM contributions WHERE external_id = ?",
+            (external_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        return Contribution(
+            id=int(row["id"]),
+            episode_id=int(row["episode_id"]),
+            agent=str(row["agent"]),
+            model=str(row["model"]),
+            kind=str(row["kind"]),
+            external_id=str(row["external_id"]),
+            prompt=str(row["prompt"]),
+            detail=str(row["detail"]),
+            evidence=json.loads(row["evidence"]),
+            created_at=str(row["created_at"]),
+        )
+
+    def list_contributions(self, *, episode_id: int | None = None, limit: int = 100) -> list[Contribution]:
+        if episode_id is None:
+            rows = self.connection.execute(
+                "SELECT * FROM contributions ORDER BY id DESC LIMIT ?",
+                (limit,),
+            ).fetchall()
+        else:
+            rows = self.connection.execute(
+                "SELECT * FROM contributions WHERE episode_id = ? ORDER BY id DESC LIMIT ?",
+                (episode_id, limit),
+            ).fetchall()
+        return [
+            Contribution(
+                id=int(row["id"]),
+                episode_id=int(row["episode_id"]),
+                agent=str(row["agent"]),
+                model=str(row["model"]),
+                kind=str(row["kind"]),
+                external_id=None if row["external_id"] is None else str(row["external_id"]),
+                prompt=str(row["prompt"]),
+                detail=str(row["detail"]),
+                evidence=json.loads(row["evidence"]),
+                created_at=str(row["created_at"]),
+            )
+            for row in rows
+        ]
 
     def add_master_run(self, *, run_id: str, task_id: str, prompt: str, provider: str, model: str, status: str = "pending") -> None:
         self.connection.execute(

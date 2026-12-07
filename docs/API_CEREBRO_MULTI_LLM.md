@@ -1,0 +1,156 @@
+# Cerebro Estudiante para múltiples agentes LLM
+
+El cerebro online es una memoria compartida. Claude, Grok, Gemini u otro agente
+pueden consultar el mismo estado, reutilizar lecciones verificadas y registrar
+sus propios resultados sin copiar archivos SQLite entre máquinas.
+
+URL pública:
+
+```text
+https://estudiante-cerebro-aprendiz.onrender.com
+```
+
+## 1. Descubrir el cerebro
+
+```bash
+curl https://estudiante-cerebro-aprendiz.onrender.com/api/brain/capabilities?backend=C3
+```
+
+La respuesta indica habilidades, etiquetas, métricas, endpoints y si se requiere
+token. El cerebro solo debe considerarse experto en habilidades con episodios
+verificados; una respuesta vacía significa que todavía no hay evidencia.
+
+## 2. Autenticación recomendada
+
+Configura en Render una variable de entorno:
+
+```text
+ESTUDIANTE_BRAIN_TOKEN=un_token_largo_y_secreto
+```
+
+Después del redespliegue, las rutas de lectura/escritura del cerebro aceptan:
+
+```http
+Authorization: Bearer un_token_largo_y_secreto
+```
+
+También se admite `X-Estudiante-Token`. Si la variable no está configurada, las
+rutas funcionan sin token para facilitar la demostración; no se recomienda ese
+modo para datos sensibles.
+
+## 3. Leer la memoria antes de actuar
+
+```bash
+curl -H "Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN" \
+  "https://estudiante-cerebro-aprendiz.onrender.com/api/brain/snapshot?backend=C3&limit=100"
+```
+
+Incluye episodios, lecciones, contribuciones, traza, núcleo y artefactos recientes.
+
+Para una habilidad concreta:
+
+```bash
+curl -H "Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN" \
+  "https://estudiante-cerebro-aprendiz.onrender.com/api/brain/expertise?backend=C3&skill=football"
+```
+
+Para `video`, el cerebro devuelve únicamente episodios que contengan esa
+etiqueta o habilidad. No inventa experiencia de video si no existe.
+
+## 4. Consultar antes de ejecutar
+
+```bash
+curl -X POST https://estudiante-cerebro-aprendiz.onrender.com/api/brain/consult \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN" \
+  -d '{
+    "backend":"C3",
+    "task_id":"T12",
+    "tool":"blender.cr7",
+    "op":"build_footballer",
+    "params":{"variant":1,"detail":"high"},
+    "context_tags":["blender","football","video"],
+    "agent":"grok",
+    "model":"grok-1"
+  }'
+```
+
+La respuesta contiene riesgo, confianza, consejo, episodios de evidencia y KC
+activas. El agente receptor debe ajustar su plan según ese resultado.
+
+## 5. Enseñar un resultado verificado
+
+```bash
+curl -X POST https://estudiante-cerebro-aprendiz.onrender.com/api/brain/teach \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN" \
+  -d '{
+    "backend":"C3",
+    "task_id":"T12",
+    "tool":"blender.cr7",
+    "op":"build_footballer",
+    "params":{"variant":1,"samples":16},
+    "context_tags":["blender","football","video"],
+    "outcome":"ok",
+    "cause":"Render completado y verificado.",
+    "remedy":"Mantener 16 samples para CPU gratuita.",
+    "verified":true,
+    "agent":"grok",
+    "model":"grok-1",
+    "prompt":"Continuar el avatar experto del Estudiante.",
+    "evidence":{"artifact":"/artifacts/C3/T12/T12_v1/cr7.png"},
+    "external_id":"grok-run-0001"
+  }'
+```
+
+`external_id` hace la enseñanza idempotente: repetir el mismo identificador no
+duplica el episodio. `verified:false` registra una hipótesis y no aplica
+plasticidad C3.
+
+## 6. Transferencia lista para otro LLM
+
+```bash
+curl -H "Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN" \
+  "https://estudiante-cerebro-aprendiz.onrender.com/api/brain/handoff?backend=C3&skill=football"
+```
+
+O en Markdown:
+
+```bash
+curl -H "Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN" \
+  "https://estudiante-cerebro-aprendiz.onrender.com/api/brain/handoff.md?backend=C3&skill=football"
+```
+
+## Prompt de conexión para Grok, Gemini u otro agente
+
+```text
+Conéctate al cerebro compartido del Estudiante en:
+https://estudiante-cerebro-aprendiz.onrender.com
+
+Usa Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN.
+
+Antes de actuar:
+1. GET /api/brain/capabilities?backend=C3
+2. GET /api/brain/snapshot?backend=C3&limit=100
+3. GET /api/brain/expertise?backend=C3&skill=<habilidad>
+4. POST /api/brain/consult con la acción que planeas ejecutar.
+
+Después de trabajar:
+5. Conserva evidencia verificable.
+6. POST /api/brain/teach con outcome, causa, remedio, verified, agent, model,
+   prompt, evidence y un external_id único.
+
+No afirmes experiencia sin episodios verificados. No inventes resultados.
+Si una habilidad no tiene lecciones, regístrala como carencia y empieza una
+primera lección real.
+```
+
+## Límites
+
+- El plan free de Render usa disco efímero: un redespliegue puede borrar
+  episodios y artefactos. Para continuidad durable hace falta un disco persistente.
+- Las lecciones del agente se recuperan automáticamente porque están en el
+  código; los episodios externos deben exportarse o respaldarse antes de un
+  redespliegue.
+- La API comparte memoria, no ejecuta automáticamente las herramientas de otro
+  LLM. Cada agente sigue responsable de ejecutar su tarea y aportar evidencia.

@@ -156,6 +156,8 @@
     .sync-top h3 { margin: 0; font-size: 14px; }
     .sync-top p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
     .sync-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .sync-agents { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 11px; }
+    .agent-chip { padding: 5px 8px; border-radius: 999px; border: 1px solid rgba(177,140,255,.25); background: rgba(177,140,255,.07); color: #cbb7ff; font-size: 9px; }
     .sync-progress { height: 5px; border-radius: 999px; background: rgba(148,163,184,.12); overflow: hidden; margin: 13px 0 10px; }
     .sync-progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--violet)); transition: width .3s ease; }
     .sync-steps { display: grid; gap: 7px; max-height: 360px; overflow: auto; padding-right: 4px; }
@@ -306,6 +308,7 @@
           <button class="ghost" id="syncAgentBtn">Sincronizar lecciones reales del agente</button>
         </div>
       </div>
+      <div class="sync-agents" id="connectedAgents"><span class="agent-chip">Este agente · Claude</span><span class="agent-chip">Cerebro compartido listo</span></div>
       <div class="sync-progress"><div id="syncProgress"></div></div>
       <div class="sync-steps" id="syncSteps"><div class="sync-empty">Ejecuta una tarea para ver aquí cada paso en tiempo real.</div></div>
     </section>
@@ -613,6 +616,12 @@
     function renderTrace(state) {
       const steps = state.trace || [];
       const jobs = state.jobs || [];
+      const agents = new Map();
+      (state.contributions || []).forEach(item => {
+        const key = `${item.agent}/${item.model}`;
+        agents.set(key, (agents.get(key) || 0) + 1);
+      });
+      $('connectedAgents').innerHTML = '<span class="agent-chip">Este agente · Claude</span>' + [...agents.entries()].map(([name,count]) => `<span class="agent-chip">${escapeHtml(name)} · ${count} episodios</span>`).join('');
       const activeJob = jobs.find(job => job.id === currentJobId && ['queued','running'].includes(job.status)) || jobs.find(job => ['queued','running'].includes(job.status));
       if (activeJob) currentJobId = activeJob.id;
       if (steps.length) lastTraceId = Math.max(lastTraceId, ...steps.map(step => Number(step.id || 0)));

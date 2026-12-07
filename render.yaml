@@ -15,6 +15,9 @@ services:
         value: /var/data
       - key: PLAYWRIGHT_BROWSERS_PATH
         value: /ms-playwright
+      # Recomendado para agentes externos. Añade el valor como secreto en Render:
+      # - key: ESTUDIANTE_BRAIN_TOKEN
+      #   sync: false
     # El plan free usa disco efímero. Para conservar episodios entre
     # despliegues, activa un disco en un plan compatible y descomenta:
     # disk:

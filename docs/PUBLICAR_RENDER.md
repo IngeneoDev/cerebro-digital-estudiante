@@ -56,6 +56,8 @@ guarden allí. Haz una copia de seguridad antes de migrar o borrar el disco.
 - Traza en vivo: `GET /api/sync?backend=C3`.
 - Trabajo en segundo plano: `POST /api/run/start` y `GET /api/jobs/<run_id>`.
 - Sincronización de lecciones reales del agente: `POST /api/agent/sync`.
+- Cerebro multi-LLM: `GET /api/brain/capabilities`, `GET /api/brain/snapshot`,
+  `POST /api/brain/consult`, `POST /api/brain/teach` y `GET /api/brain/handoff.md`.
 - T12: ejecutar Blender y verificar paleta/cobertura.
 - T13: abrir una URL HTTP/S con Playwright y descargar `research.json`.
 
