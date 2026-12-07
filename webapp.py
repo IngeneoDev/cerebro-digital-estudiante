@@ -252,7 +252,14 @@ def artifacts(filename: str):
 
 @app.get("/api/health")
 def health():
-    return jsonify({"status": "ok", "backend_default": "C3", "persistence": str(service.root)})
+    return jsonify({
+        "status": "ok",
+        "backend_default": "C3",
+        "persistence": str(service.root),
+        "pg_dsn_configured": bool(os.environ.get("ESTUDIANTE_PG_DSN", "").strip()),
+        "restore": app.config.get("ESTUDIANTE_RESTORE_STATE", {"restored": False, "reason": "sin DSN o no ejecutado"}),
+        "lazy_restore": getattr(service, "_restore_result", None),
+    })
 
 
 @app.get("/api/state")

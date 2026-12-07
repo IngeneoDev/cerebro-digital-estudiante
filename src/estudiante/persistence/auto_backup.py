@@ -12,6 +12,7 @@ Requisitos de seguridad:
 from __future__ import annotations
 
 import os
+import sqlite3
 import tempfile
 from pathlib import Path
 
@@ -106,7 +107,14 @@ def restore_if_empty(service) -> dict:
         return {"restored": False, "reason": "sin DSN configurado"}
     db = service._db_path("C3")
     if db.exists() and db.stat().st_size > 0:
-        return {"restored": False, "reason": "base local existente"}
+        # una base recién creada por BrainService.get() también ocupa bytes: lo que importa es si tiene episodios
+        try:
+            with sqlite3.connect(db) as conn:
+                rows = conn.execute("SELECT COUNT(*) FROM episodes").fetchone()[0]
+            if rows:
+                return {"restored": False, "reason": "base local con episodios"}
+        except Exception:
+            return {"restored": False, "reason": "base local existente"}
     with _connect(dsn) as conn:
         row = latest_checkpoint(conn)
     if row is None:

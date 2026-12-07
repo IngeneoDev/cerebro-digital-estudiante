@@ -121,11 +121,27 @@ def export_service_c3(service, output):
 
 
 def restore_service_c3(service, archive):
-    """Restaurar solo a una instancia vacía, nunca reemplaza un cliente en uso."""
+    """Restaurar solo a una instancia vacía; nunca reemplaza un cliente en uso.
+
+    La base recién creada por BrainService.get() existe pero no tiene episodios: esa es la
+    condición de vacío (no la mera existencia del archivo, que impedía restaurar en Render).
+    """
     with service._run_lock:
         with service._lock:
-            if 'C3' in service._clients or service._db_path('C3').exists():
-                raise FileExistsError('C3 ya existe; usar un directorio aislado nuevo')
-            client=restore_c3(archive, service._db_path('C3'))
+            db = service._db_path('C3')
+            if 'C3' in service._clients and list(service._clients['C3'].memory.list_episodes(limit=1)):
+                raise FileExistsError('C3 ya tiene episodios; usar un directorio aislado nuevo')
+            if db.exists():
+                import sqlite3
+                try:
+                    with sqlite3.connect(db) as conn:
+                        n = conn.execute('SELECT COUNT(*) FROM episodes').fetchone()[0]
+                except Exception:
+                    n = 0
+                if n:
+                    raise FileExistsError('C3 ya tiene episodios; usar un directorio aislado nuevo')
+                # vacía: apartarla y dejar que restore_c3 escriba una base limpia
+                db.unlink()
+            client=restore_c3(archive, db)
             service._clients['C3']=client
             return client

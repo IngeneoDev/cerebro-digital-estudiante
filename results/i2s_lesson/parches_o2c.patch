@@ -1,0 +1,78 @@
+diff --git a/skills/image-to-sculpt/scripts/i2s/hull.py b/skills/image-to-sculpt/scripts/i2s/hull.py
+index d24f9eb..ef49b24 100644
+--- a/skills/image-to-sculpt/scripts/i2s/hull.py
++++ b/skills/image-to-sculpt/scripts/i2s/hull.py
+@@ -174,8 +174,11 @@ def symmetry(occ, lo, vox, center, thr=0.84):
+             "symmetric": bool(sc >= thr)}
+ 
+ 
+-def build(case, log=print):
+-    """register every view against the proxy, carve, re-centre, re-register, screen, carve again (recorded)"""
++def build(case, log=print, carve_vox=None):
++    """register every view against the proxy, carve, re-centre, re-register, screen, carve again (recorded).
++    carve_vox overrides the carve resolution (default 1/64); settings["carve_vox"] also works."""
++    carve_vox = carve_vox or case.cfg["settings"].get("carve_vox")
++    if not carve_vox: carve_vox = 1 / 64
+     names = case.views(("train", "holdout"))
+     if not names:
+         log("no views: front-only sculpt (inflated silhouette); depth behind the photo is a guess")
+@@ -194,7 +197,7 @@ def build(case, log=print):
+     log(f"  registered {len(names)} views against the proxy ({time.time() - t0:.0f}s)")
+     train = case.views(("train",))
+     if names:
+-        occ, lo, vox, _ = carve(case, train, 1 / 64)
++        occ, lo, vox, _ = carve(case, train, carve_vox if carve_vox < 1 else 1 / carve_vox)
+         Vh, Fh = occ_mesh(occ, lo, vox)
+         c_old = case.center
+         # re-centre on the hull only where side views constrain its depth, and never by more than 0.25 units
+@@ -226,7 +229,7 @@ def build(case, log=print):
+         train = case.views(("train",))
+     hres = case.cfg["settings"].get("hull_res", 160)
+     if names:
+-        occ, lo, vox, _ = carve(case, train, 1 / 64)
++        occ, lo, vox, _ = carve(case, train, carve_vox if carve_vox < 1 else 1 / carve_vox)
+         lo, hi = bbox_of(occ, lo, vox, 3)
+     else:
+         V, _ = fd.mesh()
+diff --git a/skills/image-to-sculpt/scripts/i2s/sdf.py b/skills/image-to-sculpt/scripts/i2s/sdf.py
+index 1ef94d7..d9b57e4 100644
+--- a/skills/image-to-sculpt/scripts/i2s/sdf.py
++++ b/skills/image-to-sculpt/scripts/i2s/sdf.py
+@@ -159,9 +159,12 @@ def offset_field(fd, V, t, band=None):
+ 
+ def from_occupancy(occ, lo, vox, sigma=1.0):
+     """voxel occupancy -> exact signed distance field of its smoothed boundary"""
+-    f = 0.5 - ndi.gaussian_filter(occ.astype(np.float32), sigma)
+-    fd = Field(np.where(occ, -vox, vox).astype(np.float32), lo, vox)
+-    fd.F = (f * 2 * vox).astype(np.float32)  # distance-like start, replaced by exact values below
++    # exact EDT seed: a real distance field, so the reinit band stays thin (the old
++    # gaussian seed was ~0 everywhere, making band_idx return the WHOLE grid -> OOM)
++    inside = ndi.distance_transform_edt(occ) - 0.5
++    outside = ndi.distance_transform_edt(~occ) - 0.5
++    D = (np.where(occ, -inside, outside) * vox).astype(np.float32)
++    fd = Field(D, lo, vox)
+     return reinit(fd)
+ 
+ 
+@@ -170,11 +173,16 @@ def resample(fd, vox, pad=4):
+     V, _ = fd.mesh()
+     lo = V.min(0) - pad * vox
+     n = np.ceil((V.max(0) + pad * vox - lo) / vox).astype(int)
+-    idx = np.stack(np.meshgrid(*[np.arange(k) for k in n], indexing="ij"), -1).reshape(-1, 3)
+-    P = lo + (idx + 0.5) * vox
+-    c = ((P - fd.lo) / fd.vox - 0.5).T
+-    F = ndi.map_coordinates(fd.F, c, order=1, mode="nearest").reshape(n)
+-    return reinit(Field(F.astype(np.float32), lo, vox))
++    # chunked: building the whole (n0,n1,n2,3) index stack at once costs >1 GB at sculpt resolution
++    F = np.empty(tuple(int(k) for k in n), np.float32)
++    step = max(1, int(2_000_000 // max(1, n[1] * n[2])))
++    for i in range(0, int(n[0]), step):
++        j = min(int(n[0]), i + step)
++        g = np.stack(np.meshgrid(np.arange(i, j), np.arange(n[1]), np.arange(n[2]), indexing="ij"), -1)
++        P = lo + (g.reshape(-1, 3) + 0.5) * vox
++        c = ((P - fd.lo) / fd.vox - 0.5).T
++        F[i:j] = ndi.map_coordinates(fd.F, c, order=1, mode="nearest").reshape(j - i, int(n[1]), int(n[2]))
++    return reinit(Field(F, lo, vox))
+ 
+ 
+ def keep_largest(fd):

@@ -80,7 +80,7 @@ def test_restore_skips_when_local_data_exists(tmp_path, monkeypatch):
     svc = BrainService(str(tmp_path / "c"))
     _teach(svc, "AB-LOCAL-EXISTS-1")
     res = restore_if_empty(svc)
-    assert res["restored"] is False and res["reason"] == "base local existente"
+    assert res["restored"] is False and res["reason"] == "base local con episodios"
 
 
 def test_retention_prunes_old_checkpoints(tmp_path, monkeypatch):

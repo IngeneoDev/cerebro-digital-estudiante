@@ -51,3 +51,32 @@ Al publicar el commit `a64876b` (CR7 v7.2), Render reinició el servicio y el ce
 Este incidente es la demostración práctica del riesgo ya documentado: mientras la API use SQLite efímero, cualquier despliegue o spin-down elimina lo aprendido. La restauración fue manual, no transaccional y no incluye pesos neuronales originales; el núcleo se reconstruyó (2000 KC base). No es persistencia online.
 
 Acciones pendientes inalteradas: integrar el almacén PostgreSQL en la API, configurar la credencial en Render, probar reinicio real con datos y solo entonces declarar persistencia.
+
+## Incidente 2026-12-07 (segundo): la restauración nunca podía ejecutarse
+
+Tras registrar `I2S-METHOD-001`, `/api/brain/expertise` devolvió **episodio 1**: el despliegue
+había reiniciado `/var/data` y la memoria acumulada (39 episodios) se perdió otra vez.
+
+Causa exacta, encontrada leyendo el código y reproducida en local:
+
+1. `webapp.py` sí llamaba a `restore_if_empty(service)` al arrancar.
+2. `restore_if_empty` exigía que `db/c3.sqlite` **no existiera** (`db.stat().st_size > 0` → "base local existente").
+3. Pero `BrainService.__init__` ya crea el directorio y `restore_service_c3` abortaba con
+   `FileExistsError('C3 ya existe')` en cuanto el archivo existía, aunque estuviera vacío.
+4. Resultado: en cada reinicio la restauración devolvía "base local existente" y la memoria quedaba en cero.
+
+Correcciones (probadas):
+
+- `restore_if_empty` decide por **contenido** (`SELECT COUNT(*) FROM episodes`), no por existencia del archivo.
+- `restore_service_c3` acepta una base vacía: la aparta y escribe la restaurada; solo se niega si hay episodios
+  o un cliente en uso con memoria.
+- `/api/health` ahora informa `pg_dsn_configured`, `restore` y `lazy_restore`, para auditar el arranque real.
+- Se descartó una restauración "perezosa" dentro de `BrainService.get()`: provocaba un **deadlock** con
+  `export_service_c3` (el respaldo dispara `get("C3")`, que a su vez intentaba restaurar). La restauración
+  queda solo en el arranque, que es donde corresponde.
+
+Prueba nueva `tests/test_durability_cycle.py`: enseña 2 episodios → respalda → **borra `/var/data`** →
+nueva instancia → restaura → verifica que los episodios sobreviven. Pasa en 1,55 s con PostgreSQL local.
+
+Lección registrada: antes de este arreglo, el respaldo existía pero **nunca se usaba**; un respaldo que
+nadie restaura no es persistencia.
