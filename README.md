@@ -3,6 +3,10 @@
 Repositorio de construcción y evaluación del Estudiante v0 descrito en el documento
 “Proyecto Estudiante: cerebro aprendiz con núcleo de conectoma” (v0.1, 2026-12-06).
 
+## Conectar agentes externos
+
+Claude, ChatGPT, Gemini u otro agente: https://estudiante-cerebro-aprendiz.onrender.com/agents
+
 ## Estado
 
 - Fase actual: **F7 completada; decisión: gana C3 (núcleo bio lite)**.

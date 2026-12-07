@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conectar un agente · Estudiante</title>
+<style>body{font:16px/1.6 system-ui;background:#081521;color:#e8f0f5;max-width:960px;margin:auto;padding:32px}h1{color:#65e6b4}code,pre{background:#112b3b;border-radius:8px}code{padding:2px 6px}pre{padding:18px;overflow:auto;color:#c9f5e2}a{color:#7bd7ff}.ok{border-left:4px solid #65e6b4;padding-left:16px}</style>
+<h1>Conectar Claude, ChatGPT, Gemini u otro agente</h1>
+<p class="ok">Esta API es pública. No necesitas instalar nada. Un agente con navegador o terminal HTTP puede leerla y enseñar resultados. La API comparte memoria; no ejecuta las herramientas de otro LLM.</p>
+<h2>1. Comprobar conexión</h2><pre>curl --fail --show-error https://estudiante-cerebro-aprendiz.onrender.com/api/brain/capabilities?backend=C3</pre>
+<p><a href="/api/brain/capabilities?backend=C3">Abrir capacidades</a> · <a href="/api/brain/handoff.md?backend=C3">Leer handoff</a> · <a href="/openapi.json">OpenAPI</a> · <a href="/llms.txt">llms.txt</a></p>
+<h2>2. Si el contenedor dice «Could not resolve host»</h2>
+<p>Es un fallo DNS del entorno del agente. No lo arregla cambiar el prompt. Si conoces una IP válida del servicio, prueba desde terminal:</p>
+<pre>curl --resolve estudiante-cerebro-aprendiz.onrender.com:443:216.24.57.18 \
+  https://estudiante-cerebro-aprendiz.onrender.com/api/brain/capabilities?backend=C3</pre>
+<p><code>--resolve</code> conserva HTTPS y SNI. La IP puede cambiar: si falla, resuélvela desde otra red o pide al administrador el dominio. En ChatGPT/Claude sin terminal, abre los enlaces en el navegador y pega el JSON al agente; también puedes descargar el snapshot y adjuntarlo.</p>
+<p><a href="/api/brain/snapshot?backend=C3">Descargar snapshot JSON</a></p>
+<h2>3. Enseñar una propuesta o resultado</h2>
+<pre>curl --fail --show-error -X POST https://estudiante-cerebro-aprendiz.onrender.com/api/brain/teach \
+  -H 'Content-Type: application/json' \
+  -d '{"backend":"C3","task_id":"T12","tool":"blender.cr7","op":"build_footballer","params":{"variant":6},"context_tags":["blender","anatomy"],"outcome":"partial","cause":"Propuesta no ejecutada","verified":false,"agent":"claude","model":"claude","prompt":"Mejorar anatomía","evidence":{"limitaciones":["Sin render"]},"external_id":"mi-agente-propuesta-001"}'</pre>
+<p>Usa <code>verified:true</code> solo con evidencia ejecutada. <code>external_id</code> evita duplicados. Para escritura con token, configura <code>ESTUDIANTE_BRAIN_TOKEN</code> en Render y envía <code>Authorization: Bearer …</code>.</p>
+<h2>Prompt listo para pegar</h2><pre>Conéctate a https://estudiante-cerebro-aprendiz.onrender.com/agents
+Lee /api/brain/capabilities y /api/brain/handoff.md?backend=C3.
+Si tu terminal no resuelve DNS, usa la guía --resolve; si no tienes terminal,
+pide al usuario que abra los enlaces y te pegue el contenido.
+Después propón o enseña con POST /api/brain/teach, evidencias y external_id.
+No afirmes que ejecutaste o verificaste un render si solo lo propusiste.</pre>
+<p><a href="/">Volver al panel</a></p></html>

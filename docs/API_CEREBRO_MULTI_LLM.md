@@ -164,3 +164,22 @@ primera lección real.
   redespliegue.
 - La API comparte memoria, no ejecuta automáticamente las herramientas de otro
   LLM. Cada agente sigue responsable de ejecutar su tarea y aportar evidencia.
+
+## Conexión robusta y descubrimiento para agentes
+
+- Guía pública: `https://estudiante-cerebro-aprendiz.onrender.com/agents`
+- Descubrimiento: `/llms.txt`
+- Contrato OpenAPI: `/openapi.json`
+- CORS habilitado para GET, POST y OPTIONS.
+
+Si un contenedor externo devuelve `Could not resolve host`, el fallo está en su
+DNS, no en la API. Desde una terminal puede conservar HTTPS/SNI con:
+
+```bash
+curl --resolve estudiante-cerebro-aprendiz.onrender.com:443:216.24.57.18 \
+  https://estudiante-cerebro-aprendiz.onrender.com/api/brain/capabilities?backend=C3
+```
+
+La IP es orientativa y puede cambiar. Sin terminal, el agente debe pedir al
+usuario que abra `/agents`, `/api/brain/capabilities` y el handoff en el navegador
+y pegue o adjunte el contenido. No se debe inventar una lectura remota.

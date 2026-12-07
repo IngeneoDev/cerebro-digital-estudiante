@@ -43,6 +43,54 @@ def require_brain_auth(view):
     return wrapped
 
 
+@app.after_request
+def enable_cross_agent_access(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-Estudiante-Token"
+    response.headers["Access-Control-Max-Age"] = "600"
+    return response
+
+
+@app.get("/agents")
+def agents_guide():
+    return render_template("agents.html")
+
+
+@app.get("/llms.txt")
+def llms_txt():
+    base = request.host_url.rstrip("/")
+    return Response(f"""# Estudiante · cerebro compartido para agentes
+
+API: {base}/api/brain/capabilities?backend=C3
+Guía: {base}/agents
+OpenAPI: {base}/openapi.json
+Memoria: {base}/api/brain/snapshot?backend=C3
+Transferencia: {base}/api/brain/handoff.md?backend=C3
+
+Enseñar: POST {base}/api/brain/teach
+Consultar: POST {base}/api/brain/consult
+No afirmes verificación sin evidencia. Usa external_id estable.
+Si falla DNS, consulta la guía: el servicio admite --resolve con IP y SNI.
+""", mimetype="text/plain")
+
+
+@app.get("/openapi.json")
+def openapi_json():
+    base = request.host_url.rstrip("/")
+    paths = {}
+    for name in ("capabilities", "snapshot", "expertise", "handoff", "handoff.md", "evolution"):
+        paths[f"/api/brain/{name}"] = {"get": {"responses": {"200": {"description": "OK"}}}}
+    for name in ("consult", "teach", "evolve"):
+        paths[f"/api/brain/{name}"] = {"post": {"requestBody": {"required": True, "content": {"application/json": {"schema": {"type": "object"}}}}, "responses": {"200": {"description": "OK"}, "400": {"description": "Solicitud inválida"}}}}
+    return jsonify({"openapi": "3.0.3", "info": {"title": "Estudiante Brain API", "version": "1.0.0", "description": "Memoria compartida para Claude, ChatGPT, Gemini y otros agentes."}, "servers": [{"url": base}], "paths": paths})
+
+
+@app.get("/robots.txt")
+def robots_txt():
+    return Response("User-agent: *\nAllow: /\n", mimetype="text/plain")
+
+
 @app.errorhandler(ValueError)
 def invalid_request(error):
     return jsonify({"error": str(error)}), 400
