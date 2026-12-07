@@ -275,6 +275,19 @@ def brain_handoff_markdown():
     return Response(result["handoff_markdown"], mimetype="text/markdown")
 
 
+@app.get("/api/brain/evolution")
+@require_brain_auth
+def brain_evolution():
+    return jsonify(service.brain_evolution(request.args.get("backend", "C3")))
+
+
+@app.post("/api/brain/evolve")
+@require_brain_auth
+def brain_evolve():
+    payload = request.get_json(silent=True) or {}
+    return jsonify(service.brain_evolve(payload))
+
+
 @app.get("/api/benchmark")
 def benchmark():
     return jsonify(service.benchmark())

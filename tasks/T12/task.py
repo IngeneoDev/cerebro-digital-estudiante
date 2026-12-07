@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from envs.blender import BlenderEnvironment
@@ -10,6 +11,7 @@ PARAMS = {
     1: ((0.55, 0.004, 0.010, 1.0), (0.004, 0.075, 0.022, 1.0), (0.005, 0.090, 0.025, 1.0), "CR7 retrato Portugal"),
     2: ((0.86, 0.87, 0.84, 1.0), (0.004, 0.075, 0.022, 1.0), (0.42, 0.004, 0.008, 1.0), "CR7 Portugal visitante"),
     3: ((0.025, 0.04, 0.075, 1.0), (0.72, 0.46, 0.06, 1.0), (0.02, 0.025, 0.045, 1.0), "CR7 entrenamiento"),
+    4: ((0.56, 0.006, 0.018, 1.0), (0.005, 0.24, 0.095, 1.0), (0.006, 0.20, 0.075, 1.0), "CR7 macroscópico Portugal"),
 }
 
 
@@ -31,8 +33,25 @@ class CR7CloneTask(BaseTask):
     def run(self) -> dict[str, Any]:
         jersey_color, trim_color, shorts_color, label = PARAMS[self.variant]
         output = self.workspace / "cr7.png"
+        detail_output = self.workspace / "cr7_detail.png"
         metadata = self.workspace / "cr7.json"
         blend = self.workspace / "cr7.blend"
+        if self.variant == 4:
+            script = Path(__file__).with_name("cr7_detailed.py").read_text(encoding="utf-8")
+            replacements = {
+                "__OUTPUT__": repr(str(output)),
+                "__DETAIL_OUTPUT__": repr(str(detail_output)),
+                "__BLEND__": repr(str(blend)),
+                "__METADATA__": repr(str(metadata)),
+                "__LABEL__": repr(label),
+                "__VARIANT__": str(self.variant),
+                "__EDITOR__": repr(getattr(__import__("builtins"), "_cr7_editor", "estudiante")),
+            }
+            for token, value in replacements.items():
+                script = script.replace(token, value)
+            result = BlenderEnvironment(self.workspace).execute(script, output_json=metadata, timeout=240)
+            result.update({"variant": self.variant, "output": str(output), "detail_output": str(detail_output), "blend": str(blend)})
+            return result
         script = f"""
 import bpy, json
 from mathutils import Vector

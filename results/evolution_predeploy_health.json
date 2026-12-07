@@ -1,0 +1,5 @@
+{
+  "backend_default": "C3",
+  "persistence": "/var/data",
+  "status": "ok"
+}

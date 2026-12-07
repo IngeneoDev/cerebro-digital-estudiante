@@ -1,0 +1,6 @@
+{
+  "level": "Nivel 1 · Aprendizaje verificado",
+  "architecture": "2032 KC · 32 añadidas por evolución\nDensidad: 8 KC/patrón\nMutaciones aplicadas: 1\nCandidatas:\nAñadir 32 KC dispersas mut-kc-neurogenesis-32\nReducir código KC de 8 a 6 mut-kc-sparsity-6\nRequieren benchmark del servidor antes de aplicarse.\nMutaciones de ingeniería digital; no son modificaciones biológicas ni equivalencias anatómicas.",
+  "variant4": 1,
+  "js_errors": []
+}

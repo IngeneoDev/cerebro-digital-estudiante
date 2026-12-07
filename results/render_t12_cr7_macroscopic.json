@@ -1,0 +1,1767 @@
+{
+  "label": "CR7 macroscópico Portugal",
+  "variant": 4,
+  "object_count": 193,
+  "rows": [
+    {
+      "name": "Ground",
+      "type": "MESH",
+      "materials": [
+        "Suelo"
+      ],
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "name": "Podio",
+      "type": "MESH",
+      "materials": [
+        "Podio"
+      ],
+      "triangles": 380,
+      "vertices": 192
+    },
+    {
+      "name": "Muslo_-1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Muslo_-1_a",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Muslo_-1_b",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Rodilla_-1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Pantorrilla_-1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Pantorrilla_-1_a",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Pantorrilla_-1_b",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Calceta_-1",
+      "type": "MESH",
+      "materials": [
+        "Calceta blanca"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Calceta_-1_a",
+      "type": "MESH",
+      "materials": [
+        "Calceta blanca"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Calceta_-1_b",
+      "type": "MESH",
+      "materials": [
+        "Calceta blanca"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "BandaCalceta_-1",
+      "type": "MESH",
+      "materials": [
+        "Rojo detalle"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "BandaCalcetaVerde_-1",
+      "type": "MESH",
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Bota_-1",
+      "type": "MESH",
+      "materials": [
+        "Botas"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Suela_-1",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "name": "Tacon_-1",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "name": "BandaBota_-1",
+      "type": "CURVE",
+      "materials": [
+        "Bota acento"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "LenguaBota_-1_0",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "LenguaBota_-1_1",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "LenguaBota_-1_2",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "LenguaBota_-1_3",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "LenguaBota_-1_4",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "LenguaBota_-1_5",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Estudiante_-1_-0.085_-0.17",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Estudiante_-1_-0.085_0.02",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Estudiante_-1_-0.085_0.17",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Estudiante_-1_0.085_-0.17",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Estudiante_-1_0.085_0.02",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Estudiante_-1_0.085_0.17",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Muslo_1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Muslo_1_a",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Muslo_1_b",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Rodilla_1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Pantorrilla_1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Pantorrilla_1_a",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Pantorrilla_1_b",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Calceta_1",
+      "type": "MESH",
+      "materials": [
+        "Calceta blanca"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Calceta_1_a",
+      "type": "MESH",
+      "materials": [
+        "Calceta blanca"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Calceta_1_b",
+      "type": "MESH",
+      "materials": [
+        "Calceta blanca"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "BandaCalceta_1",
+      "type": "MESH",
+      "materials": [
+        "Rojo detalle"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "BandaCalcetaVerde_1",
+      "type": "MESH",
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Bota_1",
+      "type": "MESH",
+      "materials": [
+        "Botas"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Suela_1",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "name": "Tacon_1",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "name": "BandaBota_1",
+      "type": "CURVE",
+      "materials": [
+        "Bota acento"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "LenguaBota_1_0",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "LenguaBota_1_1",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "LenguaBota_1_2",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "LenguaBota_1_3",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "LenguaBota_1_4",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "LenguaBota_1_5",
+      "type": "CURVE",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Estudiante_1_-0.085_-0.17",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Estudiante_1_-0.085_0.02",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Estudiante_1_-0.085_0.17",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Estudiante_1_0.085_-0.17",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Estudiante_1_0.085_0.02",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Estudiante_1_0.085_0.17",
+      "type": "MESH",
+      "materials": [
+        "Suela"
+      ],
+      "triangles": 36,
+      "vertices": 20
+    },
+    {
+      "name": "Cintura",
+      "type": "MESH",
+      "materials": [
+        "Pantalon"
+      ],
+      "triangles": 960,
+      "vertices": 482
+    },
+    {
+      "name": "PantalonCorto_-1",
+      "type": "MESH",
+      "materials": [
+        "Pantalon"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "PantalonCorto_-1_a",
+      "type": "MESH",
+      "materials": [
+        "Pantalon"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "PantalonCorto_-1_b",
+      "type": "MESH",
+      "materials": [
+        "Pantalon"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "FranjaPantalon_-1",
+      "type": "CURVE",
+      "materials": [
+        "Rojo detalle"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "CosturaPantalon_-1",
+      "type": "CURVE",
+      "materials": [
+        "Camiseta sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "PantalonCorto_1",
+      "type": "MESH",
+      "materials": [
+        "Pantalon"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "PantalonCorto_1_a",
+      "type": "MESH",
+      "materials": [
+        "Pantalon"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "PantalonCorto_1_b",
+      "type": "MESH",
+      "materials": [
+        "Pantalon"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "FranjaPantalon_1",
+      "type": "CURVE",
+      "materials": [
+        "Rojo detalle"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "CosturaPantalon_1",
+      "type": "CURVE",
+      "materials": [
+        "Camiseta sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "ShortsNumber7",
+      "type": "MESH",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 20,
+      "vertices": 24
+    },
+    {
+      "name": "Torso",
+      "type": "MESH",
+      "materials": [
+        "Camiseta"
+      ],
+      "triangles": 11648,
+      "vertices": 5826
+    },
+    {
+      "name": "Cuello",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "TendonCuello_-1",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "TendonCuello_1",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "Cuerello",
+      "type": "CURVE",
+      "materials": [
+        "Negro"
+      ],
+      "triangles": 800,
+      "vertices": 410
+    },
+    {
+      "name": "CuerelloVerde",
+      "type": "CURVE",
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "triangles": 800,
+      "vertices": 410
+    },
+    {
+      "name": "CuelloV",
+      "type": "CURVE",
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "CosturaLateral_-1",
+      "type": "CURVE",
+      "materials": [
+        "Camiseta sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "PliegueTorso_-1",
+      "type": "CURVE",
+      "materials": [
+        "Camiseta sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "PlieguePecho_-1",
+      "type": "CURVE",
+      "materials": [
+        "Camiseta sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "CosturaLateral_1",
+      "type": "CURVE",
+      "materials": [
+        "Camiseta sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "PliegueTorso_1",
+      "type": "CURVE",
+      "materials": [
+        "Camiseta sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "PlieguePecho_1",
+      "type": "CURVE",
+      "materials": [
+        "Camiseta sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "Manga_-1",
+      "type": "MESH",
+      "materials": [
+        "Camiseta"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Manga_-1_a",
+      "type": "MESH",
+      "materials": [
+        "Camiseta"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Manga_-1_b",
+      "type": "MESH",
+      "materials": [
+        "Camiseta"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Puño_-1",
+      "type": "MESH",
+      "materials": [
+        "Negro"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "PuñoVerde_-1",
+      "type": "MESH",
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Brazo_-1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Brazo_-1_a",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Brazo_-1_b",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Antebrazo_-1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Antebrazo_-1_a",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Antebrazo_-1_b",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Mano_-1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Dedo_-1_0",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Una_-1_0",
+      "type": "MESH",
+      "materials": [
+        "Unas"
+      ],
+      "triangles": 288,
+      "vertices": 146
+    },
+    {
+      "name": "Dedo_-1_1",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Una_-1_1",
+      "type": "MESH",
+      "materials": [
+        "Unas"
+      ],
+      "triangles": 288,
+      "vertices": 146
+    },
+    {
+      "name": "Dedo_-1_2",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Una_-1_2",
+      "type": "MESH",
+      "materials": [
+        "Unas"
+      ],
+      "triangles": 288,
+      "vertices": 146
+    },
+    {
+      "name": "Dedo_-1_3",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Una_-1_3",
+      "type": "MESH",
+      "materials": [
+        "Unas"
+      ],
+      "triangles": 288,
+      "vertices": 146
+    },
+    {
+      "name": "Pulgar_-1",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Manga_1",
+      "type": "MESH",
+      "materials": [
+        "Camiseta"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Manga_1_a",
+      "type": "MESH",
+      "materials": [
+        "Camiseta"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Manga_1_b",
+      "type": "MESH",
+      "materials": [
+        "Camiseta"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Puño_1",
+      "type": "MESH",
+      "materials": [
+        "Negro"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "PuñoVerde_1",
+      "type": "MESH",
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Brazo_1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Brazo_1_a",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Brazo_1_b",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Antebrazo_1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 124,
+      "vertices": 64
+    },
+    {
+      "name": "Antebrazo_1_a",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Antebrazo_1_b",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 720,
+      "vertices": 362
+    },
+    {
+      "name": "Mano_1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Dedo_1_0",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Una_1_0",
+      "type": "MESH",
+      "materials": [
+        "Unas"
+      ],
+      "triangles": 288,
+      "vertices": 146
+    },
+    {
+      "name": "Dedo_1_1",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Una_1_1",
+      "type": "MESH",
+      "materials": [
+        "Unas"
+      ],
+      "triangles": 288,
+      "vertices": 146
+    },
+    {
+      "name": "Dedo_1_2",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Una_1_2",
+      "type": "MESH",
+      "materials": [
+        "Unas"
+      ],
+      "triangles": 288,
+      "vertices": 146
+    },
+    {
+      "name": "Dedo_1_3",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Una_1_3",
+      "type": "MESH",
+      "materials": [
+        "Unas"
+      ],
+      "triangles": 288,
+      "vertices": 146
+    },
+    {
+      "name": "Pulgar_1",
+      "type": "CURVE",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Head",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 13440,
+      "vertices": 6722
+    },
+    {
+      "name": "Menton",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Oreja_-1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Helix_-1",
+      "type": "CURVE",
+      "materials": [
+        "Piel sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "OjoBlanco_-1",
+      "type": "MESH",
+      "materials": [
+        "Ojo blanco"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Iris_-1",
+      "type": "MESH",
+      "materials": [
+        "Iris"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Pupila_-1",
+      "type": "MESH",
+      "materials": [
+        "Negro"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Brillo_-1",
+      "type": "MESH",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 288,
+      "vertices": 146
+    },
+    {
+      "name": "ParpadoSuperior_-1",
+      "type": "CURVE",
+      "materials": [
+        "Piel sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "ParpadoInferior_-1",
+      "type": "CURVE",
+      "materials": [
+        "Piel luz"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "Ceja_-1",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "CejaHebra_-1_0",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "CejaHebra_-1_1",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "CejaHebra_-1_2",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "Oreja_1",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Helix_1",
+      "type": "CURVE",
+      "materials": [
+        "Piel sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "OjoBlanco_1",
+      "type": "MESH",
+      "materials": [
+        "Ojo blanco"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Iris_1",
+      "type": "MESH",
+      "materials": [
+        "Iris"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Pupila_1",
+      "type": "MESH",
+      "materials": [
+        "Negro"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Brillo_1",
+      "type": "MESH",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 288,
+      "vertices": 146
+    },
+    {
+      "name": "ParpadoSuperior_1",
+      "type": "CURVE",
+      "materials": [
+        "Piel sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "ParpadoInferior_1",
+      "type": "CURVE",
+      "materials": [
+        "Piel luz"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "Ceja_1",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "CejaHebra_1_0",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "CejaHebra_1_1",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "CejaHebra_1_2",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 200,
+      "vertices": 110
+    },
+    {
+      "name": "NarizPuente",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "NarizPunta",
+      "type": "MESH",
+      "materials": [
+        "Piel"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "FosaNasal_-1",
+      "type": "MESH",
+      "materials": [
+        "Piel sombra"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "FosaNasal_1",
+      "type": "MESH",
+      "materials": [
+        "Piel sombra"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "LabioSuperior",
+      "type": "CURVE",
+      "materials": [
+        "Labios"
+      ],
+      "triangles": 800,
+      "vertices": 410
+    },
+    {
+      "name": "LabioInferior",
+      "type": "CURVE",
+      "materials": [
+        "Labios"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "Sonrisa",
+      "type": "CURVE",
+      "materials": [
+        "Piel sombra"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "Hair",
+      "type": "MESH",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 2592,
+      "vertices": 1298
+    },
+    {
+      "name": "Patilla_-1",
+      "type": "MESH",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Degradado_-1",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "Patilla_1",
+      "type": "MESH",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 1840,
+      "vertices": 922
+    },
+    {
+      "name": "Degradado_1",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonFrontal_0",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonFrontal_1",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonFrontal_2",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonFrontal_3",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonFrontal_4",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonFrontal_5",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonFrontal_6",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonFrontal_7",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonFrontal_8",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_0",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_1",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_2",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_3",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_4",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_5",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_6",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_7",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_8",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_9",
+      "type": "CURVE",
+      "materials": [
+        "Cabello luz"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_10",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "MechonSuperior_11",
+      "type": "CURVE",
+      "materials": [
+        "Cabello"
+      ],
+      "triangles": 400,
+      "vertices": 210
+    },
+    {
+      "name": "PortugalCrest",
+      "type": "MESH",
+      "materials": [
+        "Blanco"
+      ],
+      "triangles": 16,
+      "vertices": 10
+    },
+    {
+      "name": "PortugalCrestInner",
+      "type": "MESH",
+      "materials": [
+        "Rojo detalle"
+      ],
+      "triangles": 3,
+      "vertices": 5
+    },
+    {
+      "name": "PortugalCrestPunto_0",
+      "type": "MESH",
+      "materials": [
+        "Dorado"
+      ],
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "name": "PortugalCrestPunto_1",
+      "type": "MESH",
+      "materials": [
+        "Dorado"
+      ],
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "name": "PortugalCrestPunto_2",
+      "type": "MESH",
+      "materials": [
+        "Dorado"
+      ],
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "name": "PortugalCrestCruz",
+      "type": "MESH",
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "name": "JerseyNumber7",
+      "type": "MESH",
+      "materials": [
+        "Numero 7"
+      ],
+      "triangles": 20,
+      "vertices": 24
+    },
+    {
+      "name": "JerseyLabel",
+      "type": "MESH",
+      "materials": [
+        "Numero 7"
+      ],
+      "triangles": 1788,
+      "vertices": 1804
+    },
+    {
+      "name": "JerseyMaker",
+      "type": "MESH",
+      "materials": [
+        "Numero 7"
+      ],
+      "triangles": 1244,
+      "vertices": 1276
+    }
+  ],
+  "triangles": 125967,
+  "vertices": 65587,
+  "curves": 79,
+  "hair_strands": 21,
+  "detail_parts": 47,
+  "camera": true,
+  "lights": 3,
+  "render_size": [
+    900,
+    1000
+  ],
+  "detail_render_size": [
+    900,
+    900
+  ],
+  "reference": "static/references/cr7_reference.jpg",
+  "reference_pose": "arms_crossed",
+  "identity_claim": false,
+  "identity_verified": false,
+  "anatomy": "adult_stylized",
+  "head_height": 0.46,
+  "body_height": 3.12,
+  "editor": "estudiante"
+}

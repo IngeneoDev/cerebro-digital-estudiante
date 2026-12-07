@@ -1,0 +1,28 @@
+{
+  "schema": "estudiante.c3.mutation_benchmark.v1",
+  "seed": 7,
+  "episode_id": 0,
+  "mutation_id": "mut-kc-neurogenesis-32",
+  "mutation_kind": "neurogenesis",
+  "mutation_params": {
+    "new_kc": 32
+  },
+  "baseline": {
+    "latency_ms": 45.400337,
+    "state_bytes": 2328032,
+    "n_kc": 2000
+  },
+  "candidate": {
+    "mean_abs_valence_delta": 0.0,
+    "memory_ratio": 1.0159997800717515,
+    "latency_ratio": 1.028587364891146,
+    "quality_delta": -0.0,
+    "latency_ms": 46.698213,
+    "state_bytes": 2365280,
+    "n_kc": 2032
+  },
+  "benchmark_passed": true,
+  "benchmark_sha256": "b135375465159dacc88b9f67c3e3461d79be463405041eeb0dbbc4234ebfcdc6",
+  "provenance": "Ejecutado por BrainService sobre una copia del núcleo aprendido; el original no se modifica.",
+  "rejection_reasons": []
+}

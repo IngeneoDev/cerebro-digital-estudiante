@@ -1,0 +1,28 @@
+{
+  "schema": "estudiante.c3.neurogenesis_benchmark.v1",
+  "seed": 7,
+  "growth": {
+    "old_kc": 2000,
+    "new_kc": 32,
+    "total_kc": 2032
+  },
+  "baseline": {
+    "mean_abs_valence_delta": 0.0,
+    "memory_ratio": 1.0,
+    "latency_ratio": 1.0,
+    "quality_delta": 0.0,
+    "latency_ms": 44.8475,
+    "state_bytes": 2328032,
+    "n_kc": 2000
+  },
+  "candidate": {
+    "mean_abs_valence_delta": 0.0,
+    "memory_ratio": 1.0159997800717515,
+    "latency_ratio": 1.185231439879592,
+    "quality_delta": 0.0,
+    "latency_ms": 53.154667,
+    "state_bytes": 2365280,
+    "n_kc": 2032
+  },
+  "benchmark_passed": true
+}

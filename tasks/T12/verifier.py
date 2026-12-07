@@ -13,10 +13,19 @@ def verify(result: dict[str, Any]) -> VerificationResult:
     names = {row["name"] for row in result["rows"]}
     required = {"Torso", "Head", "Hair", "JerseyNumber7", "PortugalCrest", "Antebrazo_-1", "Antebrazo_1", "Bota_-1", "Bota_1", "Podio"}
     materials = {name for row in result["rows"] for name in row["materials"]}
+    detailed = result["variant"] == 4
+    if detailed:
+        required |= {"OjoBlanco_-1", "Iris_-1", "Ceja_-1", "MechonFrontal_0", "LenguaBota_-1_0", "Dedo_-1_0", "PuñoVerde_1"}
     with Image.open(result["output"]) as image:
         size = image.size
         extrema = image.convert("RGB").getextrema()
         rendered = np.asarray(image.convert("HSV").resize((128, 128)), dtype=np.float32)
+    detail_size = None
+    detail_extrema = None
+    if detailed:
+        with Image.open(result["detail_output"]) as detail_image:
+            detail_size = detail_image.size
+            detail_extrema = detail_image.convert("RGB").getextrema()
     reference_path = Path(__file__).resolve().parents[2] / "static" / "references" / "cr7_reference.jpg"
     with Image.open(reference_path) as reference_image:
         reference = np.asarray(reference_image.convert("HSV").resize((128, 128)), dtype=np.float32)
@@ -40,16 +49,26 @@ def verify(result: dict[str, Any]) -> VerificationResult:
     palette_distance = float(np.mean(color_distances)) if color_distances else 1.0
     palette_similarity = max(0.0, 1.0 - palette_distance)
     checks = {
-        "object_count": result["object_count"] >= 25,
+        "object_count": result["object_count"] >= (120 if detailed else 25),
         "required_parts": required.issubset(names),
         "materials": {"Camiseta", "Piel", "Numero 7"}.issubset(materials),
+        "material_count": len(materials) >= (20 if detailed else 10),
         "camera": result["camera"],
         "lights": result["lights"] >= 3,
-        "png_dimensions": size == (640, 720),
+        "png_dimensions": size == ((900, 1000) if detailed else (640, 720)),
         "non_empty": any(low != high for low, high in extrema),
-        "blend_exists": result["blend"].endswith(".blend"),
+        "blend_exists": Path(result["blend"]).is_file(),
         "reference_present": reference_path.is_file(),
+        "identity_not_claimed": result.get("identity_verified", False) is False,
     }
+    if detailed:
+        checks.update({
+            "triangle_budget": int(result.get("triangles", 0)) >= 50_000,
+            "hair_strands": int(result.get("hair_strands", 0)) >= 15,
+            "detail_parts": int(result.get("detail_parts", 0)) >= 25,
+            "adult_proportion": 6.0 <= float(result.get("body_height", 0)) / float(result.get("head_height", 1)) <= 8.5,
+            "detail_render": detail_size == (900, 900) and any(low != high for low, high in detail_extrema),
+        })
     if result["variant"] == 1:
         # Lección aprendida de episodios previos: no basta con que exista una
         # camiseta roja; debe tener presencia y paleta semejantes al retrato.
@@ -66,5 +85,9 @@ def verify(result: dict[str, Any]) -> VerificationResult:
         "reference_green_coverage": ref_green,
         "rendered_green_coverage": out_green,
         "identity_verified": False,
+        "triangles": int(result.get("triangles", 0)),
+        "hair_strands": int(result.get("hair_strands", 0)),
+        "detail_parts": int(result.get("detail_parts", 0)),
+        "detail_render_size": list(detail_size) if detail_size else None,
     }
     return VerificationResult(passed=all(checks.values()), checks=checks, metrics=metrics)

@@ -14,3 +14,8 @@ variants:
     trim: [0.72, 0.48, 0.08, 1.0]
     shorts: [0.02, 0.03, 0.06, 1.0]
     name: CR7 entrenamiento
+  - variant: 4
+    jersey: [0.56, 0.006, 0.018, 1.0]
+    trim: [0.005, 0.24, 0.095, 1.0]
+    shorts: [0.006, 0.20, 0.075, 1.0]
+    name: CR7 macroscópico Portugal

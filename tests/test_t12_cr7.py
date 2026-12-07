@@ -14,6 +14,18 @@ def test_cr7_has_three_verified_football_variants(tmp_path):
         assert 0.0 <= result.metrics["reference_palette_similarity"] <= 1.0
 
 
+def test_cr7_macroscopic_variant_has_verified_detail(tmp_path):
+    result = run_task("T12", variant=4, workspace=tmp_path)
+    assert result.passed, [result.exception or result.checks]
+    assert result.metrics["objects"] >= 120
+    assert result.metrics["materials"] >= 20
+    assert result.metrics["triangles"] >= 50_000
+    assert result.metrics["hair_strands"] >= 15
+    assert result.metrics["detail_parts"] >= 25
+    assert result.metrics["detail_render_size"] == [900, 900]
+    assert result.metrics["identity_verified"] is False
+
+
 def test_cr7_service_exposes_action_and_artifact_contract(tmp_path):
     from estudiante.web_service import BrainService
 

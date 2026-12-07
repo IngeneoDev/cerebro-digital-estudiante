@@ -117,6 +117,47 @@ CREATE INDEX IF NOT EXISTS idx_learning_steps_run ON learning_steps(run_id, sequ
 CREATE INDEX IF NOT EXISTS idx_learning_steps_backend ON learning_steps(backend, id);
 CREATE INDEX IF NOT EXISTS idx_episodes_task ON episodes(task_id);
 CREATE INDEX IF NOT EXISTS idx_episodes_signature ON episodes(action_signature);
+CREATE TABLE IF NOT EXISTS questions(
+  id TEXT PRIMARY KEY,
+  backend TEXT NOT NULL,
+  question TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  priority TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  status TEXT NOT NULL,
+  episode_id INTEGER,
+  curriculum_id TEXT,
+  created_at TEXT NOT NULL,
+  resolved_at TEXT
+);
+CREATE TABLE IF NOT EXISTS architecture_mutations(
+  id TEXT PRIMARY KEY,
+  backend TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  title TEXT NOT NULL,
+  hypothesis TEXT NOT NULL,
+  params TEXT NOT NULL,
+  status TEXT NOT NULL,
+  evidence TEXT NOT NULL,
+  after_episode_id INTEGER,
+  created_at TEXT NOT NULL,
+  applied_at TEXT
+);
+CREATE TABLE IF NOT EXISTS architecture_state(
+  backend TEXT PRIMARY KEY,
+  version INTEGER NOT NULL,
+  kc_added INTEGER NOT NULL,
+  kc_per_pattern INTEGER NOT NULL,
+  profile TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS architecture_benchmarks(
+  sha256 TEXT PRIMARY KEY,
+  backend TEXT NOT NULL,
+  mutation_id TEXT NOT NULL,
+  evidence TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
 """
 
 
@@ -605,6 +646,168 @@ class Memory:
             )
             for row in rows
         ]
+
+    def add_question(
+        self,
+        *,
+        question_id: str,
+        backend: str,
+        question: str,
+        reason: str,
+        priority: str,
+        kind: str,
+        episode_id: int | None = None,
+        curriculum_id: str | None = None,
+    ) -> bool:
+        cursor = self.connection.execute(
+            """
+            INSERT OR IGNORE INTO questions(
+              id, backend, question, reason, priority, kind, status,
+              episode_id, curriculum_id, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, 'open', ?, ?, ?)
+            """,
+            (question_id, backend.upper(), question, reason, priority, kind, episode_id, curriculum_id, utc_now()),
+        )
+        self.connection.commit()
+        return cursor.rowcount == 1
+
+    def list_questions(self, backend: str, *, status: str = "open", limit: int = 50) -> list[dict[str, Any]]:
+        rows = self.connection.execute(
+            "SELECT * FROM questions WHERE backend = ? AND status = ? ORDER BY CASE priority WHEN 'alta' THEN 0 ELSE 1 END, id LIMIT ?",
+            (backend.upper(), status, limit),
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+    def resolve_question(self, backend: str, question_id: str) -> bool:
+        cursor = self.connection.execute(
+            "UPDATE questions SET status = 'resolved', resolved_at = ? WHERE id = ? AND backend = ?",
+            (utc_now(), question_id, backend.upper()),
+        )
+        self.connection.commit()
+        return cursor.rowcount == 1
+
+    def add_mutation(
+        self,
+        *,
+        mutation_id: str,
+        backend: str,
+        kind: str,
+        title: str,
+        hypothesis: str,
+        params: dict[str, Any],
+        evidence: dict[str, Any] | None = None,
+        after_episode_id: int | None = None,
+        status: str = "proposed",
+    ) -> bool:
+        cursor = self.connection.execute(
+            """
+            INSERT OR IGNORE INTO architecture_mutations(
+              id, backend, kind, title, hypothesis, params, status, evidence,
+              after_episode_id, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                mutation_id, backend.upper(), kind, title, hypothesis,
+                json.dumps(params, ensure_ascii=False, sort_keys=True), status,
+                json.dumps(evidence or {}, ensure_ascii=False, sort_keys=True),
+                after_episode_id, utc_now(),
+            ),
+        )
+        self.connection.commit()
+        return cursor.rowcount == 1
+
+    def list_mutations(self, backend: str, *, limit: int = 100) -> list[dict[str, Any]]:
+        rows = self.connection.execute(
+            "SELECT * FROM architecture_mutations WHERE backend = ? ORDER BY id LIMIT ?",
+            (backend.upper(), limit),
+        ).fetchall()
+        return [
+            {
+                **dict(row),
+                "params": json.loads(row["params"]),
+                "evidence": json.loads(row["evidence"]),
+            }
+            for row in rows
+        ]
+
+    def get_mutation(self, backend: str, mutation_id: str) -> dict[str, Any] | None:
+        row = self.connection.execute(
+            "SELECT * FROM architecture_mutations WHERE id = ? AND backend = ?",
+            (mutation_id, backend.upper()),
+        ).fetchone()
+        if row is None:
+            return None
+        return {**dict(row), "params": json.loads(row["params"]), "evidence": json.loads(row["evidence"])}
+
+    def update_mutation(
+        self,
+        backend: str,
+        mutation_id: str,
+        *,
+        status: str,
+        evidence: dict[str, Any] | None = None,
+        applied_at: str | None = None,
+    ) -> bool:
+        current = self.get_mutation(backend, mutation_id)
+        if current is None:
+            return False
+        payload = evidence if evidence is not None else current["evidence"]
+        cursor = self.connection.execute(
+            "UPDATE architecture_mutations SET status = ?, evidence = ?, applied_at = COALESCE(?, applied_at) WHERE id = ? AND backend = ?",
+            (status, json.dumps(payload, ensure_ascii=False, sort_keys=True), applied_at, mutation_id, backend.upper()),
+        )
+        self.connection.commit()
+        return cursor.rowcount == 1
+
+    def get_architecture_state(self, backend: str) -> dict[str, Any] | None:
+        row = self.connection.execute(
+            "SELECT * FROM architecture_state WHERE backend = ?",
+            (backend.upper(),),
+        ).fetchone()
+        if row is None:
+            return None
+        return {**dict(row), "profile": json.loads(row["profile"])}
+
+    def set_architecture_state(
+        self,
+        backend: str,
+        *,
+        version: int,
+        kc_added: int,
+        kc_per_pattern: int,
+        profile: dict[str, Any],
+    ) -> None:
+        self.connection.execute(
+            """
+            INSERT INTO architecture_state(backend, version, kc_added, kc_per_pattern, profile, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT(backend) DO UPDATE SET
+              version=excluded.version, kc_added=excluded.kc_added,
+              kc_per_pattern=excluded.kc_per_pattern, profile=excluded.profile,
+              updated_at=excluded.updated_at
+            """,
+            (backend.upper(), int(version), int(kc_added), int(kc_per_pattern), json.dumps(profile, ensure_ascii=False, sort_keys=True), utc_now()),
+        )
+        self.connection.commit()
+
+    def add_architecture_benchmark(self, *, backend: str, mutation_id: str, evidence: dict[str, Any]) -> str:
+        sha256 = str(evidence["benchmark_sha256"])
+        self.connection.execute(
+            """
+            INSERT OR IGNORE INTO architecture_benchmarks(sha256, backend, mutation_id, evidence, created_at)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (sha256, backend.upper(), mutation_id, json.dumps(evidence, ensure_ascii=False, sort_keys=True), utc_now()),
+        )
+        self.connection.commit()
+        return sha256
+
+    def get_architecture_benchmark(self, backend: str, sha256: str) -> dict[str, Any] | None:
+        row = self.connection.execute(
+            "SELECT evidence FROM architecture_benchmarks WHERE sha256 = ? AND backend = ?",
+            (str(sha256), backend.upper()),
+        ).fetchone()
+        return json.loads(row["evidence"]) if row else None
 
     def add_master_run(self, *, run_id: str, task_id: str, prompt: str, provider: str, model: str, status: str = "pending") -> None:
         self.connection.execute(

@@ -1,0 +1,163 @@
+{
+  "result": {
+    "task_id": "T12",
+    "variant": 4,
+    "backend": "",
+    "passed": true,
+    "elapsed_ms": 38078.18298500206,
+    "checks": {
+      "object_count": true,
+      "required_parts": true,
+      "materials": true,
+      "material_count": true,
+      "camera": true,
+      "lights": true,
+      "png_dimensions": true,
+      "non_empty": true,
+      "blend_exists": true,
+      "reference_present": true,
+      "identity_not_claimed": true,
+      "triangle_budget": true,
+      "hair_strands": true,
+      "detail_parts": true,
+      "adult_proportion": true,
+      "detail_render": true
+    },
+    "metrics": {
+      "objects": 193,
+      "size": [
+        900,
+        1000
+      ],
+      "materials": 24,
+      "reference_palette_similarity": 0.8823529370129108,
+      "reference_red_coverage": 0.2144775390625,
+      "rendered_red_coverage": 0.02496337890625,
+      "reference_green_coverage": 0.0712890625,
+      "rendered_green_coverage": 0.02276611328125,
+      "identity_verified": false,
+      "triangles": 125967,
+      "hair_strands": 21,
+      "detail_parts": 47,
+      "detail_render_size": [
+        900,
+        900
+      ]
+    },
+    "human_sample_required": false,
+    "notes": "",
+    "exception": null,
+    "error_class": "",
+    "error_detail": "",
+    "artifacts": [
+      "results/tasks/T12_v4/cr7.png",
+      "results/tasks/T12_v4/cr7_detail.png",
+      "results/tasks/T12_v4/cr7.blend",
+      "results/tasks/T12_v4/cr7.json"
+    ]
+  },
+  "steps": [
+    {
+      "stage": "task",
+      "status": "running",
+      "title": "Preparando T12 v4",
+      "detail": "Cargando implementación y verificador.",
+      "started": 56581.419497963
+    },
+    {
+      "stage": "task",
+      "status": "running",
+      "title": "Ejecutando T12",
+      "detail": "CR7 macroscópico: integrar pómulos en la malla craneal y mantener detalle fino.",
+      "started": 56581.419497963
+    },
+    {
+      "stage": "command",
+      "status": "running",
+      "title": "Ejecutando Blender headless",
+      "detail": "/usr/bin/blender -b --factory-startup --python results/tasks/T12_v4/blender_task.py",
+      "source": "Blender",
+      "metadata": {
+        "command": [
+          "/usr/bin/blender",
+          "-b",
+          "--factory-startup",
+          "--python",
+          "results/tasks/T12_v4/blender_task.py"
+        ],
+        "timeout_seconds": 240
+      },
+      "started": 56581.433354613
+    },
+    {
+      "stage": "command",
+      "status": "ok",
+      "title": "Blender terminó correctamente",
+      "detail": "returncode=0 · 37963.1 ms · cr7.json",
+      "source": "Blender",
+      "metadata": {
+        "returncode": 0,
+        "elapsed_ms": 37963.1,
+        "output": "results/tasks/T12_v4/cr7.json"
+      },
+      "started": 56581.433354613
+    },
+    {
+      "stage": "task",
+      "status": "ok",
+      "title": "T12 produjo su salida",
+      "detail": "La herramienta terminó; ahora compruebo el resultado.",
+      "started": 56581.419497963
+    },
+    {
+      "stage": "verification",
+      "status": "running",
+      "title": "Verificando el resultado",
+      "detail": "Comprobaciones automáticas del entorno.",
+      "started": 56581.419497963
+    },
+    {
+      "stage": "verification",
+      "status": "ok",
+      "title": "Verificación aprobada",
+      "detail": "16 comprobaciones superadas.",
+      "metadata": {
+        "checks": {
+          "object_count": true,
+          "required_parts": true,
+          "materials": true,
+          "material_count": true,
+          "camera": true,
+          "lights": true,
+          "png_dimensions": true,
+          "non_empty": true,
+          "blend_exists": true,
+          "reference_present": true,
+          "identity_not_claimed": true,
+          "triangle_budget": true,
+          "hair_strands": true,
+          "detail_parts": true,
+          "adult_proportion": true,
+          "detail_render": true
+        }
+      },
+      "started": 56581.419497963
+    },
+    {
+      "stage": "artifact",
+      "status": "ok",
+      "title": "Entregable preparado",
+      "detail": "cr7.png, cr7_detail.png, cr7.blend, cr7.json",
+      "source": "entorno",
+      "metadata": {
+        "artifacts": [
+          "results/tasks/T12_v4/cr7.png",
+          "results/tasks/T12_v4/cr7_detail.png",
+          "results/tasks/T12_v4/cr7.blend",
+          "results/tasks/T12_v4/cr7.json"
+        ]
+      },
+      "started": 56581.419497963
+    }
+  ]
+}

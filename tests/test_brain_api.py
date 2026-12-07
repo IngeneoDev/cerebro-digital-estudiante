@@ -75,6 +75,22 @@ def test_brain_api_routes_and_optional_token(tmp_path, monkeypatch):
     assert taught.get_json()["added"] is True
     assert client.get("/api/brain/snapshot?backend=C3").get_json()["contributions"]
     assert client.get("/api/brain/handoff.md?backend=C3&skill=football").status_code == 200
+    evolution = client.get("/api/brain/evolution?backend=C3")
+    assert evolution.status_code == 200
+    assert evolution.get_json()["curriculum"]["current_level"] == 1
+    preview = client.post("/api/preview", json={"backend": "C3", "task_id": "T12", "variant": 4, "plan_mode": "safe"})
+    assert preview.status_code == 200
+    assert preview.get_json()["action"]["params"]["detail"] == "macroscopic"
+    benchmark = client.post("/api/brain/evolve", json={"backend": "C3", "action": "benchmark", "mutation_id": "mut-kc-neurogenesis-32"})
+    assert benchmark.status_code == 200
+    evidence = benchmark.get_json()["benchmark"]
+    assert evidence["benchmark_passed"] is True
+    applied = client.post("/api/brain/evolve", json={
+        "backend": "C3", "action": "apply_mutation", "mutation_id": "mut-kc-neurogenesis-32",
+        "verified": True, "evidence": {"benchmark_sha256": evidence["benchmark_sha256"]},
+    })
+    assert applied.status_code == 200
+    assert applied.get_json()["evolution"]["core"]["n_kc"] == 2032
 
     monkeypatch.setenv("ESTUDIANTE_BRAIN_TOKEN", "secret-test")
     assert client.get("/api/brain/capabilities").get_json()["auth_required"] is True

@@ -1,0 +1,62 @@
+{
+  "action": {
+    "context_tags": [
+      "blender",
+      "headless",
+      "clone3d",
+      "football",
+      "v4",
+      "macroscopic",
+      "3d_modeling",
+      "curriculum"
+    ],
+    "op": "build_footballer",
+    "params": {
+      "anatomy": "adult",
+      "curriculum_id": "L1-3D-MACRO",
+      "detail": "macroscopic",
+      "identity_claim": false,
+      "kit": "portugal",
+      "number": 7,
+      "subject": "cr7_stylized",
+      "variant": 4
+    },
+    "tool": "blender.cr7"
+  },
+  "active_kc": [
+    113,
+    491,
+    509,
+    835,
+    1068,
+    1177,
+    1754,
+    1819
+  ],
+  "advice": "El núcleo lite no muestra castigo fuerte para esta firma.",
+  "confidence": 0.5,
+  "feature_indices": [
+    11,
+    42,
+    73,
+    83,
+    87,
+    88,
+    97,
+    129,
+    132,
+    138,
+    151,
+    166,
+    211,
+    217,
+    220,
+    225,
+    238,
+    242
+  ],
+  "plan_mode": "safe",
+  "risk": 0.2457715240998678,
+  "task_id": "T12",
+  "variant": 4
+}

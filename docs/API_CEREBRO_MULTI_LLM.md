@@ -121,6 +121,15 @@ curl -H "Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN" \
   "https://estudiante-cerebro-aprendiz.onrender.com/api/brain/handoff.md?backend=C3&skill=football"
 ```
 
+Niveles, auto-preguntas y mutaciones arquitectónicas:
+
+```bash
+curl -H "Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN" \
+  "https://estudiante-cerebro-aprendiz.onrender.com/api/brain/evolution?backend=C3"
+```
+
+La guía completa está en `docs/EVOLUCION_Y_NIVELES.md`.
+
 ## Prompt de conexión para Grok, Gemini u otro agente
 
 ```text
@@ -147,8 +156,9 @@ primera lección real.
 
 ## Límites
 
-- El plan free de Render usa disco efímero: un redespliegue puede borrar
-  episodios y artefactos. Para continuidad durable hace falta un disco persistente.
+- El plan free de Render usa disco efímero: un reinicio o redespliegue puede
+  borrar episodios, mutaciones y artefactos. Para continuidad durable hace falta
+  un disco persistente o respaldo externo automático.
 - Las lecciones del agente se recuperan automáticamente porque están en el
   código; los episodios externos deben exportarse o respaldarse antes de un
   redespliegue.

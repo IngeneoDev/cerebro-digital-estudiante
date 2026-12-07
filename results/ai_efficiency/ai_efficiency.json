@@ -1,0 +1,224 @@
+{
+  "schema": "estudiante.ai_efficiency.v1",
+  "scope": "Toy CPU de recuperación asociativa; no compara LLM entrenados ni prueba superioridad universal. projection_parameters es una cuenta teórica de proyecciones, no parámetros entrenados.",
+  "seed": 7,
+  "rows": [
+    {
+      "algorithm": "dense_attention",
+      "sequence_length": 128,
+      "dimension": 32,
+      "mse": 0.0,
+      "latency_ms": 0.008377,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 16384,
+      "complexity": "O(T^2 d)"
+    },
+    {
+      "algorithm": "linear_attention",
+      "sequence_length": 128,
+      "dimension": 32,
+      "mse": 0.00019966494469735418,
+      "latency_ms": 0.03877,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 4096,
+      "complexity": "O(T d^2)"
+    },
+    {
+      "algorithm": "sparse_attention_k8",
+      "sequence_length": 128,
+      "dimension": 32,
+      "mse": 0.047927542434693896,
+      "latency_ms": 0.013222,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 1024,
+      "complexity": "O(T d + T k)"
+    },
+    {
+      "algorithm": "diagonal_ssm",
+      "sequence_length": 128,
+      "dimension": 32,
+      "mse": 0.037230089515699484,
+      "latency_ms": 0.269358,
+      "projection_parameters": 96,
+      "activation_memory_elements": 4128,
+      "complexity": "O(T d)"
+    },
+    {
+      "algorithm": "dense_attention",
+      "sequence_length": 256,
+      "dimension": 32,
+      "mse": 0.0,
+      "latency_ms": 0.009928,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 65536,
+      "complexity": "O(T^2 d)"
+    },
+    {
+      "algorithm": "linear_attention",
+      "sequence_length": 256,
+      "dimension": 32,
+      "mse": 6.963411896290575e-05,
+      "latency_ms": 0.049737,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 8192,
+      "complexity": "O(T d^2)"
+    },
+    {
+      "algorithm": "sparse_attention_k8",
+      "sequence_length": 256,
+      "dimension": 32,
+      "mse": 0.1085257060816254,
+      "latency_ms": 0.014399,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 2048,
+      "complexity": "O(T d + T k)"
+    },
+    {
+      "algorithm": "diagonal_ssm",
+      "sequence_length": 256,
+      "dimension": 32,
+      "mse": 0.032565868898625484,
+      "latency_ms": 0.507963,
+      "projection_parameters": 96,
+      "activation_memory_elements": 8224,
+      "complexity": "O(T d)"
+    },
+    {
+      "algorithm": "dense_attention",
+      "sequence_length": 512,
+      "dimension": 32,
+      "mse": 0.0,
+      "latency_ms": 0.013555,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 262144,
+      "complexity": "O(T^2 d)"
+    },
+    {
+      "algorithm": "linear_attention",
+      "sequence_length": 512,
+      "dimension": 32,
+      "mse": 3.9252972642083346e-05,
+      "latency_ms": 0.282626,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 16384,
+      "complexity": "O(T d^2)"
+    },
+    {
+      "algorithm": "sparse_attention_k8",
+      "sequence_length": 512,
+      "dimension": 32,
+      "mse": 0.12713862124058145,
+      "latency_ms": 0.016796,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 4096,
+      "complexity": "O(T d + T k)"
+    },
+    {
+      "algorithm": "diagonal_ssm",
+      "sequence_length": 512,
+      "dimension": 32,
+      "mse": 0.03460549004872092,
+      "latency_ms": 1.009255,
+      "projection_parameters": 96,
+      "activation_memory_elements": 16416,
+      "complexity": "O(T d)"
+    },
+    {
+      "algorithm": "dense_attention",
+      "sequence_length": 1024,
+      "dimension": 32,
+      "mse": 0.0,
+      "latency_ms": 0.019876,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 1048576,
+      "complexity": "O(T^2 d)"
+    },
+    {
+      "algorithm": "linear_attention",
+      "sequence_length": 1024,
+      "dimension": 32,
+      "mse": 2.139000130186813e-05,
+      "latency_ms": 0.559525,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 32768,
+      "complexity": "O(T d^2)"
+    },
+    {
+      "algorithm": "sparse_attention_k8",
+      "sequence_length": 1024,
+      "dimension": 32,
+      "mse": 0.1009797798951868,
+      "latency_ms": 0.019962,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 8192,
+      "complexity": "O(T d + T k)"
+    },
+    {
+      "algorithm": "diagonal_ssm",
+      "sequence_length": 1024,
+      "dimension": 32,
+      "mse": 0.02988008351084122,
+      "latency_ms": 1.956101,
+      "projection_parameters": 96,
+      "activation_memory_elements": 32800,
+      "complexity": "O(T d)"
+    },
+    {
+      "algorithm": "dense_attention",
+      "sequence_length": 2048,
+      "dimension": 32,
+      "mse": 0.0,
+      "latency_ms": 0.036357,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 4194304,
+      "complexity": "O(T^2 d)"
+    },
+    {
+      "algorithm": "linear_attention",
+      "sequence_length": 2048,
+      "dimension": 32,
+      "mse": 1.2119569305687477e-05,
+      "latency_ms": 1.123302,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 65536,
+      "complexity": "O(T d^2)"
+    },
+    {
+      "algorithm": "sparse_attention_k8",
+      "sequence_length": 2048,
+      "dimension": 32,
+      "mse": 0.14069381147560953,
+      "latency_ms": 0.025638,
+      "projection_parameters": 4096,
+      "activation_memory_elements": 16384,
+      "complexity": "O(T d + T k)"
+    },
+    {
+      "algorithm": "diagonal_ssm",
+      "sequence_length": 2048,
+      "dimension": 32,
+      "mse": 0.031758273428920875,
+      "latency_ms": 4.059182,
+      "projection_parameters": 96,
+      "activation_memory_elements": 65568,
+      "complexity": "O(T d)"
+    }
+  ],
+  "pareto_front": [
+    "dense_attention@128",
+    "linear_attention@128",
+    "sparse_attention_k8@128",
+    "dense_attention@256",
+    "linear_attention@256",
+    "sparse_attention_k8@256",
+    "dense_attention@512",
+    "linear_attention@512",
+    "sparse_attention_k8@512",
+    "dense_attention@1024",
+    "linear_attention@1024",
+    "sparse_attention_k8@1024",
+    "dense_attention@2048",
+    "linear_attention@2048",
+    "sparse_attention_k8@2048"
+  ]
+}

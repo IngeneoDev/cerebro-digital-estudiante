@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 import json
+import sys
 import time
 from collections import Counter
 from dataclasses import asdict, dataclass, field
@@ -49,7 +50,7 @@ def load_variants(task_id: str) -> list[dict[str, Any]]:
 
 def _artifact_candidates(raw: dict[str, Any], directory: Path) -> list[Path]:
     candidates: list[Path] = []
-    for key in ("output", "metadata", "evidence", "blend", "screenshot"):
+    for key in ("output", "detail_output", "metadata", "evidence", "blend", "screenshot"):
         value = raw.get(key)
         if not value:
             continue
@@ -133,6 +134,9 @@ def run_task(
     with bind_step_callback(step_callback):
         try:
             step("task", "running", f"Preparando {task_id} v{variant}", detail="Cargando implementación y verificador.")
+            project_root = str(task_root().parent)
+            if project_root not in sys.path:
+                sys.path.insert(0, project_root)
             task_module = importlib.import_module(f"tasks.{task_id}.task")
             verifier_module = importlib.import_module(f"tasks.{task_id}.verifier")
             classes = [

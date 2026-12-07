@@ -255,7 +255,7 @@
       </div>
       <div class="hero-note">
         <strong>Modo estudio, no magia.</strong><br>
-        El Maestro soy yo, el agente que edita Blender; la API de LLM queda para después. T13 abre páginas reales con Playwright y guarda evidencia. Los errores marcados como simulados sirven para enseñar transferencia; los reales salen del verificador del entorno.
+        El Maestro puede ser cualquier LLM o agente que se conecte y sincronice con el cerebro Estudiante. T13 abre páginas reales con Playwright y guarda evidencia. Los errores reales salen del verificador del entorno; las mutaciones arquitectónicas requieren benchmark.
       </div>
     </section>
 
@@ -288,7 +288,7 @@
       </div>
       <div class="controls">
         <label class="control">Tarea <select id="taskSelect"></select></label>
-        <label class="control">Variante <select id="variant"><option value="1">v1 · aprender</option><option value="2">v2 · transferir</option><option value="3">v3 · giro</option></select></label>
+        <label class="control">Variante <select id="variant"><option value="1">v1 · aprender</option><option value="2">v2 · transferir</option><option value="3">v3 · giro</option><option value="4">v4 · macroscópico</option></select></label>
         <span class="control">Plan del maestro</span>
         <div class="segmented" id="planMode"><button class="active" data-mode="safe">Seguro</button><button data-mode="risky">Arriesgado</button></div>
         <label class="control" style="display:flex;align-items:center;gap:8px;cursor:pointer"><span>Modo maestro</span><input type="checkbox" id="masterSwitch" style="width:18px;height:18px;accent-color:#4de2d2"><span id="masterSwitchLabel">OFF · Estudiante</span></label>
@@ -311,6 +311,16 @@
       <div class="sync-agents" id="connectedAgents"><span class="agent-chip">Este agente · Claude</span><span class="agent-chip">Cerebro compartido listo</span></div>
       <div class="sync-progress"><div id="syncProgress"></div></div>
       <div class="sync-steps" id="syncSteps"><div class="sync-empty">Ejecuta una tarea para ver aquí cada paso en tiempo real.</div></div>
+    </section>
+
+    <section class="panel" id="evolutionPanel" style="padding:18px;border-color:#3d5f7d;background:linear-gradient(120deg,#102238,#101925)">
+      <div class="panel-head"><h3>Niveles, auto-preguntas y evolución</h3><span class="badge" id="evolutionLevel">Nivel 1</span></div>
+      <p style="color:var(--muted);font-size:13px;margin:8px 0 14px">Cualquier Maestro puede ejecutar las tareas del nivel, conservar evidencia y enseñarlas por la API. El Estudiante propone preguntas y mutaciones; solo aplica cambios arquitectónicos con benchmark verificado.</p>
+      <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px">
+        <div style="padding:14px;border:1px solid #2c4965;border-radius:12px;background:#0c1a29"><div class="eyebrow">Tareas del nivel</div><div id="evolutionTasks" style="font-size:13px;margin-top:8px">Cargando curriculum…</div></div>
+        <div style="padding:14px;border:1px solid #2c4965;border-radius:12px;background:#0c1a29"><div class="eyebrow">El cerebro se pregunta</div><div id="evolutionQuestions" style="font-size:13px;margin-top:8px">Cargando preguntas…</div></div>
+        <div style="padding:14px;border:1px solid #2c4965;border-radius:12px;background:#0c1a29"><div class="eyebrow">Arquitectura C3</div><div id="evolutionArchitecture" style="font-size:13px;margin-top:8px">Cargando arquitectura…</div></div>
+      </div>
     </section>
 
     <details class="panel" style="padding:14px 18px;margin-bottom:16px">
@@ -357,13 +367,13 @@
             <div class="metric"><label>Consulta</label><strong id="rConsult" style="font-size:16px">—</strong><small>latencia C3</small></div>
           </div>
           <div class="checks" id="resultChecks"></div>
-          <p id="comparisonNote" style="font-size:12px;color:var(--muted);margin:12px 0 0">Tú ordenas y calificas. En este momento el Maestro soy yo, el agente que edita el modelo 3D y lo ejecuta en Blender; no es una fotografía retocada. La API de LLM queda para después. Estudiante y Maestro tienen renders y archivos .blend independientes; la comparación no verifica identidad facial.</p>
+          <p id="comparisonNote" style="font-size:12px;color:var(--muted);margin:12px 0 0">Tú ordenas y calificas. El Maestro puede ser este agente u otro LLM/agente conectado al cerebro compartido; no es una fotografía retocada. Estudiante y Maestro tienen renders y archivos .blend independientes; la comparación no verifica identidad facial.</p>
           <div id="researchDetails" hidden style="margin-top:14px;padding:12px;border:1px solid #28556b;border-radius:10px;background:#0b1b28">
             <div class="eyebrow">Evidencia de investigación</div>
             <div id="researchPages" style="margin-top:8px"></div>
             <p id="researchBrain" style="font-size:11px;color:var(--muted);margin:10px 0 0"></p>
           </div>
-          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" id="referenceLink" href="/static/references/cr7_reference.jpg" target="_blank">Ver foto real</a><a class="ghost" id="masterPng" href="#" download hidden>Abrir PNG Maestro</a><a class="ghost" id="masterBlend" href="#" download hidden>Descargar .blend Maestro</a><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download hidden>Abrir PNG Estudiante</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download hidden>Descargar .blend Estudiante</a><a class="ghost" id="researchEvidence" href="#" download hidden>Descargar evidencia JSON</a><a class="ghost" id="resultArtifact" href="#" download hidden>Descargar entregable Estudiante</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
+          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" id="referenceLink" href="/static/references/cr7_reference.jpg" target="_blank">Ver foto real</a><a class="ghost" id="masterPng" href="#" download hidden>Abrir PNG Maestro</a><a class="ghost" id="masterBlend" href="#" download hidden>Descargar .blend Maestro</a><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download hidden>Abrir PNG Estudiante</a><a class="ghost" id="resultDetail" href="#" download hidden>Abrir detalle Estudiante</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download hidden>Descargar .blend Estudiante</a><a class="ghost" id="researchEvidence" href="#" download hidden>Descargar evidencia JSON</a><a class="ghost" id="resultArtifact" href="#" download hidden>Descargar entregable Estudiante</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
         </div>
       </div>
     </section>
@@ -877,6 +887,8 @@
         $('resultImage').alt = event.task_id === 'T12' ? 'Resultado real del Estudiante: CR7 futbolístico estilizado' : 'Resultado real del Estudiante: Thor nórdico estilizado';
         $('resultPlaceholder').hidden = true;
         $('resultPng').href = avatar.image;
+        $('resultDetail').hidden = !avatar.detail_image;
+        if (avatar.detail_image) $('resultDetail').href = avatar.detail_image;
         $('resultBlend').href = avatar.blend;
         $('resultPng').hidden = false;
         $('resultBlend').hidden = false;
@@ -911,7 +923,7 @@
       $('rSize').textContent = metrics.size ? metrics.size.join(' × ') : '—';
       $('rConsult').textContent = `${Number(event.consult_ms).toFixed(2)} ms`;
       $('resultChecks').innerHTML = Object.entries(event.environment_checks || {}).map(([name, ok]) => `<span class="check ${ok ? '' : 'fail'}">${ok ? '✓' : '×'} ${name}</span>`).join('');
-      $('comparisonNote').textContent = isCr7 ? `Similitud de paleta con la foto: ${(Number(metrics.reference_palette_similarity || 0) * 100).toFixed(1)} %. El Estudiante aprende de los maestros que calificas con Like; esta métrica no verifica identidad facial.` : 'Esta tarea no usa la foto de referencia de CR7.';
+      $('comparisonNote').textContent = isCr7 ? `Similitud de paleta con la foto: ${(Number(metrics.reference_palette_similarity || 0) * 100).toFixed(1)} %. ${metrics.triangles ? `${Number(metrics.triangles).toLocaleString('es-EC')} triángulos · ${metrics.hair_strands} mechones · ${metrics.detail_parts} piezas de detalle. ` : ''}El Estudiante aprende de los maestros que calificas con Like; estas métricas no verifican identidad facial.` : 'Esta tarea no usa la foto de referencia de CR7.';
       $('livePillText').textContent = passed ? 'docente en vivo · resultado verificado' : 'docente en vivo · episodio registrado';
     }
 
@@ -1002,12 +1014,14 @@
       $('studentDislike').textContent = '👎 Dislike';
       $('resultImage').src = avatar.image;
       $('resultPng').href = avatar.image;
+      $('resultDetail').hidden = !avatar.detail_image;
+      if (avatar.detail_image) $('resultDetail').href = avatar.detail_image;
       $('resultBlend').href = avatar.blend;
       $('resultStatus').textContent = 'último PNG guardado';
       $('resultStatus').className = 'badge ok';
       $('resultMeta').textContent = 'Este es el último entregable real guardado por el Estudiante. La clase en vivo volverá a ejecutarlo y mostrará las verificaciones.';
       try {
-        const response = await fetch(`/artifacts/${state.backend}/${taskId}/${taskId}_v1/${stem}.json`);
+        const response = await fetch(avatar.metadata_url || `/artifacts/${state.backend}/${taskId}/${taskId}_v1/${stem}.json`);
         if (!response.ok) return;
         const metadata = await response.json();
         $('rObjects').textContent = metadata.object_count;
@@ -1038,12 +1052,29 @@
       $('eventTiming').textContent = `consulta ${event.consult_ms.toFixed(2)} ms`;
     }
 
+    async function loadEvolution() {
+      try {
+        const data = await api(`/api/brain/evolution?backend=${backend}`);
+        const level = data.curriculum.current_level;
+        const current = data.curriculum.levels.find(item => item.level === level) || data.curriculum.levels[data.curriculum.levels.length - 1];
+        $('evolutionLevel').textContent = `Nivel ${level} · ${current.title}`;
+        $('evolutionTasks').innerHTML = current.tasks.map(task => `<div style="margin:0 0 8px"><strong>${task.completed ? '✓' : '○'} ${escapeHtml(task.title)}</strong><div style="color:var(--muted);font-size:12px">${escapeHtml(task.verification)}</div></div>`).join('');
+        $('evolutionQuestions').innerHTML = data.questions.length ? data.questions.slice(0, 4).map(item => `<div style="margin:0 0 8px">${escapeHtml(item.question)}</div>`).join('') : '<span style="color:var(--muted)">Sin preguntas abiertas.</span>';
+        const proposals = (data.mutation_proposals || []).slice(0, 2).map(item => `<div style="margin-top:6px;color:var(--muted)">${escapeHtml(item.title)} <code>${escapeHtml(item.id)}</code></div>`).join('');
+        $('evolutionArchitecture').innerHTML = `<div><strong>${data.core.n_kc ?? '—'} KC</strong> · ${data.architecture.kc_added} añadidas por evolución</div><div style="color:var(--muted);margin-top:6px">Densidad: ${data.core.kc_per_pattern ?? '—'} KC/patrón</div><div style="color:var(--muted);margin-top:6px">Mutaciones aplicadas: ${data.architecture.applied_mutations.length}</div><div style="margin-top:10px">Candidatas:</div>${proposals}<div style="color:var(--muted);margin-top:8px">Requieren benchmark del servidor antes de aplicarse.</div><div style="color:var(--muted);margin-top:6px">${escapeHtml(data.architecture.disclaimer)}</div>`;
+      } catch (error) {
+        $('evolutionLevel').textContent = 'Evolución no disponible';
+        $('evolutionTasks').textContent = 'La API desplegada aún no expone /api/brain/evolution.';
+      }
+    }
+
     async function loadState() {
       try {
         const state = await api(`/api/state?backend=${backend}`);
         renderState(state);
         renderMasterStatus(state.master);
         await loadStoredArtifact(state);
+        await loadEvolution();
         return state;
       } catch (error) { toast(error.message); }
     }

@@ -6,8 +6,10 @@ import json
 import platform
 import shutil
 import subprocess
+import sys
 import threading
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -18,10 +20,17 @@ from estudiante.browser_research import normalize_urls, research_query, validate
 from estudiante.core_lite import LiteConfig, LiteCore
 from estudiante.cortical_hypothesis import observe as observe_cortical
 from estudiante.errors import OperationalError, classify_exception
+from estudiante.evolution import architecture_summary, curriculum_view, mutation_candidates, question_candidates, validate_mutation_evidence
 from estudiante.master_llm import MasterNotConfigured, execute_master, load_config, save_config
 from estudiante.memory import Episode
 from estudiante.protocol import ActionSignature
 from estudiante.tasks import run_task as run_environment_task
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from bench.c3_mutations import evidence_hash, run_benchmark as run_core_benchmark
 from bench.scenario import TaskSpec
 
 
@@ -341,11 +350,12 @@ class BrainService:
             ]
 
     @staticmethod
-    def _validate_run_args(backend: str, variant: int, plan_mode: str) -> None:
+    def _validate_run_args(backend: str, task_id: str, variant: int, plan_mode: str) -> None:
         if backend.upper() not in WEB_BACKENDS:
             raise ValueError("Backend no disponible")
-        if variant not in (1, 2, 3):
-            raise ValueError("La variante debe ser 1, 2 o 3")
+        allowed = (1, 2, 3, 4) if task_id == "T12" else (1, 2, 3)
+        if variant not in allowed:
+            raise ValueError(f"La variante debe ser una de {allowed}")
         if plan_mode not in ("safe", "risky"):
             raise ValueError("El plan debe ser safe o risky")
 
@@ -354,7 +364,7 @@ class BrainService:
         task_id = str(payload.get("task_id", "T01"))
         variant = int(payload.get("variant", 1))
         plan_mode = str(payload.get("plan_mode", "safe"))
-        self._validate_run_args(backend, variant, plan_mode)
+        self._validate_run_args(backend, task_id, variant, plan_mode)
         run_id = f"web-{time.time_ns()}"
         job = {
             "id": run_id,
@@ -413,7 +423,8 @@ class BrainService:
             raise ValueError("Escribe un prompt antes de enviarlo al maestro")
         if backend.upper() not in WEB_BACKENDS:
             raise ValueError("Backend no disponible")
-        if variant not in (1, 2, 3) or plan_mode not in ("safe", "risky"):
+        allowed = (1, 2, 3, 4) if task_id == "T12" else (1, 2, 3)
+        if variant not in allowed or plan_mode not in ("safe", "risky"):
             raise ValueError("Variante o plan no válido")
         item = {
             "id": f"master-{time.time_ns()}",
@@ -460,6 +471,19 @@ class BrainService:
         path.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in reversed(items)), encoding="utf-8")
         return selected
 
+    @staticmethod
+    def _apply_core_mutation(client: Estudiante, mutation: dict[str, Any]) -> None:
+        kind = mutation["kind"]
+        params = mutation["params"]
+        if kind == "neurogenesis":
+            client.backend.grow(int(params["new_kc"]), seed=int(params.get("seed", 73)))
+        elif kind == "sparsity":
+            client.backend.set_sparsity(int(params["kc_per_pattern"]))
+        elif kind == "cortical":
+            return
+        else:
+            raise ValueError(f"Mutación no soportada: {kind}")
+
     def get(self, backend: str) -> Estudiante:
         backend = backend.upper()
         if backend not in WEB_BACKENDS:
@@ -474,9 +498,18 @@ class BrainService:
             )
             if backend == "C3":
                 episodes = list(reversed(client.memory.list_episodes(limit=100_000)))
+                pending = [
+                    item for item in client.memory.list_mutations(backend)
+                    if item["status"] == "applied"
+                ]
+                pending.sort(key=lambda item: (int(item.get("after_episode_id") or 0), item.get("applied_at") or "", item["id"]))
                 for episode in episodes:
+                    while pending and int(pending[0].get("after_episode_id") or 0) < episode.id:
+                        self._apply_core_mutation(client, pending.pop(0))
                     if episode.verified:
                         client.backend.record(episode)
+                for mutation in pending:
+                    self._apply_core_mutation(client, mutation)
                 latest = client.memory.latest_neuromod()
                 if latest:
                     client.neuromod.da = latest["da"]
@@ -674,11 +707,13 @@ class BrainService:
         if client.backend.name == "C3":
             core = client.backend.core
             neutral = LiteCore(LiteConfig(seed=0))
+            comparable_kc = min(core.mbon_weights.shape[1], neutral.mbon_weights.shape[1])
+            changed = np.abs(core.mbon_weights[:, :comparable_kc] - neutral.mbon_weights[:, :comparable_kc]) > 1e-12
             result.update(
                 {
                     "active_kc": core.active_kc(episode.features).tolist(),
                     "current_risk": float(1.0 - core.valence(episode.features)),
-                    "changed_synapses": int((np.abs(core.mbon_weights - neutral.mbon_weights) > 1e-12).sum()),
+                    "changed_synapses": int(changed.sum()),
                     "total_synapses": int(core.mbon_weights.size),
                 }
             )
@@ -748,14 +783,152 @@ class BrainService:
                 "expertise": "GET /api/brain/expertise?skill=video",
                 "handoff": "GET /api/brain/handoff?backend=C3",
                 "handoff_markdown": "GET /api/brain/handoff.md?backend=C3",
+                "evolution": "GET /api/brain/evolution?backend=C3",
+                "evolve": "POST /api/brain/evolve",
             },
             "protocol": [
                 "1. Leer snapshot o expertise antes de actuar.",
                 "2. Consultar el riesgo antes de ejecutar una acción.",
                 "3. Enseñar el resultado verificado con agent, model y evidencia.",
                 "4. Usar external_id para evitar duplicados.",
+                "5. Consultar /api/brain/evolution y completar las tareas del nivel actual.",
+                "6. Proponer mutaciones, pero aplicarlas solo con benchmark verificado.",
             ],
         }
+
+    def _sync_questions(self, client: Estudiante, backend: str) -> list[dict[str, Any]]:
+        episodes = client.memory.list_episodes(limit=1000)
+        lessons = client.memory.list_lessons()
+        added = 0
+        for item in question_candidates(episodes, lessons):
+            added += int(client.memory.add_question(
+                question_id=item["id"], backend=backend, question=item["question"],
+                reason=item["reason"], priority=item["priority"], kind=item["kind"],
+                episode_id=item.get("episode_id"), curriculum_id=item.get("curriculum_id"),
+            ))
+        return client.memory.list_questions(backend, limit=50)
+
+    def brain_evolution(self, backend: str = "C3") -> dict[str, Any]:
+        backend = backend.upper()
+        with self._lock:
+            client = self.get(backend)
+            episodes = client.memory.list_episodes(limit=1000)
+            lessons = client.memory.list_lessons()
+            metrics = self._metrics(client)
+            questions = self._sync_questions(client, backend)
+            mutations = client.memory.list_mutations(backend)
+            core = client.backend.core.snapshot() if backend == "C3" else {}
+            proposals = mutation_candidates(core, metrics) if backend == "C3" else []
+            return {
+                "schema": "estudiante.brain.evolution.v1",
+                "backend": backend,
+                "curriculum": curriculum_view(episodes),
+                "questions": questions,
+                "architecture": architecture_summary(client.memory.get_architecture_state(backend), mutations),
+                "core": core,
+                "mutation_proposals": proposals,
+                "mutations": mutations,
+                "metrics": metrics,
+                "notice": "El Estudiante genera preguntas y propone mutaciones; solo aplica cambios con benchmark verificado. No afirma consciencia ni biología.",
+            }
+
+    def _evolution_mutation(self, client: Estudiante, backend: str, mutation_id: str) -> dict[str, Any]:
+        mutation = client.memory.get_mutation(backend, mutation_id)
+        if mutation is not None:
+            return mutation
+        candidate = next((item for item in mutation_candidates(client.backend.core.snapshot(), self._metrics(client)) if item["id"] == mutation_id), None)
+        if candidate is None:
+            raise ValueError("Mutación desconocida")
+        client.memory.add_mutation(
+            mutation_id=candidate["id"], backend=backend, kind=candidate["kind"],
+            title=candidate["title"], hypothesis=candidate["hypothesis"], params=candidate["params"],
+        )
+        return client.memory.get_mutation(backend, mutation_id)
+
+    def brain_evolve(self, payload: dict[str, Any]) -> dict[str, Any]:
+        backend = str(payload.get("backend", "C3")).upper()
+        action = str(payload.get("action", "reflect"))
+        with self._lock:
+            client = self.get(backend)
+            if action == "reflect":
+                return self.brain_evolution(backend)
+            if action == "resolve_question":
+                question_id = str(payload.get("question_id", ""))
+                if not question_id or not client.memory.resolve_question(backend, question_id):
+                    raise ValueError("Pregunta inexistente o ya resuelta")
+                return self.brain_evolution(backend)
+            if action == "propose":
+                mutation_id = str(payload.get("mutation_id", "")).strip()
+                kind = str(payload.get("kind", "")).strip()
+                title = str(payload.get("title", "")).strip()
+                hypothesis = str(payload.get("hypothesis", "")).strip()
+                params = payload.get("params", {})
+                if not mutation_id or kind not in {"neurogenesis", "sparsity"} or not title or not hypothesis or not isinstance(params, dict):
+                    raise ValueError("Propuesta incompleta o tipo de mutación no válido")
+                added = client.memory.add_mutation(
+                    mutation_id=mutation_id, backend=backend, kind=kind, title=title,
+                    hypothesis=hypothesis, params=params,
+                )
+                return {"added": added, "evolution": self.brain_evolution(backend)}
+            if action not in {"benchmark", "apply_mutation"}:
+                raise ValueError("Acción evolutiva desconocida")
+            if backend != "C3":
+                raise ValueError("Las mutaciones del núcleo solo están disponibles en C3")
+            mutation_id = str(payload.get("mutation_id", "")).strip()
+            mutation = self._evolution_mutation(client, backend, mutation_id)
+            if mutation["status"] == "applied":
+                return {"added": False, "mutation": mutation, "evolution": self.brain_evolution(backend)}
+            episodes = client.memory.list_episodes(limit=1)
+            after_episode_id = int(episodes[0].id) if episodes else 0
+            if action == "benchmark":
+                evidence = run_core_benchmark(client.backend.core, mutation, episode_id=after_episode_id)
+                client.memory.add_architecture_benchmark(backend=backend, mutation_id=mutation_id, evidence=evidence)
+                return {"added": True, "benchmark": evidence, "mutation": mutation, "evolution": self.brain_evolution(backend)}
+            evidence = payload.get("evidence", {})
+            if not payload.get("verified") or not isinstance(evidence, dict):
+                raise ValueError("La mutación requiere verified=true y el hash de un benchmark ejecutado por el servidor")
+            sha256 = str(evidence.get("benchmark_sha256", ""))
+            stored = client.memory.get_architecture_benchmark(backend, sha256)
+            if stored is None:
+                raise ValueError("Benchmark no encontrado: ejecuta action=benchmark y conserva su benchmark_sha256")
+            if evidence_hash(stored) != sha256 or stored.get("mutation_id") != mutation_id or stored.get("mutation_params") != mutation["params"]:
+                raise ValueError("El benchmark no corresponde a esta mutación o fue modificado")
+            if int(stored.get("episode_id", -1)) != after_episode_id:
+                raise ValueError("Benchmark obsoleto: hubo episodios posteriores; ejecuta action=benchmark otra vez")
+            valid, reasons = validate_mutation_evidence(stored)
+            if not valid:
+                raise ValueError("Benchmark rechazado: " + ", ".join(reasons))
+            evidence = stored
+            mutation["after_episode_id"] = after_episode_id
+            self._apply_core_mutation(client, mutation)
+            client.memory.update_mutation(
+                backend, mutation_id, status="applied", evidence=evidence,
+                applied_at=datetime.now(timezone.utc).isoformat(),
+            )
+            row = client.memory.get_mutation(backend, mutation_id)
+            client.memory.connection.execute(
+                "UPDATE architecture_mutations SET after_episode_id = ? WHERE id = ? AND backend = ?",
+                (after_episode_id, mutation_id, backend),
+            )
+            client.memory.connection.commit()
+            current = client.memory.get_architecture_state(backend) or {"version": 1, "kc_added": 0, "kc_per_pattern": 8, "profile": {}}
+            added_kc = int(mutation["params"].get("new_kc", 0)) if mutation["kind"] == "neurogenesis" else 0
+            sparsity = int(mutation["params"].get("kc_per_pattern", current["kc_per_pattern"])) if mutation["kind"] == "sparsity" else int(current["kc_per_pattern"])
+            profile = dict(current.get("profile", {}))
+            profile[mutation_id] = mutation["params"]
+            client.memory.set_architecture_state(
+                backend, version=int(current.get("version", 1)) + 1,
+                kc_added=int(current.get("kc_added", 0)) + added_kc,
+                kc_per_pattern=sparsity, profile=profile,
+            )
+            run_id = f"evolution-{time.time_ns()}"
+            self._record_step(
+                run_id=run_id, backend=backend, task_id="ARCHITECTURE", stage="evolution",
+                status="ok", title="Mutación arquitectónica aplicada",
+                detail=f"{mutation_id} · benchmark verificado · núcleo {client.backend.core.snapshot()['n_kc']} KC.",
+                source="evolución C3", metadata={"mutation": row, "core": client.backend.core.snapshot()},
+            )
+            return {"added": True, "mutation": row, "evolution": self.brain_evolution(backend)}
 
     def _workspace_artifacts(self, backend: str, limit: int = 100) -> list[dict[str, Any]]:
         root = self.workspace_dir / backend.upper()
@@ -1079,6 +1252,8 @@ class BrainService:
                 "core": core_snapshot,
                 "metrics": self._metrics(client),
                 "cortical": observe_cortical(reversed(client.memory.list_episodes(limit=100_000))),
+                "curriculum": curriculum_view(client.memory.list_episodes(limit=1000)),
+                "architecture": architecture_summary(client.memory.get_architecture_state(backend.upper()), client.memory.list_mutations(backend.upper())),
                 "thor": self._avatar_status(backend.upper(), "T11", "thor"),
                 "cr7": self._avatar_status(backend.upper(), "T12", "cr7"),
                 "research": self._research_status(backend.upper()),
@@ -1094,16 +1269,23 @@ class BrainService:
         return self._avatar_status(backend, "T11", "thor")
 
     def _avatar_status(self, backend: str, task_id: str, stem: str) -> dict[str, Any]:
-        base = self.workspace_dir / backend / task_id / f"{task_id}_v1"
-        image = base / f"{stem}.png"
-        blend = base / f"{stem}.blend"
         is_cr7 = task_id == "T12"
+        candidates = (4, 3, 2, 1) if is_cr7 else (1,)
+        base = next((self.workspace_dir / backend / task_id / f"{task_id}_v{variant}" for variant in candidates if (self.workspace_dir / backend / task_id / f"{task_id}_v{variant}" / f"{stem}.png").is_file() and (self.workspace_dir / backend / task_id / f"{task_id}_v{variant}" / f"{stem}.blend").is_file()), self.workspace_dir / backend / task_id / f"{task_id}_v1")
+        variant = int(base.name.rsplit("_v", 1)[-1])
+        image = base / f"{stem}.png"
+        detail_image = base / f"{stem}_detail.png"
+        blend = base / f"{stem}.blend"
         metadata_path = base / f"{stem}.json"
         metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.is_file() else {}
+        relative = f"{backend}/{task_id}/{base.name}"
         return {
             "available": image.is_file() and blend.is_file(),
-            "image": f"/artifacts/{backend}/{task_id}/{task_id}_v1/{stem}.png?t={int(image.stat().st_mtime)}" if image.is_file() else None,
-            "blend": f"/artifacts/{backend}/{task_id}/{task_id}_v1/{stem}.blend" if blend.is_file() else None,
+            "variant": variant,
+            "image": f"/artifacts/{relative}/{stem}.png?t={int(image.stat().st_mtime)}" if image.is_file() else None,
+            "detail_image": f"/artifacts/{relative}/{stem}_detail.png?t={int(detail_image.stat().st_mtime)}" if detail_image.is_file() else None,
+            "blend": f"/artifacts/{relative}/{stem}.blend" if blend.is_file() else None,
+            "metadata_url": f"/artifacts/{relative}/{stem}.json" if metadata_path.is_file() else None,
             "designation": "CR7 · avatar futbolistico estilizado" if is_cr7 else "Thor nordico estilizado · avatar original de ficcion",
             "disclaimer": "Avatar procedural inspirado en un personaje publico; no es un escaneo biometrico ni una reproduccion fotografica." if is_cr7 else "No es una persona real ni una copia de un activo existente. Modelo computacional hipotetico; sin validacion biologica.",
             "reference": "/static/references/cr7_reference.jpg" if is_cr7 else None,
@@ -1152,7 +1334,11 @@ class BrainService:
         elif task_id in ("T11", "T12"):
             spec = TaskSpec(**(THOR_TASK if task_id == "T11" else CR7_TASK))
             params = {**spec.risky_params, "detail": "high" if plan_mode == "safe" else "low", "variant": variant}
-            action = ActionSignature(spec.tool, spec.op, params, spec.context_tags + (f"v{variant}",))
+            tags = spec.context_tags + (f"v{variant}",)
+            if task_id == "T12" and variant == 4:
+                params.update({"detail": "macroscopic", "curriculum_id": "L1-3D-MACRO", "anatomy": "adult", "identity_claim": False})
+                tags += ("macroscopic", "3d_modeling", "curriculum")
+            action = ActionSignature(spec.tool, spec.op, params, tags)
         else:
             if spec is None:
                 raise ValueError("Tarea desconocida")
@@ -1167,8 +1353,7 @@ class BrainService:
         return spec, action
 
     def preview(self, *, backend: str, task_id: str, variant: int = 1, plan_mode: str = "safe", instruction: str = "", urls: list[str] | None = None) -> dict[str, Any]:
-        if variant not in (1, 2, 3):
-            raise ValueError("La variante debe ser 1, 2 o 3")
+        self._validate_run_args(backend, task_id, variant, plan_mode)
         if plan_mode not in ("safe", "risky"):
             raise ValueError("El plan debe ser safe o risky")
         with self._lock:
@@ -1246,7 +1431,7 @@ class BrainService:
         run_id: str | None = None,
     ) -> dict[str, Any]:
         backend = backend.upper()
-        self._validate_run_args(backend, variant, plan_mode)
+        self._validate_run_args(backend, task_id, variant, plan_mode)
         if task_id not in {f"T{index:02d}" for index in range(1, 14)}:
             raise ValueError("Tarea desconocida")
         run_id = run_id or f"web-{time.time_ns()}"

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -150,6 +150,40 @@ class LiteCore:
         self.mbon_weights[np.ix_(target_mbon, active)] = np.clip(target_weights, 0.01, 1.5)
         return self.valence(pattern)
 
+    def grow(self, new_kc: int, *, seed: int | None = None) -> dict[str, int]:
+        """Añade KC reales al núcleo conservando dispersión y pesos iniciales.
+
+        La neurogénesis es una mutación de ingeniería, no una afirmación
+        biológica. Las nuevas filas reciben conectividad PN dispersa y las
+        columnas KC→MBON parten de ``w0``. El cambio es reproducible por semilla.
+        """
+
+        if int(new_kc) != new_kc or new_kc < 1 or new_kc > 4096:
+            raise ValueError("new_kc debe ser un entero entre 1 y 4096")
+        new_kc = int(new_kc)
+        old_kc = self.config.n_kc
+        rng = np.random.default_rng(self.config.seed + 1009 + old_kc if seed is None else seed)
+        new_pn_to_kc = np.zeros((new_kc, self.config.n_pn), dtype=np.float32)
+        for row in range(new_kc):
+            indices = rng.choice(self.config.n_pn, size=self.config.pn_per_kc, replace=False)
+            new_pn_to_kc[row, indices] = rng.uniform(0.5, 1.5, size=self.config.pn_per_kc)
+        new_bias = rng.normal(0.0, 0.05, size=new_kc).astype(np.float32)
+        new_mbon = np.full((self.config.n_mbon, new_kc), self.config.w0, dtype=np.float64)
+        self.pn_to_kc = np.vstack([self.pn_to_kc, new_pn_to_kc])
+        self.kc_bias = np.concatenate([self.kc_bias, new_bias])
+        self.mbon_weights = np.hstack([self.mbon_weights, new_mbon])
+        self.kc_trace = np.concatenate([self.kc_trace, np.zeros(new_kc, dtype=np.float64)])
+        self.config = replace(self.config, n_kc=old_kc + new_kc)
+        return {"old_kc": old_kc, "new_kc": new_kc, "total_kc": self.config.n_kc}
+
+    def set_sparsity(self, kc_per_pattern: int) -> None:
+        """Modifica la dispersidad del código KC dentro de límites seguros."""
+
+        if int(kc_per_pattern) != kc_per_pattern or not 1 <= kc_per_pattern <= self.config.n_kc:
+            raise ValueError("kc_per_pattern debe ser un entero válido")
+        self.config = replace(self.config, kc_per_pattern=int(kc_per_pattern))
+        self._baseline_raw = self.config.w0 * self.config.kc_per_pattern
+
     def decay(self, dt_ms: float) -> None:
         """Recuperación lenta hacia ``w0`` y decaimiento de DAN."""
 
@@ -170,6 +204,11 @@ class LiteCore:
             "n_kc": self.config.n_kc,
             "n_mbon": self.config.n_mbon,
             "n_dan": self.config.n_dan,
+            "kc_per_pattern": self.config.kc_per_pattern,
+            "pn_per_kc": self.config.pn_per_kc,
+            "eta": self.config.eta,
+            "parameters": int(self.pn_to_kc.size + self.mbon_weights.size + self.kc_bias.size),
+            "state_bytes": int(self.pn_to_kc.nbytes + self.mbon_weights.nbytes + self.kc_bias.nbytes + self.kc_trace.nbytes + self.dan_level.nbytes),
             "mean_weight": float(self.mbon_weights.mean()),
             "min_weight": float(self.mbon_weights.min()),
             "max_weight": float(self.mbon_weights.max()),

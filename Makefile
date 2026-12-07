@@ -1,5 +1,5 @@
 PYTHON ?= .venv/bin/python
-export PYTHONPATH := src
+export PYTHONPATH := .:src
 
 .PHONY: check env bench f1 f2 f3 f5 f6 web browser-install install clean
 

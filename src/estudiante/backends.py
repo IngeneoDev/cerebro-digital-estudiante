@@ -129,6 +129,12 @@ class LiteBackend(BaseBackend):
         else:
             self.core.decay(100.0)
 
+    def grow(self, new_kc: int, *, seed: int | None = None) -> dict[str, int]:
+        return self.core.grow(new_kc, seed=seed)
+
+    def set_sparsity(self, kc_per_pattern: int) -> None:
+        self.core.set_sparsity(kc_per_pattern)
+
 
 class SpikingBackend(BaseBackend):
     name = "C4"
