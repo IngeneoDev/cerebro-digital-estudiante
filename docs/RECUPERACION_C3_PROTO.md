@@ -43,3 +43,11 @@ Se añadió `postgres_c3.py` y se probó en un PostgreSQL local real: capturar C
 El conjunto completo ejecutado localmente: **83 pruebas aprobadas**; los avisos de Brian2 sobre objetos sin incluir en red fueron advertencias, no fallos. Se registró en Estudiante el episodio #35 `C3-PG-CHECKPOINT-LOCAL-ROUNDTRIP-001`, como hipótesis/no verificado; su evidencia se refiere al ensayo local, no a producción. El respaldo remoto inicial de 34 registros no lo incluye; se guardó una copia separada del registro #35 en `estudante_staging.experiment_events`. No es un snapshot transaccional ni backup completo de la base.
 
 **Pendiente:** proporcionar al proceso de producción un canal seguro de captura y al futuro proceso credenciales privadas de PostgreSQL, con un plan de continuidad. El servicio desplegado aún no incorpora este código; desplegar ahora destruiría el estado efímero del proceso actual. No es posible afirmar que se haya capturado sus pesos exactos.
+
+## Evidencia nueva (2026-12-07): el despliegue volvió a borrar la memoria
+
+Al publicar el commit `a64876b` (CR7 v7.2), Render reinició el servicio y el cerebro volvió a 0 episodios. Se restauraron a mano los 35 registros del archivo `results/c3_expertise_after_roundtrip.json` (reenviados como no verificados, con `external_id` `CR7-RESTORE-C3-001..035`) y se volvió a enseñar el experimento v7.2. Estado posterior comprobado por API: **36 episodios, 36 lecciones, 36 contribuciones**, con `CR7-V7.2-ANATOMY-ITER1-001` presente.
+
+Este incidente es la demostración práctica del riesgo ya documentado: mientras la API use SQLite efímero, cualquier despliegue o spin-down elimina lo aprendido. La restauración fue manual, no transaccional y no incluye pesos neuronales originales; el núcleo se reconstruyó (2000 KC base). No es persistencia online.
+
+Acciones pendientes inalteradas: integrar el almacén PostgreSQL en la API, configurar la credencial en Render, probar reinicio real con datos y solo entonces declarar persistencia.
