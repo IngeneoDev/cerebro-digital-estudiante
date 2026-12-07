@@ -1,0 +1,27 @@
+{
+  "version": "7.2",
+  "iteration": 3,
+  "source_sha256": "57d6ed7e3746be59c7a17638fd51307ecc032c019a86e9065b30fca1c8c979c4",
+  "removed_objects_count": 70,
+  "head_vertices": 58466,
+  "head_faces": 58688,
+  "head_non_manifold_edges": 0,
+  "head_boundary_edges": 0,
+  "width_over_height": 0.673,
+  "eye_z_over_head": 0.53,
+  "iris_raycast_first_hit": {
+    "-1": "Iris_-1",
+    "1": "Iris_1"
+  },
+  "iris_visible": true,
+  "eye_vertex_counts": {
+    "Ojo_-1": 2498,
+    "Iris_-1": 203,
+    "Pupila_-1": 203,
+    "Ojo_1": 2498,
+    "Iris_1": 203,
+    "Pupila_1": 203
+  },
+  "identity_verified": false,
+  "photorealism_verified": false
+}
