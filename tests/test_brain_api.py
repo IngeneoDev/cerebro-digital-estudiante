@@ -69,6 +69,10 @@ def test_brain_api_routes_and_optional_token(tmp_path, monkeypatch):
     assert capabilities.status_code == 200
     assert capabilities.get_json()["shared"] is True
     assert capabilities.get_json()["auth_required"] is False
+    initial_state = client.get("/api/state?backend=C3").get_json()
+    assert initial_state["agent_master"]["available"] is True
+    assert "sandbox" in initial_state["agent_master"]["origin"]
+    assert initial_state["agent_master"]["verification"]["passed"] is True
 
     taught = client.post("/api/brain/teach", json=TEACHING)
     assert taught.status_code == 200

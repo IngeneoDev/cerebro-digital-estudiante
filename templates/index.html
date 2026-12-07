@@ -346,7 +346,7 @@
             </figure>
             <figure id="teacherFigure" style="margin:0;background:#e5e7eb;position:relative;min-height:380px">
               <img id="teacherImage" alt="Render de la edición Blender del agente maestro" hidden style="width:100%;height:380px;object-fit:contain;display:block;background:#e5e7eb">
-              <div id="masterPlaceholder" style="position:absolute;inset:0;background:#e5e7eb;padding:24px;text-align:center;color:#334155;display:grid;place-content:center"><div style="font-size:32px;margin-bottom:10px">🧠</div><strong>Maestro sin ejecutar</strong><p>Activa el switch y pulsa <b>Ejecutar Maestro</b>.</p></div>
+              <div id="masterPlaceholder" style="position:absolute;inset:0;background:#e5e7eb;padding:24px;text-align:center;color:#334155;display:grid;place-content:center"><div style="font-size:32px;margin-bottom:10px">🧠</div><strong>Maestro sin ejecutar en este servidor</strong><p>Si existe un render verificado en el sandbox, aparecerá aquí automáticamente. Para generar otro, activa el switch y pulsa <b>Ejecutar Maestro</b>.</p></div>
               <figcaption style="padding:7px 9px;font-size:11px;color:#334155;background:#e5e7eb"><span id="masterCaption">02 · Maestro · edición Blender del agente</span><div style="display:flex;gap:6px;margin-top:6px"><button id="masterLike" class="ghost" disabled style="padding:4px 8px">👍 Like</button><button id="masterDislike" class="ghost" disabled style="padding:4px 8px">👎 Dislike</button></div></figcaption>
             </figure>
             <figure style="margin:0;background:#050a11;position:relative;min-height:380px">
@@ -373,7 +373,7 @@
             <div id="researchPages" style="margin-top:8px"></div>
             <p id="researchBrain" style="font-size:11px;color:var(--muted);margin:10px 0 0"></p>
           </div>
-          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" id="referenceLink" href="/static/references/cr7_reference.jpg" target="_blank">Ver foto real</a><a class="ghost" id="masterPng" href="#" download hidden>Abrir PNG Maestro</a><a class="ghost" id="masterBlend" href="#" download hidden>Descargar .blend Maestro</a><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download hidden>Abrir PNG Estudiante</a><a class="ghost" id="resultDetail" href="#" download hidden>Abrir detalle Estudiante</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download hidden>Descargar .blend Estudiante</a><a class="ghost" id="researchEvidence" href="#" download hidden>Descargar evidencia JSON</a><a class="ghost" id="resultArtifact" href="#" download hidden>Descargar entregable Estudiante</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
+          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" id="referenceLink" href="/static/references/cr7_reference.jpg" target="_blank">Ver foto real</a><a class="ghost" id="masterPng" href="#" download hidden>Abrir PNG Maestro</a><a class="ghost" id="masterDetail" href="#" download hidden>Abrir detalle Maestro</a><a class="ghost" id="masterBlend" href="#" download hidden>Descargar .blend Maestro</a><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download hidden>Abrir PNG Estudiante</a><a class="ghost" id="resultDetail" href="#" download hidden>Abrir detalle Estudiante</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download hidden>Descargar .blend Estudiante</a><a class="ghost" id="researchEvidence" href="#" download hidden>Descargar evidencia JSON</a><a class="ghost" id="resultArtifact" href="#" download hidden>Descargar entregable Estudiante</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
         </div>
       </div>
     </section>
@@ -681,9 +681,11 @@
       $('teacherImage').src = master.image;
       $('teacherImage').hidden = false;
       $('masterPlaceholder').hidden = true;
-      $('masterCaption').textContent = '02 · Maestro · mi edición Blender';
+      $('masterCaption').textContent = master.caption || '02 · Maestro · mi edición Blender';
       $('masterPng').href = master.image;
       $('masterPng').hidden = false;
+      $('masterDetail').hidden = !master.detail_image;
+      if (master.detail_image) $('masterDetail').href = master.detail_image;
       $('masterBlend').href = master.blend;
       $('masterBlend').hidden = false;
     }

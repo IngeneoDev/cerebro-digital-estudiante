@@ -690,14 +690,42 @@ class BrainService:
         blend = base_dir / "cr7.blend"
         metadata_path = base_dir / "cr7.json"
         metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.is_file() else {}
+        if image.is_file() and blend.is_file():
+            return {
+                "id": "agente-maestro-blender",
+                "available": True,
+                "image": f"/artifacts/MASTER/{task_id}/{task_id}_v1/cr7.png?t={int(image.stat().st_mtime)}",
+                "blend": f"/artifacts/MASTER/{task_id}/{task_id}_v1/cr7.blend",
+                "metadata": metadata,
+                "origin": "Edición procedural del agente maestro, ejecutada en Blender headless; no es la foto original.",
+                "verification": {"passed": bool(metadata), "checks": {}, "metrics": {"objects": metadata.get("object_count"), "materials": len({material for row in metadata.get("rows", []) for material in row.get("materials", [])})}},
+            }
+        manifest_path = PROJECT_ROOT / "static" / "verified" / "cr7_v4" / "manifest.json"
+        if task_id == "T12" and manifest_path.is_file():
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            base_url = "/static/verified/cr7_v4"
+            return {
+                "id": manifest["id"],
+                "available": True,
+                "image": f"{base_url}/{manifest['image']}",
+                "detail_image": f"{base_url}/{manifest['detail_image']}",
+                "blend": f"{base_url}/{manifest['blend']}",
+                "metadata_url": f"{base_url}/{manifest['metadata']}",
+                "metadata": json.loads((manifest_path.parent / manifest["metadata"]).read_text(encoding="utf-8")),
+                "origin": manifest["origin"],
+                "caption": manifest["caption"],
+                "verification": manifest["verification"],
+                "identity_verified": False,
+                "sha256": manifest["sha256"],
+            }
         return {
             "id": "agente-maestro-blender",
-            "available": image.is_file() and blend.is_file(),
-            "image": f"/artifacts/MASTER/{task_id}/{task_id}_v1/cr7.png?t={int(image.stat().st_mtime)}" if image.is_file() else None,
-            "blend": f"/artifacts/MASTER/{task_id}/{task_id}_v1/cr7.blend" if blend.is_file() else None,
-            "metadata": metadata,
+            "available": False,
+            "image": None,
+            "blend": None,
+            "metadata": {},
             "origin": "Edición procedural del agente maestro, ejecutada en Blender headless; no es la foto original.",
-            "verification": {"passed": bool(metadata), "checks": {}, "metrics": {"objects": metadata.get("object_count"), "materials": len({material for row in metadata.get("rows", []) for material in row.get("materials", [])})}},
+            "verification": {"passed": False, "checks": {}, "metrics": {"objects": None, "materials": 0}},
         }
 
     def _research_brain(self, client: Estudiante, episode_id: int) -> dict[str, Any]:

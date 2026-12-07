@@ -1,0 +1,59 @@
+{
+  "schema": "estudiante.verified_master_artifact.v1",
+  "id": "agente-maestro-blender-verificado",
+  "image": "cr7.png",
+  "detail_image": "cr7_detail.png",
+  "blend": "cr7.blend",
+  "metadata": "cr7.json",
+  "caption": "02 · Maestro · render verificado en sandbox",
+  "origin": "Render CR7 v4 ejecutado y verificado en el sandbox con Blender headless. No se ejecutó en Render free; allí dos intentos agotaron 240 s. No es la foto original.",
+  "verification": {
+    "passed": true,
+    "checks": {
+      "object_count": true,
+      "required_parts": true,
+      "materials": true,
+      "material_count": true,
+      "camera": true,
+      "lights": true,
+      "png_dimensions": true,
+      "non_empty": true,
+      "blend_exists": true,
+      "reference_present": true,
+      "identity_not_claimed": true,
+      "triangle_budget": true,
+      "hair_strands": true,
+      "detail_parts": true,
+      "adult_proportion": true,
+      "detail_render": true
+    },
+    "metrics": {
+      "objects": 193,
+      "size": [
+        900,
+        1000
+      ],
+      "materials": 24,
+      "reference_palette_similarity": 0.8843137212097645,
+      "reference_red_coverage": 0.2144775390625,
+      "rendered_red_coverage": 0.02508544921875,
+      "reference_green_coverage": 0.0712890625,
+      "rendered_green_coverage": 0.02276611328125,
+      "identity_verified": false,
+      "triangles": 125967,
+      "hair_strands": 21,
+      "detail_parts": 47,
+      "detail_render_size": [
+        900,
+        900
+      ]
+    }
+  },
+  "identity_verified": false,
+  "sha256": {
+    "cr7.png": "a42baa049c4a3e7aff7cb70a636750705fbcb2adac4922b3776ab9e062100325",
+    "cr7_detail.png": "65ff41274d8dece546bc39d55a9aa64aa561a07e7ce438492895da2678c86837",
+    "cr7.blend": "71123886c29c8663901ae27cde92aaf6e9f8525a7fbf437350f83cebb144e805",
+    "cr7.json": "d4229ff037ce8e96fe73c0e28cd56bd62b6894ab538f5dbbc1d10ab17760b5c0"
+  }
+}
