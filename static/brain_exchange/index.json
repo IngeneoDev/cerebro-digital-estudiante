@@ -1,160 +1,213 @@
 {
-  "schema": "estudiante.brain_exchange.v1",
-  "description": "Intercambio público de evidencias para cualquier LLM. Los artefactos no verificados no son conocimiento experto.",
-  "items": [
+ "schema": "estudiante.brain_exchange.v1",
+ "description": "Intercambio público de evidencias para cualquier LLM. Los artefactos no verificados no son conocimiento experto.",
+ "items": [
+  {
+   "id": "cr7-v7-1-audit",
+   "title": "Auditoría CR7 v7.1",
+   "verified": false,
+   "files": [
     {
-      "id": "cr7-v7-1-audit",
-      "title": "Auditoría CR7 v7.1",
-      "verified": false,
-      "files": [
-        {
-          "name": "01_front.png",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/01_front.png",
-          "bytes": 1774206,
-          "sha256": "b727f5d716ecc81ca9b5973c83439f34a551696c22c1da1c6000cd59ef598531",
-          "kind": "png"
-        },
-        {
-          "name": "02_back.png",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/02_back.png",
-          "bytes": 1732624,
-          "sha256": "afa24e62b71b57dae939c980adfb5e2bd9e4ffca59dadf959d2abb68f2a3ba69",
-          "kind": "png"
-        },
-        {
-          "name": "03_left.png",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/03_left.png",
-          "bytes": 1664859,
-          "sha256": "07633682b03c5662bb9c6eb5f675416cea382f885ec696ef590c3f3610e242b6",
-          "kind": "png"
-        },
-        {
-          "name": "04_right.png",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/04_right.png",
-          "bytes": 1594316,
-          "sha256": "0e737edeed85cace6a04edc5a80d7038b9d2b2346c2d7c2e57746b80a5e4578f",
-          "kind": "png"
-        },
-        {
-          "name": "05_three_quarter.png",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/05_three_quarter.png",
-          "bytes": 1869808,
-          "sha256": "e0b94a114d7595a935f1d25a2f88ce30d34db999fdaba177f18bac592f28ddeb",
-          "kind": "png"
-        },
-        {
-          "name": "06_face_front.png",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/06_face_front.png",
-          "bytes": 2252174,
-          "sha256": "df18308620228ab49f0b4161fc5686f6014ed98e1931f7cd67de6748836d805a",
-          "kind": "png"
-        },
-        {
-          "name": "07_face_three_quarter.png",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/07_face_three_quarter.png",
-          "bytes": 2072825,
-          "sha256": "98bdd2235393b390fc46bde79b00457dfd8c67a9daaaaafac7a2a9af16bb2f3e",
-          "kind": "png"
-        },
-        {
-          "name": "CR7_v7_1_audit_results.zip",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/CR7_v7_1_audit_results.zip",
-          "bytes": 12970529,
-          "sha256": "e56f1c2c64437c0c80991fec22794b407dad0ebb966bcd96c4dfa3083380c809",
-          "kind": "zip"
-        },
-        {
-          "name": "audit_report.json",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/audit_report.json",
-          "bytes": 747,
-          "sha256": "a46a0685f12219cea10d955191a86ffbe4740f8e9b6199ebf9c3b0f4f3567d30",
-          "kind": "json"
-        },
-        {
-          "name": "comparacion_inventarios.md",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/comparacion_inventarios.md",
-          "bytes": 1909,
-          "sha256": "adddacc17fa4751a1e53636daece5672d234c3efcfc879e8ab49819bb53b7697",
-          "kind": "md"
-        },
-        {
-          "name": "head_evaluation.md",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/head_evaluation.md",
-          "bytes": 2777,
-          "sha256": "0515384c93cbcd41dcd03f34f11d5264760fab24b866d678efc3927a451b1bb0",
-          "kind": "md"
-        },
-        {
-          "name": "inventory.json",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/inventory.json",
-          "bytes": 68825,
-          "sha256": "675d553aaf9f01d291c7ca9640c23d5afafa8b111ec5e17c24595bd54dfeaefe",
-          "kind": "json"
-        },
-        {
-          "name": "inventory_previous_v7.json",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/inventory_previous_v7.json",
-          "bytes": 96581,
-          "sha256": "6bbc89f60053bfcf761c71a19311358432d9d374cafdf274f7e068181cf97a88",
-          "kind": "json"
-        },
-        {
-          "name": "normalized_comparison.json",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/normalized_comparison.json",
-          "bytes": 32464,
-          "sha256": "62d9744475d61f144b65421267bea7924787e04ba33aa7270feac138a04769a0",
-          "kind": "json"
-        },
-        {
-          "name": "summary.txt",
-          "url": "/static/brain_exchange/cr7-v7-1-audit/summary.txt",
-          "bytes": 303,
-          "sha256": "e5176d86a867156cf367a98300e63dfd124685e45525338d5610fcc927f7bbef",
-          "kind": "txt"
-        }
-      ]
+     "name": "01_front.png",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/01_front.png",
+     "bytes": 1774206,
+     "sha256": "b727f5d716ecc81ca9b5973c83439f34a551696c22c1da1c6000cd59ef598531",
+     "kind": "png"
     },
     {
-      "id": "cr7-v7-2-anatomy",
-      "title": "CR7 v7.2 anatomia facial - iteracion 2 (no aprobada)",
-      "verified": false,
-      "files": [
-        {
-          "name": "AB_v71_vs_v72.png",
-          "url": "/static/brain_exchange/cr7-v7-2-anatomy/AB_v71_vs_v72.png",
-          "bytes": 838060,
-          "sha256": "4351b7c163186f74cba22aa968fd829d03595acdca5c0551c840d32030d94912",
-          "kind": "png"
-        },
-        {
-          "name": "EVALUACION_CR7_V7_2.md",
-          "url": "/static/brain_exchange/cr7-v7-2-anatomy/EVALUACION_CR7_V7_2.md",
-          "bytes": 3996,
-          "sha256": "6b02c84ef9afbaa187a8e82ccc864de3b863bfb943e2b818490b0c355fc7ff6a",
-          "kind": "md"
-        },
-        {
-          "name": "v72_front.png",
-          "url": "/static/brain_exchange/cr7-v7-2-anatomy/v72_front.png",
-          "bytes": 999958,
-          "sha256": "967bbeabf97588fa301af95c41df4f7d574766fd052252b6005c109ff6520abd",
-          "kind": "png"
-        },
-        {
-          "name": "v72_profile.png",
-          "url": "/static/brain_exchange/cr7-v7-2-anatomy/v72_profile.png",
-          "bytes": 912062,
-          "sha256": "41991f0629f47d9ebb0e85757cff24ce6684cfbefeaf38dd0a6226b2ccb76341",
-          "kind": "png"
-        },
-        {
-          "name": "v72_three_quarter.png",
-          "url": "/static/brain_exchange/cr7-v7-2-anatomy/v72_three_quarter.png",
-          "bytes": 943680,
-          "sha256": "6e745bcb4dbefce392c1a14b84271bd76aeef8c2fd767962b2a6a65e013bcbea",
-          "kind": "png"
-        }
-      ]
+     "name": "02_back.png",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/02_back.png",
+     "bytes": 1732624,
+     "sha256": "afa24e62b71b57dae939c980adfb5e2bd9e4ffca59dadf959d2abb68f2a3ba69",
+     "kind": "png"
+    },
+    {
+     "name": "03_left.png",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/03_left.png",
+     "bytes": 1664859,
+     "sha256": "07633682b03c5662bb9c6eb5f675416cea382f885ec696ef590c3f3610e242b6",
+     "kind": "png"
+    },
+    {
+     "name": "04_right.png",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/04_right.png",
+     "bytes": 1594316,
+     "sha256": "0e737edeed85cace6a04edc5a80d7038b9d2b2346c2d7c2e57746b80a5e4578f",
+     "kind": "png"
+    },
+    {
+     "name": "05_three_quarter.png",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/05_three_quarter.png",
+     "bytes": 1869808,
+     "sha256": "e0b94a114d7595a935f1d25a2f88ce30d34db999fdaba177f18bac592f28ddeb",
+     "kind": "png"
+    },
+    {
+     "name": "06_face_front.png",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/06_face_front.png",
+     "bytes": 2252174,
+     "sha256": "df18308620228ab49f0b4161fc5686f6014ed98e1931f7cd67de6748836d805a",
+     "kind": "png"
+    },
+    {
+     "name": "07_face_three_quarter.png",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/07_face_three_quarter.png",
+     "bytes": 2072825,
+     "sha256": "98bdd2235393b390fc46bde79b00457dfd8c67a9daaaaafac7a2a9af16bb2f3e",
+     "kind": "png"
+    },
+    {
+     "name": "CR7_v7_1_audit_results.zip",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/CR7_v7_1_audit_results.zip",
+     "bytes": 12970529,
+     "sha256": "e56f1c2c64437c0c80991fec22794b407dad0ebb966bcd96c4dfa3083380c809",
+     "kind": "zip"
+    },
+    {
+     "name": "audit_report.json",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/audit_report.json",
+     "bytes": 747,
+     "sha256": "a46a0685f12219cea10d955191a86ffbe4740f8e9b6199ebf9c3b0f4f3567d30",
+     "kind": "json"
+    },
+    {
+     "name": "comparacion_inventarios.md",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/comparacion_inventarios.md",
+     "bytes": 1909,
+     "sha256": "adddacc17fa4751a1e53636daece5672d234c3efcfc879e8ab49819bb53b7697",
+     "kind": "md"
+    },
+    {
+     "name": "head_evaluation.md",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/head_evaluation.md",
+     "bytes": 2777,
+     "sha256": "0515384c93cbcd41dcd03f34f11d5264760fab24b866d678efc3927a451b1bb0",
+     "kind": "md"
+    },
+    {
+     "name": "inventory.json",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/inventory.json",
+     "bytes": 68825,
+     "sha256": "675d553aaf9f01d291c7ca9640c23d5afafa8b111ec5e17c24595bd54dfeaefe",
+     "kind": "json"
+    },
+    {
+     "name": "inventory_previous_v7.json",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/inventory_previous_v7.json",
+     "bytes": 96581,
+     "sha256": "6bbc89f60053bfcf761c71a19311358432d9d374cafdf274f7e068181cf97a88",
+     "kind": "json"
+    },
+    {
+     "name": "normalized_comparison.json",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/normalized_comparison.json",
+     "bytes": 32464,
+     "sha256": "62d9744475d61f144b65421267bea7924787e04ba33aa7270feac138a04769a0",
+     "kind": "json"
+    },
+    {
+     "name": "summary.txt",
+     "url": "/static/brain_exchange/cr7-v7-1-audit/summary.txt",
+     "bytes": 303,
+     "sha256": "e5176d86a867156cf367a98300e63dfd124685e45525338d5610fcc927f7bbef",
+     "kind": "txt"
     }
-  ]
+   ]
+  },
+  {
+   "id": "cr7-v7-2-anatomy",
+   "title": "CR7 v7.2 anatomia facial - iteracion 2 (no aprobada)",
+   "verified": false,
+   "files": [
+    {
+     "name": "AB_v71_vs_v72.png",
+     "url": "/static/brain_exchange/cr7-v7-2-anatomy/AB_v71_vs_v72.png",
+     "bytes": 838060,
+     "sha256": "4351b7c163186f74cba22aa968fd829d03595acdca5c0551c840d32030d94912",
+     "kind": "png"
+    },
+    {
+     "name": "EVALUACION_CR7_V7_2.md",
+     "url": "/static/brain_exchange/cr7-v7-2-anatomy/EVALUACION_CR7_V7_2.md",
+     "bytes": 3996,
+     "sha256": "6b02c84ef9afbaa187a8e82ccc864de3b863bfb943e2b818490b0c355fc7ff6a",
+     "kind": "md"
+    },
+    {
+     "name": "v72_front.png",
+     "url": "/static/brain_exchange/cr7-v7-2-anatomy/v72_front.png",
+     "bytes": 999958,
+     "sha256": "967bbeabf97588fa301af95c41df4f7d574766fd052252b6005c109ff6520abd",
+     "kind": "png"
+    },
+    {
+     "name": "v72_profile.png",
+     "url": "/static/brain_exchange/cr7-v7-2-anatomy/v72_profile.png",
+     "bytes": 912062,
+     "sha256": "41991f0629f47d9ebb0e85757cff24ce6684cfbefeaf38dd0a6226b2ccb76341",
+     "kind": "png"
+    },
+    {
+     "name": "v72_three_quarter.png",
+     "url": "/static/brain_exchange/cr7-v7-2-anatomy/v72_three_quarter.png",
+     "bytes": 943680,
+     "sha256": "6e745bcb4dbefce392c1a14b84271bd76aeef8c2fd767962b2a6a65e013bcbea",
+     "kind": "png"
+    }
+   ]
+  },
+  {
+   "id": "image-to-sculpt-method",
+   "title": "Método de escultura desde una imagen (lección ejecutada)",
+   "verified": false,
+   "description": "Pipeline gokayfem/image-to-sculpt ejecutado de punta a punta sin FAL_KEY: recorte alpha, vistas propias 45-315 grados, hull visual, forms/surface/detail/polish, smooth, check. Resultado: IoU 0.920 en forms, cae a 0.779 con detail/polish (generan nube de aletas), sube a 0.928 tras apertura morfologica r=10/1000 que retira 176 piezas. Dos OOM corregidos: from_occupancy sembraba el campo con gaussiana -> banda = rejilla entera (~600MB), y resample construia np.meshgrid completo. Metodo y causas en la leccion escrita.",
+   "files": [
+    {
+     "name": "comparativa_check_antes_despues.png",
+     "url": "/static/brain_exchange/image-to-sculpt-method/comparativa_check_antes_despues.png",
+     "bytes": 795615,
+     "sha256": "fafdd40b8b4d93152918d446cb96d3c1a18646cacc83ac68169b6c57b8033cf2",
+     "kind": "png"
+    },
+    {
+     "name": "turntable_3views.png",
+     "url": "/static/brain_exchange/image-to-sculpt-method/turntable_3views.png",
+     "bytes": 626059,
+     "sha256": "716662b13a7b25f297cf305a248f45a7eedaf9d27a817e30d7c71389005d35c8",
+     "kind": "png"
+    },
+    {
+     "name": "final_step.png",
+     "url": "/static/brain_exchange/image-to-sculpt-method/final_step.png",
+     "bytes": 597669,
+     "sha256": "de08a8c48a5273634d0ada9beacf21d8abfc297f035c72cb5191a5a357adc8fe",
+     "kind": "png"
+    },
+    {
+     "name": "check_sheet.png",
+     "url": "/static/brain_exchange/image-to-sculpt-method/check_sheet.png",
+     "bytes": 314303,
+     "sha256": "29fc63e148d786ab0897d2405388a3988c0712aa47ae3cad401953eb810f6706",
+     "kind": "png"
+    }
+   ],
+   "metrics": {
+    "iou_forms": 0.92,
+    "iou_after_detail_polish": 0.779,
+    "iou_after_smooth": 0.928,
+    "pieces_dropped": 176,
+    "vertices_final": 30737,
+    "config": {
+     "res": 120,
+     "hull_res": 40,
+     "carve_vox": 0.025
+    }
+   },
+   "limits": [
+    "normales sin datos (sin FAL_KEY): detail/polish solo usaron siluetas",
+    "sin ffmpeg: no hay mp4 ni hero.png",
+    "una escultura sintetica, no una cabeza real: mide el metodo, no la calidad facial"
+   ]
+  }
+ ]
 }
