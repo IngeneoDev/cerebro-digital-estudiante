@@ -101,3 +101,15 @@ def test_retention_prunes_old_checkpoints(tmp_path, monkeypatch):
     assert n == 2, n
     with psycopg.connect(DSN) as conn:
         assert prune_checkpoints(conn, keep=10) == 0
+
+
+def test_teach_without_dsn_is_unaffected_when_psycopg_missing(tmp_path, monkeypatch):
+    """Regresion: sin DSN, la ensenanza no debe importar psycopg ni fallar 500."""
+    import sys
+    monkeypatch.setenv("ESTUDIANTE_WEB_ROOT", str(tmp_path / "z"))
+    monkeypatch.delenv("ESTUDIANTE_PG_DSN", raising=False)
+    monkeypatch.setitem(sys.modules, "psycopg", None)   # simula ausencia del modulo
+    from estudiante.web_service import BrainService
+    svc = BrainService(str(tmp_path / "z"))
+    out = _teach(svc, "AB-NO-PSYCOPG-1")
+    assert out["added"] is True and "backup" not in out

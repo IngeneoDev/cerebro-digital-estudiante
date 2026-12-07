@@ -1167,10 +1167,12 @@ class BrainService:
             "state": self.state(backend),
         }
         # El respaldo ocurre fuera de los candados para no bloquear lecturas.
+        # Sin DSN configurado no se importa nada ni cambia el comportamiento.
+        import os as _os
         backup = None
-        if backend == "C3":
-            from estudiante.persistence.auto_backup import backup_after_teach
+        if backend == "C3" and _os.environ.get("ESTUDIANTE_PG_DSN", "").strip():
             try:
+                from estudiante.persistence.auto_backup import backup_after_teach
                 backup = backup_after_teach(self)
             except Exception as exc:  # se informa, no se oculta
                 backup = {"error": f"{type(exc).__name__}: {exc}"}
