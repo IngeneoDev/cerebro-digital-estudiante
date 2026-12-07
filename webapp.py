@@ -52,6 +52,26 @@ def enable_cross_agent_access(response):
     return response
 
 
+@app.route("/mcp", methods=["GET", "POST", "OPTIONS"])
+def mcp_bridge():
+    from estudiante.mcp_bridge import dispatch
+    if request.method == "GET":
+        return Response("Estudiante MCP Streamable HTTP. Usa POST con JSON-RPC 2.0.", mimetype="text/plain")
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict) or payload.get("jsonrpc") != "2.0":
+        return jsonify({"jsonrpc": "2.0", "error": {"code": -32600, "message": "Request inválido"}}), 400
+    request_id = payload.get("id")
+    if request_id is None:
+        return ("", 202)
+    try:
+        result = dispatch(service, str(payload.get("method", "")), payload.get("params") or {})
+        return jsonify({"jsonrpc": "2.0", "id": request_id, "result": result})
+    except ValueError as error:
+        return jsonify({"jsonrpc": "2.0", "id": request_id, "error": {"code": -32602, "message": str(error)}}), 400
+    except Exception as error:
+        return jsonify({"jsonrpc": "2.0", "id": request_id, "error": {"code": -32603, "message": f"{type(error).__name__}: {error}"}}), 500
+
+
 @app.get("/agents")
 def agents_guide():
     return render_template("agents.html")

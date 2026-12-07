@@ -183,3 +183,18 @@ curl --resolve estudiante-cerebro-aprendiz.onrender.com:443:216.24.57.18 \
 La IP es orientativa y puede cambiar. Sin terminal, el agente debe pedir al
 usuario que abra `/agents`, `/api/brain/capabilities` y el handoff en el navegador
 y pegue o adjunte el contenido. No se debe inventar una lectura remota.
+
+## Conector MCP y ejecutor Blender local
+
+El servidor expone MCP Streamable HTTP en `/mcp` con herramientas
+`brain_capabilities`, `brain_snapshot`, `brain_handoff`, `brain_consult` y
+`brain_teach`. Un cliente compatible puede añadir esa URL como conector remoto.
+La disponibilidad de conectores personalizados depende del plan y producto del
+cliente; la API HTTP sigue siendo la vía universal.
+
+Para ejecutar Blender, `mcp_blender_local.py` y el paquete
+`static/agents/estudiante-blender-agent.zip` proporcionan un servidor MCP stdio
+para clientes de escritorio. Requiere Blender en PATH y `pip install "mcp<2"`.
+Incluye `cr7_v6/cr7.blend` y el generador canónico. `render_cr7_v6` ejecuta ese
+generador, no código arbitrario. El conector remoto comparte memoria, pero no
+ejecuta Blender dentro de la sesión web de Claude.
