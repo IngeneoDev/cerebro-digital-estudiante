@@ -1,10 +1,10 @@
 # CR7 v7.2 — Anatomía facial. Resultado de la iteración 1
 
-Fecha: 2026-12-07. Estado: **experimento no verificado**. No es un Digital Human terminado; no hay identidad ni fotorrealismo comprobados.
+Fecha: 2026-12-07. Iteración 2 (cabello por guías, orejas sólidas, surco nasolabial). Estado: **experimento no verificado**. No es un Digital Human terminado; no hay identidad ni fotorrealismo comprobados.
 
 ## Qué se conservó
 
-`CR7_v7_1.blend` no se tocó. SHA256 verificado `57d6ed7e3746be59c7a17638fd51307ecc032c019a86e9065b30fca1c8c979c4`. v7.2 se copia independiente: `results/cr7_v7_2/CR7_v7_2.blend`, SHA256 `1e4746fa775678db1351d2b5106cdd290b42af9d8c27a5cd92b382a2f5ed595c`.
+`CR7_v7_1.blend` no se tocó. SHA256 verificado `57d6ed7e3746be59c7a17638fd51307ecc032c019a86e9065b30fca1c8c979c4`. v7.2 se copia independiente: `results/cr7_v7_2/CR7_v7_2.blend`, SHA256 de la iteración 2 `3bdae01d4c64f52fe7bdd47c4abe8bf8d92943057e4b5dc2e4cdd1233f04a1fb` (iteración 1: `1e4746fa…`).
 
 ## Montaje A/B
 
@@ -25,13 +25,13 @@ Mismo encuadre y luces para ambas versiones: tres luces de área neutras (key/fi
 | Proporción del cráneo | cráneo alargado, mentón puntiagudo | más ancho y con ángulo mandibular | **mejor** |
 | Ojos/órbitas | ojos saltones sobre la piel, párpado ausente | ojos alojados y con apertura | **mejor** |
 | Cuello | cordones triangular flotando sobre el torso | cuello y trapecio unidos | **mejor** |
-| Orejas | elipse aplastada | relieve en el borde, aún débil | empate técnico |
-| Cabello/línea frontal | mechones en peine, casco | casco con mechones, aún artificial | **peor en naturalidad** |
-| Nariz | dorso pegado a la cara | pirámide más marcada, punta aún cónica | leve mejor |
+| Orejas | elipse aplastada | lámina sólida con concha, hélice y conducto | **mejor** |
+| Cabello/línea frontal | mechones en peine, casco | 1.100 guías reales sobre cuero oscuro, sin casco; línea aún regular | **mejor**, todavía artificial |
+| Nariz | dorso pegado a la cara | pirámide y ala, surco nasolabial iniciado | leve mejor |
 | Boca | labios dibujados | labios con volumen, aún finos y rígidos | leve mejor |
 | Iluminación/ruido | sobreexpuesta y con ruido | sin ruido visible, contraste controlado | **mejor** |
 
-Conclusión: v7.2 corrige defectos graves de construcción (proporción, cuello, órbita, oclusión de ojos) y mejora la presentación. **No supera todavía la prueba de mejora visible en todos los puntos pedidos**: el cabello sigue pareciendo un casco, la nariz no tiene la transición nasolabial natural y el conjunto sigue siendo caricaturesco. No se debe presentar como aprobado facial ni avanzar a manos.
+Conclusión de la iteración 2: se elimina el casco (1.100 guías con grosor real), la oreja deja de ser una elipse (lámina con concha y conducto) y la proporción sube a 0,72 ancho/alto. Persisten: la línea frontal demasiado regular, el tercio inferior de la cara largo, ojos pequeños y ausencia de poros/textura real. **Sigue sin superar la prueba de mejora visible en todos los puntos**: es una base anatómica más honesta, no un Digital Human. No avanzar a manos.
 
 ## Defectos encontrados durante el proceso (registro de aprendizaje)
 
@@ -42,10 +42,10 @@ Conclusión: v7.2 corrige defectos graves de construcción (proporción, cuello,
 
 Estos defectos confirman la regla: que el script termine no prueba que la geometría sea correcta.
 
-## Próximos pasos concretos
+## Próximos pasos concretos (iteración 3)
 
-1. Modelar cabello por guías sobre la superficie (no casco más mechones) o renunciar a él en esta etapa y evaluar la cabeza calva para aislar la anatomía.
-2. Suavizar la transición nariz-mejilla y añadir surco nasolabial real, ala y fosas con volumen.
-3. Oreja con hélix, antihelix, trago y concha tallados; actualmente es una elipse con relieve.
-4. Boca: músculo orbicular, bermellón diferenciado y filtro.
+1. Acortar el tercio inferior (mentón 4–6 mm más arriba) para corregir la cara alargada.
+2. Aumentar el globo ocular y reducir la distancia intercantal; añadir fondo de saco y carúncula.
+3. Añadir textura de piel por mapas (poros, rojeces) en lugar de solo color plano.
+4. Perfilar la línea frontal con mechones individuales más largos y zonas de transición.
 5. Solo después de aprobar el A/B facial, pasar a manos.

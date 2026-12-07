@@ -116,14 +116,14 @@
     },
     {
       "id": "cr7-v7-2-anatomy",
-      "title": "CR7 v7.2 anatomia facial - iteracion 1 (no aprobada)",
+      "title": "CR7 v7.2 anatomia facial - iteracion 2 (no aprobada)",
       "verified": false,
       "files": [
         {
           "name": "AB_v71_vs_v72.png",
           "url": "/static/brain_exchange/cr7-v7-2-anatomy/AB_v71_vs_v72.png",
-          "bytes": 829759,
-          "sha256": "b9d2e04a85ecef73dc7cf9250da674cb02e8c0118d52899a79d29ec7b88db082",
+          "bytes": 838060,
+          "sha256": "4351b7c163186f74cba22aa968fd829d03595acdca5c0551c840d32030d94912",
           "kind": "png"
         },
         {
@@ -136,22 +136,22 @@
         {
           "name": "v72_front.png",
           "url": "/static/brain_exchange/cr7-v7-2-anatomy/v72_front.png",
-          "bytes": 970745,
-          "sha256": "0e8cb5c51b5208773b8f9cade14d7697079c9b8650b322e607d56fde374cf5b5",
+          "bytes": 999958,
+          "sha256": "967bbeabf97588fa301af95c41df4f7d574766fd052252b6005c109ff6520abd",
           "kind": "png"
         },
         {
           "name": "v72_profile.png",
           "url": "/static/brain_exchange/cr7-v7-2-anatomy/v72_profile.png",
-          "bytes": 913257,
-          "sha256": "e2e2a60a4d5165613c7f75b0d6afcc8bb3024feca17a47cdb8a0e33e32bc3b45",
+          "bytes": 912062,
+          "sha256": "41991f0629f47d9ebb0e85757cff24ce6684cfbefeaf38dd0a6226b2ccb76341",
           "kind": "png"
         },
         {
           "name": "v72_three_quarter.png",
           "url": "/static/brain_exchange/cr7-v7-2-anatomy/v72_three_quarter.png",
-          "bytes": 935543,
-          "sha256": "ae52ff641f2d4766100e489a12cd6d428e6c2b41fcc7a81d631dfbbe5111d536",
+          "bytes": 943680,
+          "sha256": "6e745bcb4dbefce392c1a14b84271bd76aeef8c2fd767962b2a6a65e013bcbea",
           "kind": "png"
         }
       ]

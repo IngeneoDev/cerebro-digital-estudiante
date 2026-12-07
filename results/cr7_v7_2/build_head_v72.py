@@ -74,12 +74,12 @@ m_lid = newmat('Parpado borde v72', (0.30, 0.185, 0.145), .55)
 
 # ------------------------------------------------------------------ craneo
 CTRL = np.array([
- [2.652, .055, .048, .052], [2.661, .069, .056, .062], [2.676, .082, .062, .075],
- [2.700, .098, .072, .090], [2.725, .110, .080, .102], [2.750, .122, .088, .111],
- [2.775, .134, .093, .118], [2.800, .149, .099, .124], [2.825, .156, .102, .129],
- [2.850, .162, .104, .133], [2.872, .166, .106, .136], [2.892, .169, .107, .138],
- [2.912, .170, .107, .140], [2.932, .171, .107, .141], [2.952, .171, .106, .142],
- [2.976, .170, .104, .142], [3.000, .167, .101, .140], [3.024, .162, .097, .137],
+ [2.652, .055, .048, .052], [2.661, 0.074, .056, .062], [2.676, 0.088, .062, .075],
+ [2.700, 0.105, .072, .090], [2.725, 0.118, .080, .102], [2.750, 0.131, .088, .111],
+ [2.775, 0.143, .093, .118], [2.800, 0.159, .099, .124], [2.825, 0.167, .102, .129],
+ [2.850, 0.173, .104, .133], [2.872, 0.178, .106, .136], [2.892, 0.181, .107, .138],
+ [2.912, 0.182, .107, .140], [2.932, 0.183, .107, .141], [2.952, 0.183, .106, .142],
+ [2.976, 0.182, .104, .142], [3.000, 0.179, .101, .140], [3.024, .162, .097, .137],
  [3.048, .155, .092, .132], [3.072, .145, .086, .126], [3.096, .131, .078, .116],
  [3.118, .113, .068, .103], [3.136, .090, .058, .086], [3.150, .058, .044, .066],
  [3.160, .022, .020, .032]])
@@ -130,6 +130,9 @@ def feature(x, z):
                + gauss(ax, z, .0365, 2.801, .0095, .0105)) # alas
     f -= 0.0085*(gauss(ax, z, .0240, 2.7875, .0055, .0046)) # fosas
     f -= 0.0035*(gauss(ax, z, .0085, 2.7815, .0032, .0062)) # columela
+    # surco nasolabial: depresion oblicua desde el ala al angulo de la boca
+    nls = np.exp(-(((ax-0.0365)/0.0068)**2+((z-2.7920)/0.0180)**2))
+    f -= 0.0030*nls
     # pomulos y hueco submalar
     f += 0.0115*gauss(ax, z, .0920, 2.872, .0240, .0165)
     f += 0.0062*gauss(ax, z, .122, 2.856, .0140, .020)
@@ -370,114 +373,142 @@ def lip_surface():
 
 lip_surface()
 
-# ------------------------------------------------------------------ orejas y conducto auditivo
-for s in (-1, 1):
-    hx, fy, by = prof(2.860)
-    x0 = s*(hx-0.014)
-    cy, cz = 0.004, 2.860
-    hz, hy = 0.050, 0.018
-    SEG_E, RING_E = 72, 9
-    vv2, ff2 = [], []
-    for ir in range(RING_E+1):
-        f = ir/RING_E
-        for ia in range(SEG_E):
-            ang = 2*math.pi*ia/SEG_E
-            yy = cy+hy*(1-0.40*f)*math.sin(ang)
-            zz = cz+hz*(1-0.36*f)*math.cos(ang)
-            # refuerzo del borde: el hélix se levanta 5 mm por fuera
-            rr = 1.0+0.10*(1-f)**2
-            depth = 0.0035+0.009*(1-f)*(0.55+0.45*abs(math.sin(ang)))
-            vv2.append((x0-s*(depth-rr*0.002), cy+hy*rr*math.sin(ang)*0.2+yy-cy, zz))
-    for ir in range(RING_E):
-        for ia in range(SEG_E):
-            j = (ia+1) % SEG_E
-            ff2.append((ir*SEG_E+ia, ir*SEG_E+j, (ir+1)*SEG_E+j, (ir+1)*SEG_E+ia))
-    vv2.append((x0-s*0.012, cy, cz)); ci = len(vv2)-1
-    for ia in range(SEG_E):
-        j = (ia+1) % SEG_E
-        ff2.append((RING_E*SEG_E+ia, RING_E*SEG_E+j, ci))
-    mm = bpy.data.meshes.new(f'Ear_{s}Mesh'); mm.from_pydata(vv2, [], ff2); mm.update()
-    bm4 = bmesh.new(); bm4.from_mesh(mm); bmesh.ops.recalc_face_normals(bm4, faces=list(bm4.faces)); bm4.to_mesh(mm); bm4.free()
-    ear = obj_new(f'Oreja_{s}', mm, skin)
-    so = ear.modifiers.new('solid', 'SOLIDIFY'); so.thickness = 0.0028; so.offset = 0
-    # hélix
-    pts = [(x0+s*0.0012, cy+0.0235*math.sin(math.radians(-150+300*k/15)), cz+0.054*math.cos(math.radians(-150+300*k/15))) for k in range(16)]
-    cu = bpy.data.curves.new(f'Helix_{s}', 'CURVE'); cu.dimensions = '3D'
-    cu.bevel_depth = 0.0034; cu.bevel_resolution = 3
-    sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(pts)-1)
-    for bp, co in zip(sp.bezier_points, pts):
-        bp.co = co; bp.handle_left_type = bp.handle_right_type = 'AUTO'
-    o = bpy.data.objects.new(f'Helix_{s}', cu); col.objects.link(o); o.data.materials.append(skin)
-    # lóbulo
-    lob = [(x0+s*0.0008, cy+0.008*math.sin(math.radians(-60+120*k/6)), cz-0.050+0.010*math.cos(math.radians(-60+120*k/6))) for k in range(7)]
-    culo = bpy.data.curves.new(f'Lobulo_{s}', 'CURVE'); culo.dimensions = '3D'
-    culo.bevel_depth = 0.0045; culo.bevel_resolution = 3
-    sp3 = culo.splines.new('BEZIER'); sp3.bezier_points.add(len(lob)-1)
-    for bp, co in zip(sp3.bezier_points, lob):
-        bp.co = co; bp.handle_left_type = bp.handle_right_type = 'AUTO'
-    o3 = bpy.data.objects.new(f'Lobulo_{s}', culo); col.objects.link(o3); o3.data.materials.append(skin)
-    # conducto auditivo: disco oscuro hundido
-    bpy.ops.mesh.primitive_circle_add(vertices=32, radius=0.0085, fill_type='NGON', location=(x0-s*0.004, cy+0.002, cz-0.004), rotation=(0, math.radians(90), 0))
-    hobj = bpy.context.object; hobj.name = f'Conducto_{s}'
+# ------------------------------------------------------------------ orejas (malla solida)
+# La oreja se modela como una lamina curva pegada al craneo, con helice, concha
+# hundida, trago y lobulo. Es malla, no curvas sueltas.
+for side in (-1, 1):
+    hx, FD, BD = prof(2.860)
+    xe = side*(hx+0.011)          # pabellón sobresaliendo del cráneo
+    cy, cz = 0.002, 2.860
+    NU, NV = 40, 28               # anillo x profundidad
+    # silueta de la oreja (u: -1..1 de arriba a abajo) -> semiancho
+    def ear_halfwidth(u):
+        # u=1 arriba (helice), u=-1 lobulo
+        base = 0.026 * math.sqrt(max(0.0, 1-u*u))
+        # lobulo mas estrecho y redondeado
+        if u < -0.55: base *= (1-0.55*((-u-0.55)/0.45))
+        return base
+    vv, ff = [], []
+    for iv in range(NV+1):
+        v = -1+2*iv/NV
+        w = ear_halfwidth(v)
+        for iu in range(NU):
+            ang = math.pi*(-1+2*iu/(NU-1))
+            # coordenada a lo largo de la oreja (vertical) y hacia fuera
+            z = cz + 0.056*v
+            # profundidad: borde exterior sobresale, concha hunde
+            radial = math.cos(ang)
+            # helice: reborde levantado en el borde exterior (|v| alto)
+            rim = 0.0045*math.exp(-((abs(v)-0.82)/0.18)**2)
+            # concha: cuenco hundido en el centro
+            bowl = 0.0075*math.exp(-(v/0.42)**2)*(1-abs(radial))**1.5
+            yy = cy + w*math.sin(ang)
+            # trago: pequeno monticulo delante-abajo
+            tragus = 0.0035*math.exp(-((v+0.35)/0.18)**2)*math.exp(-((yy-(cy+0.014))/0.008)**2)
+            out = 0.0025 + 0.0050*abs(v)**1.2 + rim - bowl + tragus
+            xx = xe - side*out    # borde exterior delante, centro hundido (cóncavo)
+            vv.append((xx, yy, z))
+    # caras: rejilla en (v, ang)
+    for iv in range(NV):
+        for iu in range(NU-1):
+            a = iv*NU+iu
+            ff.append((a, a+1, a+NU+1, a+NU))
+    m = bpy.data.meshes.new(f'EarV72Mesh{side}'); m.from_pydata(vv, [], ff); m.update()
+    bm4 = bmesh.new(); bm4.from_mesh(m)
+    bmesh.ops.remove_doubles(bm4, verts=bm4.verts, dist=1e-5)
+    bmesh.ops.recalc_face_normals(bm4, faces=list(bm4.faces)); bm4.to_mesh(m); bm4.free()
+    ear = obj_new(f'Oreja_{side}', m, skin)
+    so = ear.modifiers.new('solid', 'SOLIDIFY'); so.thickness = 0.0035; so.offset = 0
+    # conducto auditivo
+    bpy.ops.mesh.primitive_circle_add(vertices=24, radius=0.0075, fill_type='NGON',
+        location=(xe+side*0.0015, cy+0.001, cz-0.006), rotation=(0, math.radians(90*side), 0))
+    hobj = bpy.context.object; hobj.name = f'Conducto_{side}'
     for c2 in list(hobj.users_collection): c2.objects.unlink(hobj)
     col.objects.link(hobj); hobj.data.materials.append(m_pup)
 
-# ------------------------------------------------------------------ cabello
+# ------------------------------------------------------------------ cabello por guias
+# Sin casco: cuero cabelludo oscuro y ~2400 mechones individuales con direccion,
+# frecuencia y elevacion. Corte corto, peinado hacia atras, entradas temporales.
 def hairline_z(th):
     # th se mide con la malla: th=0 es el FRENTE (cy=-cos th=-1)
     ax = abs(math.sin(th)); back = max(0.0, math.cos(th))
     z = 2.9985+0.0300*ax-0.0680*back**1.00
-    # entradas temporales naturales + mechón frontal ligeramente en pico
     z += 0.0105*math.exp(-((ax-0.62)/0.16)**2)
-    z -= 0.0075*math.exp(-(th/0.20)**2)
-    z += 0.0022*math.sin(th*11.0)            # borde irregular de mechones
+    z -= 0.0090*math.exp(-(th/0.16)**2)          # pico central
+    z += 0.0042*math.sin(th*7.0+0.4)             # ondulacion amplia
+    z += 0.0026*math.sin(th*19.0+1.7)            # dientes de mechones
+    z += 0.0014*math.sin(th*37.0+0.9)
+    # patillas: la nacencia desciende junto a las sienes
+    z -= 0.0100*math.exp(-((ax-0.93)/0.07)**2)
     return float(z)
 
-HS, HR = 224, 46
+m_scalp = newmat('Cuero cabelludo v72', (0.045, 0.030, 0.022), .78)
+
+def scalp_surface(theta, t):
+    """Punto del craneo (misma convencion que la malla: frente en -Y)."""
+    zh = hairline_z(theta); zt = 3.1555
+    z = zh+(zt-zh)*t
+    hx, FD, BD = prof(min(z, 3.156))
+    cx, cy = math.sin(theta), -math.cos(theta)
+    px = hx*math.copysign(abs(cx)**0.90, cx)
+    depth = FD if cy >= 0 else BD
+    py = -depth*math.copysign(abs(cy)**0.90, cy)
+    L = math.hypot(px, py) or 1.0
+    off = 0.0024
+    return px+px/L*off, py+py/L*off, z
+
+# cuero cabelludo: se mantiene SOLO como base de color bajo el mechon
+HS, HR = 160, 24
 hv, hf = [], []
 for r in range(HR+1):
     t = r/HR
     for i in range(HS):
         th = 2*math.pi*i/HS
-        zh = hairline_z(th); zt = 3.1610
-        z = zh+(zt-zh)*t
-        hx, fy, by = prof(min(z, 3.158))
-        cx, cy = math.sin(th), -math.cos(th)         # cy=-1 en el frente
-        off = 0.0034+0.0016*t
-        px = (hx+off)*math.copysign(abs(cx)**0.90, cx)
-        py = ((fy+off) if cy >= 0 else (by+off))*math.copysign(abs(cy)**0.90, cy)
-        clump = 0.0022*math.sin(th*11+0.7)*t+0.0016*math.sin(th*23+2.1)*t*t
-        hv.append((px, py+clump*0.5, z+clump*0.3+0.0035*t))
+        px, py, z = scalp_surface(th, t)
+        hv.append((px, py, z+0.0015*t))
 for r in range(HR):
     for i in range(HS):
         j = (i+1) % HS
         hf.append((r*HS+i, r*HS+j, (r+1)*HS+j, (r+1)*HS+i))
-hm = bpy.data.meshes.new('HairV72Mesh'); hm.from_pydata(hv, [], hf); hm.update()
+hm = bpy.data.meshes.new('ScalpV72Mesh'); hm.from_pydata(hv, [], hf); hm.update()
 bmh = bmesh.new(); bmh.from_mesh(hm); bmesh.ops.recalc_face_normals(bmh, faces=list(bmh.faces)); bmh.to_mesh(hm); bmh.free()
-hair = bpy.data.objects.new('HairV72', hm); col.objects.link(hair); hair.data.materials.append(m_hair)
+scalp = bpy.data.objects.new('CueroCabelludoV72', hm); col.objects.link(scalp); scalp.data.materials.append(m_scalp)
 for p in hm.polygons: p.use_smooth = True
-so = hair.modifiers.new('HairSolid', 'SOLIDIFY'); so.thickness = 0.0016; so.offset = 1
-# mechones: del nacimiento hacia atras, siguiendo el craneo, con leve elevacion
-rnd = random.Random(41)
-for k in range(260):
-    th = rnd.uniform(-2.65, 2.65)
-    z0 = hairline_z(th)+rnd.uniform(.002, .016)
-    z1 = 3.150-rnd.uniform(0, .025)
+
+# mechones
+rnd = random.Random(77)
+N_STRANDS = 1100
+for k in range(N_STRANDS):
+    th = rnd.uniform(-math.pi, math.pi)
+    t0 = min(0.985, rnd.random()**0.75)
+    drift = rnd.uniform(-0.11, 0.11)
+    segs = 5
+    L = rnd.uniform(0.018, 0.040)*(0.75+0.5*t0)
     pts = []
-    for j in range(6):
-        t = j/5; z = z0+(z1-z0)*t
-        hx, fy, by = prof(min(z, 3.158)); cx, cy = math.sin(th), -math.cos(th)
-        off = 0.0060+0.0030*t
-        px = (hx+off)*math.copysign(abs(cx)**0.90, cx)+0.0018*math.sin(k*1.7+j*0.9)
-        py = ((fy+off) if cy >= 0 else (by+off))*math.copysign(abs(cy)**0.90, cy)
-        pts.append((px, py+0.0015*t, z+0.002))
-    cu = bpy.data.curves.new(f'Strand_{k}', 'CURVE'); cu.dimensions = '3D'
-    cu.bevel_depth = rnd.uniform(.0007, .0012); cu.bevel_resolution = 1
-    cu.bevel_factor_end = rnd.uniform(.85, 1.0)
-    sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(pts)-1)
+    for j in range(segs+1):
+        tt = min(1.0, t0+(1-t0)*j/segs*0.55)
+        px2, py2, z2 = scalp_surface(th+drift*j/segs, tt)
+        lift = 0.0012+0.0026*math.sin(math.pi*j/segs)
+        pts.append((px2, py2, z2+lift+(L*0.35)*j/segs))
+    # todas las guias dentro de una sola curva (mucho menos memoria que 1100 objetos)
+    if k == 0:
+        strand_curve = bpy.data.curves.new('HairStrandsV72', 'CURVE')
+        strand_curve.dimensions = '3D'; strand_curve.bevel_depth = 0.00085
+        strand_curve.bevel_resolution = 0; strand_curve.resolution_u = 1
+        strand_curve.use_fill_caps = False
+    sp = strand_curve.splines.new('BEZIER')
+    sp.bezier_points.add(len(pts)-1)
     for bp, co in zip(sp.bezier_points, pts):
         bp.co = co; bp.handle_left_type = bp.handle_right_type = 'AUTO'
-    o = bpy.data.objects.new(f'Mechon_{k}', cu); col.objects.link(o); o.data.materials.append(m_hair)
+
+strand_obj = bpy.data.objects.new('CabelloV72', strand_curve); col.objects.link(strand_obj)
+strand_obj.data.materials.append(m_hair)
+# convertir a malla para reducir memoria de render
+bpy.context.view_layer.objects.active = strand_obj
+strand_obj.select_set(True)
+bpy.ops.object.convert(target='MESH')
+strand_obj = bpy.context.active_object
+m_hair['mesh_strand_count'] = N_STRANDS
 
 # ------------------------------------------------------------------ shape keys
 head.shape_key_add(name='Basis')
