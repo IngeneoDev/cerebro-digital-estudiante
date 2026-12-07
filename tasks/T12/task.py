@@ -12,6 +12,7 @@ PARAMS = {
     2: ((0.86, 0.87, 0.84, 1.0), (0.004, 0.075, 0.022, 1.0), (0.42, 0.004, 0.008, 1.0), "CR7 Portugal visitante"),
     3: ((0.025, 0.04, 0.075, 1.0), (0.72, 0.46, 0.06, 1.0), (0.02, 0.025, 0.045, 1.0), "CR7 entrenamiento"),
     4: ((0.56, 0.006, 0.018, 1.0), (0.005, 0.24, 0.095, 1.0), (0.006, 0.20, 0.075, 1.0), "CR7 macroscópico Portugal"),
+    5: ((0.56, 0.006, 0.018, 1.0), (0.005, 0.24, 0.095, 1.0), (0.006, 0.20, 0.075, 1.0), "CR7 anatómico Portugal"),
 }
 
 
@@ -34,13 +35,16 @@ class CR7CloneTask(BaseTask):
         jersey_color, trim_color, shorts_color, label = PARAMS[self.variant]
         output = self.workspace / "cr7.png"
         detail_output = self.workspace / "cr7_detail.png"
+        hands_output = self.workspace / "cr7_hands.png"
         metadata = self.workspace / "cr7.json"
         blend = self.workspace / "cr7.blend"
-        if self.variant == 4:
-            script = Path(__file__).with_name("cr7_detailed.py").read_text(encoding="utf-8")
+        if self.variant in {4, 5}:
+            filename = "cr7_detailed.py" if self.variant == 4 else "cr7_anatomical.py"
+            script = Path(__file__).with_name(filename).read_text(encoding="utf-8")
             replacements = {
                 "__OUTPUT__": repr(str(output)),
                 "__DETAIL_OUTPUT__": repr(str(detail_output)),
+                "__HANDS_OUTPUT__": repr(str(hands_output)),
                 "__BLEND__": repr(str(blend)),
                 "__METADATA__": repr(str(metadata)),
                 "__LABEL__": repr(label),
@@ -50,7 +54,7 @@ class CR7CloneTask(BaseTask):
             for token, value in replacements.items():
                 script = script.replace(token, value)
             result = BlenderEnvironment(self.workspace).execute(script, output_json=metadata, timeout=240)
-            result.update({"variant": self.variant, "output": str(output), "detail_output": str(detail_output), "blend": str(blend)})
+            result.update({"variant": self.variant, "output": str(output), "detail_output": str(detail_output), "hands_output": str(hands_output), "blend": str(blend)})
             return result
         script = f"""
 import bpy, json

@@ -73,6 +73,9 @@ def test_brain_api_routes_and_optional_token(tmp_path, monkeypatch):
     assert initial_state["agent_master"]["available"] is True
     assert "sandbox" in initial_state["agent_master"]["origin"]
     assert initial_state["agent_master"]["verification"]["passed"] is True
+    assert "/static/verified/cr7_v5/" in initial_state["agent_master"]["image"]
+    assert initial_state["agent_master"]["hands_image"].endswith("cr7_hands.png")
+    assert initial_state["agent_master"]["verification"]["metrics"]["symmetry_pairs"] >= 20
 
     taught = client.post("/api/brain/teach", json=TEACHING)
     assert taught.status_code == 200

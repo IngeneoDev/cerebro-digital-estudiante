@@ -700,15 +700,16 @@ class BrainService:
                 "origin": "Edición procedural del agente maestro, ejecutada en Blender headless; no es la foto original.",
                 "verification": {"passed": bool(metadata), "checks": {}, "metrics": {"objects": metadata.get("object_count"), "materials": len({material for row in metadata.get("rows", []) for material in row.get("materials", [])})}},
             }
-        manifest_path = PROJECT_ROOT / "static" / "verified" / "cr7_v4" / "manifest.json"
+        manifest_path = PROJECT_ROOT / "static" / "verified" / "cr7_v5" / "manifest.json"
         if task_id == "T12" and manifest_path.is_file():
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            base_url = "/static/verified/cr7_v4"
+            base_url = "/static/verified/cr7_v5"
             return {
                 "id": manifest["id"],
                 "available": True,
                 "image": f"{base_url}/{manifest['image']}",
                 "detail_image": f"{base_url}/{manifest['detail_image']}",
+                "hands_image": f"{base_url}/{manifest['hands_image']}",
                 "blend": f"{base_url}/{manifest['blend']}",
                 "metadata_url": f"{base_url}/{manifest['metadata']}",
                 "metadata": json.loads((manifest_path.parent / manifest["metadata"]).read_text(encoding="utf-8")),
@@ -1380,9 +1381,12 @@ class BrainService:
             spec = TaskSpec(**(THOR_TASK if task_id == "T11" else CR7_TASK))
             params = {**spec.risky_params, "detail": "high" if plan_mode == "safe" else "low", "variant": variant}
             tags = spec.context_tags + (f"v{variant}",)
-            if task_id == "T12" and variant == 4:
+            if task_id == "T12" and variant in {4, 5}:
                 params.update({"detail": "macroscopic", "curriculum_id": "L1-3D-MACRO", "anatomy": "adult", "identity_claim": False})
                 tags += ("macroscopic", "3d_modeling", "curriculum")
+                if variant == 5:
+                    params.update({"detail": "anatomical", "curriculum_id": "L2-ANATOMY", "reference": "cr7_reference.jpg", "five_fingers_per_hand": True, "macroscopic_symmetry": True})
+                    tags += ("anatomical", "fingers", "muscles", "symmetry", "reference_comparison")
             action = ActionSignature(spec.tool, spec.op, params, tags)
         else:
             if spec is None:

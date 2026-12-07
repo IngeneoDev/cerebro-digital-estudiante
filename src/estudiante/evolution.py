@@ -53,6 +53,12 @@ CURRICULUM: tuple[CurriculumTask, ...] = (
         ("architecture", "evolution", "benchmark", "curriculum"),
     ),
     CurriculumTask(
+        "L2-ANATOMY", 2, "T12", "3d_modeling", "Anatomía y simetría frente a referencia",
+        "Compara el modelo con la foto original y mejora manos con cinco dedos, musculatura, rostro y simetría macroscópica sin destruir la versión anterior ni afirmar identidad biométrica.",
+        "PNG, detalle, manos y BLEND; al menos 24 segmentos de dedos, 10 músculos y 20 pares anatómicos con error de simetría menor a 1e-5; identidad no verificada.",
+        ("blender", "3d_modeling", "anatomy", "fingers", "muscles", "symmetry", "reference_comparison", "curriculum"),
+    ),
+    CurriculumTask(
         "L2-NEUROGENESIS", 2, "ARCHITECTURE", "neurogenesis", "Neurogénesis verificada",
         "Añade KC al núcleo C3 y demuestra que mantiene la valencia de validación y no supera el presupuesto de memoria.",
         "Mutación aplicada; delta de valencia acotado; sobrecoste de memoria acotado; reconstrucción reproducible.",

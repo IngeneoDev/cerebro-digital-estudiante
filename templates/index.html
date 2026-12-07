@@ -373,7 +373,7 @@
             <div id="researchPages" style="margin-top:8px"></div>
             <p id="researchBrain" style="font-size:11px;color:var(--muted);margin:10px 0 0"></p>
           </div>
-          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" id="referenceLink" href="/static/references/cr7_reference.jpg" target="_blank">Ver foto real</a><a class="ghost" id="masterPng" href="#" download hidden>Abrir PNG Maestro</a><a class="ghost" id="masterDetail" href="#" download hidden>Abrir detalle Maestro</a><a class="ghost" id="masterBlend" href="#" download hidden>Descargar .blend Maestro</a><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download hidden>Abrir PNG Estudiante</a><a class="ghost" id="resultDetail" href="#" download hidden>Abrir detalle Estudiante</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download hidden>Descargar .blend Estudiante</a><a class="ghost" id="researchEvidence" href="#" download hidden>Descargar evidencia JSON</a><a class="ghost" id="resultArtifact" href="#" download hidden>Descargar entregable Estudiante</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
+          <div class="actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="ghost" id="referenceLink" href="/static/references/cr7_reference.jpg" target="_blank">Ver foto real</a><a class="ghost" id="masterPng" href="#" download hidden>Abrir PNG Maestro</a><a class="ghost" id="masterDetail" href="#" download hidden>Abrir detalle Maestro</a><a class="ghost" id="masterHands" href="#" download hidden>Abrir manos y dedos</a><a class="ghost" id="masterBlend" href="#" download hidden>Descargar .blend Maestro</a><a class="ghost" id="resultPng" href="/artifacts/C3/T12/T12_v1/cr7.png" download hidden>Abrir PNG Estudiante</a><a class="ghost" id="resultDetail" href="#" download hidden>Abrir detalle Estudiante</a><a class="ghost" id="resultBlend" href="/artifacts/C3/T12/T12_v1/cr7.blend" download hidden>Descargar .blend Estudiante</a><a class="ghost" id="researchEvidence" href="#" download hidden>Descargar evidencia JSON</a><a class="ghost" id="resultArtifact" href="#" download hidden>Descargar entregable Estudiante</a><a class="ghost" href="/cortex3d">Ver córtex y aprendizaje</a></div>
         </div>
       </div>
     </section>
@@ -686,6 +686,8 @@
       $('masterPng').hidden = false;
       $('masterDetail').hidden = !master.detail_image;
       if (master.detail_image) $('masterDetail').href = master.detail_image;
+      $('masterHands').hidden = !master.hands_image;
+      if (master.hands_image) $('masterHands').href = master.hands_image;
       $('masterBlend').href = master.blend;
       $('masterBlend').hidden = false;
     }

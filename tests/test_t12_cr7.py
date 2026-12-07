@@ -26,6 +26,18 @@ def test_cr7_macroscopic_variant_has_verified_detail(tmp_path):
     assert result.metrics["identity_verified"] is False
 
 
+def test_cr7_anatomical_variant_has_fingers_muscles_and_symmetry(tmp_path):
+    result = run_task("T12", variant=5, workspace=tmp_path)
+    assert result.passed, [result.exception or result.checks]
+    assert result.metrics["finger_segments"] >= 24
+    assert result.metrics["muscles"] >= 10
+    assert result.metrics["symmetry_pairs"] >= 20
+    assert result.metrics["symmetry_max_center_error"] < 1e-5
+    assert result.metrics["symmetry_max_size_error"] < 1e-5
+    assert result.metrics["hands_render_size"] == [900, 700]
+    assert result.metrics["identity_verified"] is False
+
+
 def test_cr7_service_exposes_action_and_artifact_contract(tmp_path):
     from estudiante.web_service import BrainService
 

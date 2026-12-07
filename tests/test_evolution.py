@@ -40,7 +40,7 @@ def test_curriculum_levels_require_verified_curriculum_episodes(tmp_path):
         assert evolution["curriculum"]["current_level"] == 2
         assert evolution["questions"]
         assert len(evolution["mutation_proposals"]) == 2
-        for curriculum_id in ("L2-NEUROGENESIS", "L2-PARETO", "L3-TRANSFER"):
+        for curriculum_id in ("L2-ANATOMY", "L2-NEUROGENESIS", "L2-PARETO", "L3-TRANSFER"):
             service.brain_teach(
                 backend="C3", task_id="TEST", tool="test.harness", op="complete_task",
                 params={"curriculum_id": curriculum_id}, context_tags=["curriculum", "test"],

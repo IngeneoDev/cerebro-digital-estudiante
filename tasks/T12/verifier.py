@@ -13,7 +13,8 @@ def verify(result: dict[str, Any]) -> VerificationResult:
     names = {row["name"] for row in result["rows"]}
     required = {"Torso", "Head", "Hair", "JerseyNumber7", "PortugalCrest", "Antebrazo_-1", "Antebrazo_1", "Bota_-1", "Bota_1", "Podio"}
     materials = {name for row in result["rows"] for name in row["materials"]}
-    detailed = result["variant"] == 4
+    detailed = result["variant"] in {4, 5}
+    anatomical = result["variant"] == 5
     if detailed:
         required |= {"OjoBlanco_-1", "Iris_-1", "Ceja_-1", "MechonFrontal_0", "LenguaBota_-1_0", "Dedo_-1_0", "PuñoVerde_1"}
     with Image.open(result["output"]) as image:
@@ -22,6 +23,12 @@ def verify(result: dict[str, Any]) -> VerificationResult:
         rendered = np.asarray(image.convert("HSV").resize((128, 128)), dtype=np.float32)
     detail_size = None
     detail_extrema = None
+    hands_size = None
+    hands_extrema = None
+    if anatomical:
+        with Image.open(result["hands_output"]) as hands_image:
+            hands_size = hands_image.size
+            hands_extrema = hands_image.convert("RGB").getextrema()
     if detailed:
         with Image.open(result["detail_output"]) as detail_image:
             detail_size = detail_image.size
@@ -69,6 +76,17 @@ def verify(result: dict[str, Any]) -> VerificationResult:
             "adult_proportion": 6.0 <= float(result.get("body_height", 0)) / float(result.get("head_height", 1)) <= 8.5,
             "detail_render": detail_size == (900, 900) and any(low != high for low, high in detail_extrema),
         })
+    if anatomical:
+        required |= {"Muslo_-1", "Muslo_1", "Musculo_Biceps_-1", "Musculo_Biceps_1", "Pomulo_-1", "Pomulo_1", "Dedo_-1_0_2", "Dedo_1_0_2", "Pulgar_-1_1", "Pulgar_1_1", "Una_-1_0", "Una_1_0"}
+        required.discard("Dedo_-1_0")  # v5 usa tres falanges explícitas por dedo.
+        checks.update({
+            "required_parts": required.issubset(names),
+            "hands_render": hands_size == (900, 700) and any(low != high for low, high in hands_extrema),
+            "finger_segments": int(result.get("finger_segments", 0)) >= 24,
+            "muscles": int(result.get("muscles", 0)) >= 10,
+            "symmetry_pairs": int(result.get("symmetry_pairs", 0)) >= 20,
+            "macroscopic_symmetry": float(result.get("symmetry_max_center_error", 1)) < 1e-5 and float(result.get("symmetry_max_size_error", 1)) < 1e-5,
+        })
     if result["variant"] == 1:
         # Lección aprendida de episodios previos: no basta con que exista una
         # camiseta roja; debe tener presencia y paleta semejantes al retrato.
@@ -89,5 +107,11 @@ def verify(result: dict[str, Any]) -> VerificationResult:
         "hair_strands": int(result.get("hair_strands", 0)),
         "detail_parts": int(result.get("detail_parts", 0)),
         "detail_render_size": list(detail_size) if detail_size else None,
+        "hands_render_size": list(hands_size) if hands_size else None,
+        "finger_segments": int(result.get("finger_segments", 0)),
+        "muscles": int(result.get("muscles", 0)),
+        "symmetry_pairs": int(result.get("symmetry_pairs", 0)),
+        "symmetry_max_center_error": float(result.get("symmetry_max_center_error", 0)),
+        "symmetry_max_size_error": float(result.get("symmetry_max_size_error", 0)),
     }
     return VerificationResult(passed=all(checks.values()), checks=checks, metrics=metrics)

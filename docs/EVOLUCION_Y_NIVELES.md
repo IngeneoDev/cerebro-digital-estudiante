@@ -128,3 +128,15 @@ memoria y latencia, pero pierde calidad.
   criptográfica ni una auditoría externa.
 - La confianza C3 sigue siendo heurística; subir de nivel no equivale a demostrar
   que el Estudiante supera a un agente o modelo determinado.
+
+## CR7 v5: anatomía comparada con la referencia
+
+La variante 5 de T12 conserva la v4 y añade perfiles musculares en brazos y piernas,
+manos de cinco dedos con tres falanges, uñas, tendones y detalle facial. La escena
+ genera PNG de cuerpo completo, detalle facial y detalle de manos, además del BLEND.
+El verificador exige 24 segmentos de dedos, 10 músculos, 20 pares anatómicos y error
+ de centro/tamaño menor a `1e-5`; estos checks prueban estructura y simetría, no
+ parecido biométfico. La lección `L2-ANATOMY` solo debe enseñarse con evidencia del
+ render verificado y comparación visual con `static/references/cr7_reference.jpg`.
+El panel Maestro usa el artefacto estático `static/verified/cr7_v5/`, verificado en
+sandbox; no atribuye una ejecución Blender online.

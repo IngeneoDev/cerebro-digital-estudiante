@@ -1,0 +1,75 @@
+{
+  "schema": "estudiante.verified_master_artifact.v2",
+  "id": "agente-maestro-blender-anatomico-verificado",
+  "image": "cr7.png",
+  "detail_image": "cr7_detail.png",
+  "hands_image": "cr7_hands.png",
+  "blend": "cr7.blend",
+  "metadata": "cr7.json",
+  "caption": "02 · Maestro · CR7 anatómico v5 · render verificado en sandbox",
+  "origin": "Render CR7 v5 ejecutado y verificado en Blender Cycles headless en sandbox. Comparado visualmente con static/references/cr7_reference.jpg: manos de cinco dedos, musculatura, rostro y simetría macroscópica. Modelo procedural estilizado; no es la foto original y no se ejecutó en Render free.",
+  "verification": {
+    "passed": true,
+    "checks": {
+      "object_count": true,
+      "required_parts": true,
+      "materials": true,
+      "material_count": true,
+      "camera": true,
+      "lights": true,
+      "png_dimensions": true,
+      "non_empty": true,
+      "blend_exists": true,
+      "reference_present": true,
+      "identity_not_claimed": true,
+      "triangle_budget": true,
+      "hair_strands": true,
+      "detail_parts": true,
+      "adult_proportion": true,
+      "detail_render": true,
+      "hands_render": true,
+      "finger_segments": true,
+      "muscles": true,
+      "symmetry_pairs": true,
+      "macroscopic_symmetry": true
+    },
+    "metrics": {
+      "objects": 240,
+      "size": [
+        900,
+        1000
+      ],
+      "materials": 24,
+      "reference_palette_similarity": 0.8699346370995045,
+      "reference_red_coverage": 0.2144775390625,
+      "rendered_red_coverage": 0.023193359375,
+      "reference_green_coverage": 0.0712890625,
+      "rendered_green_coverage": 0.02105712890625,
+      "identity_verified": false,
+      "triangles": 228791,
+      "hair_strands": 21,
+      "detail_parts": 67,
+      "detail_render_size": [
+        900,
+        900
+      ],
+      "hands_render_size": [
+        900,
+        700
+      ],
+      "finger_segments": 28,
+      "muscles": 14,
+      "symmetry_pairs": 28,
+      "symmetry_max_center_error": 0.0,
+      "symmetry_max_size_error": 2.980232238769531e-07
+    }
+  },
+  "identity_verified": false,
+  "sha256": {
+    "cr7.blend": "8243a511f4542b21fa51ffd0b33531c51272ad8460f58a3a74d1dc70377cb21d",
+    "cr7.json": "d67da0a00fdb5a7efeef9fa34beb271545fc54cf7d35b86e6666ae3bca0a5519",
+    "cr7.png": "e7fa674230e14154311aaa83b500743dbbfef7a8b4b955c3e72a257db1e404bc",
+    "cr7_detail.png": "45da6526069e84ae4edc7cfe4004abeef99bdfe85fa59c12b688a3a5b637d516",
+    "cr7_hands.png": "33fc0266a74823b5c432d60101f260248cb80eb669d00c22dbaedc1093dfe15a"
+  }
+}
