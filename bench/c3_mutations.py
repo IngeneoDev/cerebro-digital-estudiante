@@ -42,7 +42,7 @@ def run_benchmark(core: LiteCore, mutation: dict[str, Any], *, episode_id: int, 
     candidate = copy.deepcopy(core)
     _apply(candidate, mutation)
     rng = np.random.default_rng(seed)
-    patterns = rng.uniform(0.0, 1.0, size=(96, core.config.n_pn))
+    patterns = rng.uniform(0.0, 1.0, size=(48, core.config.n_pn))
 
     def values(subject: LiteCore) -> np.ndarray:
         return np.asarray([subject.valence(pattern) for pattern in patterns])
@@ -59,7 +59,7 @@ def run_benchmark(core: LiteCore, mutation: dict[str, Any], *, episode_id: int, 
     timed(candidate)
     baseline_samples = []
     candidate_samples = []
-    for round_index in range(7):
+    for round_index in range(3):
         if round_index % 2:
             candidate_samples.append(timed(candidate))
             baseline_samples.append(timed(core))

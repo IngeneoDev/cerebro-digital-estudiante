@@ -122,7 +122,7 @@ memoria y latencia, pero pierde calidad.
 - Los benchmarks pequeños no prueban superioridad sobre transformers en tareas
   reales de lenguaje.
 - Las mutaciones son de ingeniería digital, no modificaciones biológicas.
-- El benchmark del servidor usa 96 patrones sintéticos y el estado aprendido actual;
+- El benchmark del servidor usa 48 patrones sintéticos y el estado aprendido actual;
   es una comprobación de no regresión acotada, no una evaluación de tareas reales.
 - El hash detecta cambios en la evidencia guardada, pero no sustituye una firma
   criptográfica ni una auditoría externa.

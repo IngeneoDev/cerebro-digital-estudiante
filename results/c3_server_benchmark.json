@@ -8,21 +8,21 @@
     "new_kc": 32
   },
   "baseline": {
-    "latency_ms": 45.400337,
+    "latency_ms": 22.51515,
     "state_bytes": 2328032,
     "n_kc": 2000
   },
   "candidate": {
     "mean_abs_valence_delta": 0.0,
     "memory_ratio": 1.0159997800717515,
-    "latency_ratio": 1.028587364891146,
+    "latency_ratio": 1.0647168684197086,
     "quality_delta": -0.0,
-    "latency_ms": 46.698213,
+    "latency_ms": 23.97226,
     "state_bytes": 2365280,
     "n_kc": 2032
   },
   "benchmark_passed": true,
-  "benchmark_sha256": "b135375465159dacc88b9f67c3e3461d79be463405041eeb0dbbc4234ebfcdc6",
+  "benchmark_sha256": "6d32a2e9e5f4aae37996d42c36c2bf7f87a96bb37b2ef72ec1495593fc1f293f",
   "provenance": "Ejecutado por BrainService sobre una copia del núcleo aprendido; el original no se modifica.",
   "rejection_reasons": []
 }

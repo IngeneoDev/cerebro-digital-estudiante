@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import platform
 import shutil
@@ -848,6 +849,26 @@ class BrainService:
     def brain_evolve(self, payload: dict[str, Any]) -> dict[str, Any]:
         backend = str(payload.get("backend", "C3")).upper()
         action = str(payload.get("action", "reflect"))
+        if action == "benchmark":
+            if backend != "C3":
+                raise ValueError("Las mutaciones del núcleo solo están disponibles en C3")
+            mutation_id = str(payload.get("mutation_id", "")).strip()
+            with self._lock:
+                client = self.get(backend)
+                mutation = self._evolution_mutation(client, backend, mutation_id)
+                if mutation["status"] == "applied":
+                    return {"added": False, "mutation": mutation, "evolution": self.brain_evolution(backend)}
+                episodes = client.memory.list_episodes(limit=1)
+                after_episode_id = int(episodes[0].id) if episodes else 0
+                core_copy = copy.deepcopy(client.backend.core)
+            evidence = run_core_benchmark(core_copy, mutation, episode_id=after_episode_id)
+            with self._lock:
+                client = self.get(backend)
+                mutation = client.memory.get_mutation(backend, mutation_id)
+                if mutation["status"] == "applied":
+                    return {"added": False, "mutation": mutation, "evolution": self.brain_evolution(backend)}
+                client.memory.add_architecture_benchmark(backend=backend, mutation_id=mutation_id, evidence=evidence)
+                return {"added": True, "benchmark": evidence, "mutation": mutation, "evolution": self.brain_evolution(backend)}
         with self._lock:
             client = self.get(backend)
             if action == "reflect":
@@ -870,7 +891,7 @@ class BrainService:
                     hypothesis=hypothesis, params=params,
                 )
                 return {"added": added, "evolution": self.brain_evolution(backend)}
-            if action not in {"benchmark", "apply_mutation"}:
+            if action != "apply_mutation":
                 raise ValueError("Acción evolutiva desconocida")
             if backend != "C3":
                 raise ValueError("Las mutaciones del núcleo solo están disponibles en C3")
@@ -880,10 +901,6 @@ class BrainService:
                 return {"added": False, "mutation": mutation, "evolution": self.brain_evolution(backend)}
             episodes = client.memory.list_episodes(limit=1)
             after_episode_id = int(episodes[0].id) if episodes else 0
-            if action == "benchmark":
-                evidence = run_core_benchmark(client.backend.core, mutation, episode_id=after_episode_id)
-                client.memory.add_architecture_benchmark(backend=backend, mutation_id=mutation_id, evidence=evidence)
-                return {"added": True, "benchmark": evidence, "mutation": mutation, "evolution": self.brain_evolution(backend)}
             evidence = payload.get("evidence", {})
             if not payload.get("verified") or not isinstance(evidence, dict):
                 raise ValueError("La mutación requiere verified=true y el hash de un benchmark ejecutado por el servidor")

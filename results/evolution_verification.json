@@ -5,7 +5,7 @@
     "command": "make check",
     "passed": 69,
     "failed": 0,
-    "elapsed_seconds": 140.6
+    "elapsed_seconds": 116.91
   },
   "t12_v4": {
     "passed": true,
@@ -84,14 +84,16 @@
     "candidate": {
       "mean_abs_valence_delta": 0.0,
       "memory_ratio": 1.0159997800717515,
-      "latency_ratio": 1.028587364891146,
+      "latency_ratio": 1.0647168684197086,
       "quality_delta": -0.0,
-      "latency_ms": 46.698213,
+      "latency_ms": 23.97226,
       "state_bytes": 2365280,
       "n_kc": 2032
     },
-    "benchmark_sha256": "b135375465159dacc88b9f67c3e3461d79be463405041eeb0dbbc4234ebfcdc6",
-    "reopened_kc": 2032
+    "benchmark_sha256": "6d32a2e9e5f4aae37996d42c36c2bf7f87a96bb37b2ef72ec1495593fc1f293f",
+    "reopened_kc": 2032,
+    "patterns": 48,
+    "timing_rounds": 3
   },
   "ui": {
     "level": "Nivel 1 · Aprendizaje verificado",
@@ -105,6 +107,6 @@
     "results/render_t12_cr7_macroscopic_detail.png": "65ff41274d8dece546bc39d55a9aa64aa561a07e7ce438492895da2678c86837",
     "results/render_t12_cr7_macroscopic.blend": "71123886c29c8663901ae27cde92aaf6e9f8525a7fbf437350f83cebb144e805",
     "results/ai_efficiency/ai_efficiency.json": "45f501956930c9b99aa6d95163e3cfd6f65ee9172583ed0c8fc785fffb5cb522",
-    "results/c3_server_benchmark.json": "cd36df117b179cc3916cb683a73b055f92d397bfee55b21ed540868e44e9b3b2"
+    "results/c3_server_benchmark.json": "be41b7486b29efea3afdb8e5c516db4da974e6a058da9465d4b8d7daebe4e187"
   }
 }
