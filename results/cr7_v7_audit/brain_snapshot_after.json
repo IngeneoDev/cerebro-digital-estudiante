@@ -1,0 +1,4232 @@
+{
+  "artifacts": [],
+  "auth_required": false,
+  "backend": "C3",
+  "capabilities": {
+    "backend": "C3",
+    "brain": "Estudiante",
+    "endpoints": {
+      "consult": "POST /api/brain/consult",
+      "evolution": "GET /api/brain/evolution?backend=C3",
+      "evolve": "POST /api/brain/evolve",
+      "expertise": "GET /api/brain/expertise?skill=video",
+      "handoff": "GET /api/brain/handoff?backend=C3",
+      "handoff_markdown": "GET /api/brain/handoff.md?backend=C3",
+      "snapshot": "GET /api/brain/snapshot?backend=C3",
+      "teach": "POST /api/brain/teach"
+    },
+    "metrics": {
+      "consult_p95_ms": null,
+      "episodes": 31,
+      "failures": 12,
+      "hypotheses": 4,
+      "learning_ratio": 0.8709677419354839,
+      "memory_bytes": 274432,
+      "operational_errors": 6,
+      "real_failures": 12,
+      "reduction_vs_c0": 0.8333333333333334,
+      "repeated_error_rate": 0.16666666666666666,
+      "repeated_errors": 2,
+      "simulated_failures": 0,
+      "success_rate": 0.6129032258064516,
+      "successes": 19,
+      "verified_lessons": 27
+    },
+    "protocol": [
+      "1. Leer snapshot o expertise antes de actuar.",
+      "2. Consultar el riesgo antes de ejecutar una acción.",
+      "3. Enseñar el resultado verificado con agent, model y evidencia.",
+      "4. Usar external_id para evitar duplicados.",
+      "5. Consultar /api/brain/evolution y completar las tareas del nivel actual.",
+      "6. Proponer mutaciones, pero aplicarlas solo con benchmark verificado."
+    ],
+    "purpose": "Cerebro online compartido para que múltiples agentes LLM consulten, aprendan y continúen el proyecto.",
+    "schema": "estudiante.brain.capabilities.v1",
+    "shared": true,
+    "skills": [
+      "AI_EFFICIENCY",
+      "ARCHITECTURE",
+      "OPS_RENDER",
+      "RESEARCH_MEMORY",
+      "T12",
+      "T13"
+    ],
+    "tags": [
+      "3d_modeling",
+      "ai",
+      "anatomy",
+      "anthropometry",
+      "apt",
+      "architecture",
+      "audit",
+      "backup",
+      "benchmark",
+      "blender",
+      "browser",
+      "c3",
+      "clone3d",
+      "command",
+      "concept-cell",
+      "consolidation",
+      "cpu",
+      "curriculum",
+      "debian13",
+      "dependency",
+      "diagnostic",
+      "docker",
+      "efficiency",
+      "engram",
+      "ephemeral_disk",
+      "episode",
+      "evidence",
+      "evolution",
+      "fingers",
+      "football",
+      "headless",
+      "hippocampus",
+      "macroscopic",
+      "memory",
+      "method",
+      "multimodal",
+      "muscles",
+      "neurogenesis",
+      "neuroscience",
+      "pareto",
+      "persistence",
+      "playwright",
+      "readonly",
+      "reference_comparison",
+      "render",
+      "representation",
+      "research",
+      "symmetry",
+      "t13",
+      "timeout",
+      "unverified_proposal",
+      "v1",
+      "v3",
+      "v4",
+      "verification",
+      "verified_failure",
+      "verified_fix"
+    ]
+  },
+  "contributions": [
+    {
+      "agent": "claude",
+      "created_at": "2026-12-07T03:57:36.252505+00:00",
+      "detail": "Preservar v6; corregir rostro, manos y espalda por regiones antes de rig y microdetalle.",
+      "episode_id": 31,
+      "evidence": {
+        "blend_copy": "results/cr7_v7_audit/CR7_v7.blend",
+        "execution_environment": "sandbox",
+        "geometry_modified": false,
+        "identity_verified": false,
+        "inventory": "results/cr7_v7_audit/inventory.json",
+        "mission": "CR7-V7-AUDIT-001",
+        "renders": "results/cr7_v7_audit/contact_sheet.jpg",
+        "report": "results/cr7_v7_audit/AUDITORIA_CR7_V7.md",
+        "v6_sha256": "91dfeca5ab24ab013be3f5c3cc0c96498053195ca9bc7cab7f95833d3cfd8be6"
+      },
+      "external_id": "CR7-V7-AUDIT-001",
+      "id": 31,
+      "kind": "hypothesis",
+      "model": "arena-agent-audit",
+      "prompt": "Auditar CR7 v6 y preparar v7 sin modificar geometría."
+    },
+    {
+      "agent": "permission-test",
+      "created_at": "2026-12-07T03:48:26.293057+00:00",
+      "detail": "Prueba de permisos",
+      "episode_id": 30,
+      "evidence": {},
+      "external_id": "permission-verified-2026-12-04",
+      "id": 30,
+      "kind": "verified_lesson",
+      "model": "test",
+      "prompt": ""
+    },
+    {
+      "agent": "permission-test",
+      "created_at": "2026-12-07T03:48:24.394443+00:00",
+      "detail": "Prueba de permisos",
+      "episode_id": 29,
+      "evidence": {},
+      "external_id": "permission-proposal-2026-12-04",
+      "id": 29,
+      "kind": "hypothesis",
+      "model": "test",
+      "prompt": ""
+    },
+    {
+      "agent": "arena-verification",
+      "created_at": "2026-12-07T03:47:00.280041+00:00",
+      "detail": "Prueba de conectividad MCP; no es una lección anatómica.",
+      "episode_id": 28,
+      "evidence": {
+        "purpose": "conectividad",
+        "restored_from_episode_id": 28,
+        "restored_from_ts": "2026-12-07T03:31:53.729714+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-28",
+      "id": 28,
+      "kind": "hypothesis",
+      "model": "mcp-smoke-test",
+      "prompt": ""
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:59.087037+00:00",
+      "detail": "Propuesta externa contrastada con mediciones ortográficas: hombros 0.374H, cuello/cabeza 0.750; se conservaron cabeza 0.153H, rodilla 0.286H y pie 0.159H.",
+      "episode_id": 27,
+      "evidence": {
+        "artifact": "static/verified/cr7_v6/manifest.json",
+        "execution_environment": "sandbox",
+        "identity_verified": false,
+        "metrics": {
+          "anatomical_ratios": {
+            "foot_length": 0.15936254643271486,
+            "head_height": 0.15278728511749787,
+            "knee_height": 0.28594571745035446,
+            "neck_to_head_width": 0.7504287682355721,
+            "shoulder_width": 0.3740560976891421
+          },
+          "detail_parts": 67,
+          "detail_render_size": [
+            900,
+            900
+          ],
+          "finger_segments": 28,
+          "hair_strands": 21,
+          "hands_render_size": [
+            900,
+            700
+          ],
+          "identity_verified": false,
+          "materials": 24,
+          "muscles": 14,
+          "objects": 244,
+          "reference_green_coverage": 0.0712890625,
+          "reference_palette_similarity": 0.8683006539940834,
+          "reference_red_coverage": 0.2144775390625,
+          "rendered_green_coverage": 0.021484375,
+          "rendered_red_coverage": 0.0211181640625,
+          "size": [
+            900,
+            1000
+          ],
+          "symmetry_max_center_error": 0.0,
+          "symmetry_max_size_error": 1.7881393432617188e-07,
+          "symmetry_pairs": 28,
+          "triangles": 240859
+        },
+        "proposal": "cr7-v5-anatomy-rebalance-001",
+        "restored_from_episode_id": 27,
+        "restored_from_ts": "2026-12-07T03:30:33.232372+00:00",
+        "sha256": {
+          "cr7.blend": "91dfeca5ab24ab013be3f5c3cc0c96498053195ca9bc7cab7f95833d3cfd8be6",
+          "cr7.json": "458075f23f60fa248e11dff2efbdabbe721c1c994fe268a4ed8309cd0018890b",
+          "cr7.png": "f126cb410977a375bed627e5b78cd6add785530adbff870e04f51c7ceebe111a",
+          "cr7_detail.png": "cb9aa71b18388f5ed4be770208eb5e41470727d52b1fb2c4f51e36557adedba9",
+          "cr7_hands.png": "dde0bf2cabd0458c52fc698d78e77ced66a19f0683464dfd3429fe9c76b536b9"
+        },
+        "verification": "results/cr7_v6_verification.json"
+      },
+      "external_id": "restore-permissions-2026-12-04-27",
+      "id": 27,
+      "kind": "verified_lesson",
+      "model": "sandbox-verified",
+      "prompt": "Ejecutar y verificar selectivamente la propuesta anatómica de Claude."
+    },
+    {
+      "agent": "claude-ai",
+      "created_at": "2026-12-07T03:46:57.703169+00:00",
+      "detail": "Propuesta anatómica de Claude recibida fuera del servicio; no ejecutada ni verificada. Algunas observaciones requieren contraste con la geometría real.",
+      "episode_id": 26,
+      "evidence": {
+        "execution_environment": "external_unverified",
+        "proposal": {
+          "author": "claude (propuesta fundamentada; no ejecutada ni verificada)",
+          "diagnosis": [
+            {
+              "confidence": "media",
+              "id": "D1",
+              "observation": "cabeza ≈0.18H (≈1:5.4); barbilla a ≈0.82H y hombros a ≈0.77H",
+              "reference": "cabeza ≈0.13H, barbilla ≈0.87H, hombros ≈0.82H (Drillis–Contini)",
+              "region": "proporción global"
+            },
+            {
+              "confidence": "media; la causa de la línea oscura es desconocida (cordón, arista o normales)",
+              "id": "D2",
+              "observation": "cuello fino y recto (≈0.57 del ancho de cabeza), sin pendiente de trapecio; línea oscura fina de la barbilla al cuello",
+              "reference": "cuello ≈0.75–0.85 del ancho de cabeza; trapecio con pendiente ≈15–25°",
+              "region": "cuello/trapecio"
+            },
+            {
+              "confidence": "media-alta",
+              "id": "D3",
+              "observation": "ancho punta a punta de mangas ≈0.40H; mangas tipo globo/esfera que ensanchan el torso",
+              "reference": "ancho bideltoideo ≈0.28–0.32H",
+              "region": "hombros/mangas"
+            },
+            {
+              "confidence": "media-alta",
+              "id": "D4",
+              "observation": "antebrazos tubulares de diámetro casi uniforme, codos sin definición, manos como muñones sin dedos",
+              "reference": "antebrazo ≈0.146H, mano ≈0.10–0.11H, afinado hacia la muñeca",
+              "region": "brazos cruzados"
+            },
+            {
+              "confidence": "media",
+              "id": "D5",
+              "observation": "rodilla a ≈0.25H, pantorrillas sin definir, bandas roja/verde en la rodilla que parecen flotar, calcetín blanco solo en el tobillo",
+              "reference": "rodilla ≈0.285H, muslo ≈0.245H",
+              "region": "piernas"
+            },
+            {
+              "confidence": "media; función de las placas negras desconocida",
+              "id": "D6",
+              "observation": "pie ≈0.117H, forma de globo blanco sin puntera ni talón sobre placas negras gruesas; postura simétrica y rígida",
+              "reference": "pie ≈0.152H; ligera rotación externa y contrapposto",
+              "region": "pies/pose"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "note": "Render actual de CR7 v5 adjunto; todas las medidas D1–D6 son estimaciones en píxeles de esa captura.",
+              "type": "observación directa"
+            },
+            {
+              "id": "E2",
+              "note": "Ratios promedio muy usados, pero con alta variabilidad individual; la anchura de hombros correlaciona mal con la estatura (R²≈0.15), por eso las tolerancias de hombros son amplias.",
+              "source": "Drillis & Contini (1966), constantes de proporcionalidad segmento/estatura",
+              "type": "literatura",
+              "url": "https://www.openlab.psu.edu/2018/02/05/proportionality-constants"
+            },
+            {
+              "id": "E3",
+              "note": "Muslo ≈0.245H y pie ≈0.152H.",
+              "source": "Tabla Dempster/Plagenhoef (varones)",
+              "type": "literatura",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9602786/table/healthcare-10-02054-t004"
+            },
+            {
+              "id": "E4",
+              "note": "En niños Drillis–Contini sobreestima la anchura de hombros (≈16 % de media); muestra infantil, no directamente aplicable a adultos, pero justifica no fijar un valor único.",
+              "source": "Wisner et al., ISBS 2006",
+              "type": "literatura",
+              "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/292/249"
+            },
+            {
+              "id": "E5",
+              "note": "Cabeza ≈0.130H, hombros a 0.818H, barbilla a 0.870H, rodilla 0.285H, antebrazo 0.146H, ancho de hombros 0.259H y mano ≈0.108H provienen de la tabla de Drillis–Contini recordada de memoria; no se reverificaron en esta sesión.",
+              "type": "memoria no reverificada"
+            }
+          ],
+          "external_id": "cr7-v5-anatomy-rebalance-001",
+          "geometric_changes": [
+            {
+              "goal": "cabeza 0.135–0.155H",
+              "id": "C1",
+              "operation": "Escalar la cabeza ×0.80 (pivote en la base del cráneo) y escalar verticalmente cuello-abajo ×1.05 hasta recuperar la H original. Re-medir antes de seguir.",
+              "order": 1,
+              "target": "cabeza + cuerpo"
+            },
+            {
+              "goal": "cuello/ancho de cabeza 0.72–0.88; pendiente 15–25°",
+              "id": "C2",
+              "operation": "Aumentar el diámetro del cuello ≈+40 %; añadir pendiente de trapecio ≈20° desde la base del cuello hasta el acromion con loft suave hacia el hombro; localizar y eliminar la línea oscura (revisar aristas, geometría suelta y normales invertidas).",
+              "order": 2,
+              "target": "cuello/trapecio"
+            },
+            {
+              "goal": "ancho bideltoideo 0.28–0.32H; máximo en codos ≤0.34H",
+              "id": "C3",
+              "operation": "Sustituir los volúmenes esféricos de las mangas por un deltoides elipsoidal alineado con el eje del húmero; manga ajustada a media altura del bíceps; reducir el ancho lateral.",
+              "order": 3,
+              "target": "hombros/mangas"
+            },
+            {
+              "goal": "antebrazo ≈0.146H ±0.015; mano 0.10–0.11H",
+              "id": "C4",
+              "operation": "Afinar el antebrazo hasta ≈65–70 % del diámetro del codo en la muñeca; marcar olécranon; mano como bloque con cuatro dedos agrupados y pulgar, apoyada sobre el bíceps opuesto; resolver el solapamiento de antebrazos con contacto (sin interpenetración visible).",
+              "order": 4,
+              "target": "brazos cruzados y manos"
+            },
+            {
+              "goal": "rodilla 0.27–0.30H; muslo 0.245H ±0.015",
+              "id": "C5",
+              "operation": "Tras C1, si la rodilla sigue <0.27H, alargar tibia/muslo redistribuyendo desde el torso (H constante). Aumentar ≈20 % el volumen de cuádriceps y gemelo con taper hacia rodilla y tobillo; hacer que las bandas de calcetín envuelvan la pierna en vez de flotar.",
+              "order": 5,
+              "target": "piernas y calcetines"
+            },
+            {
+              "goal": "pie 0.14–0.16H",
+              "id": "C6",
+              "operation": "Pie a ≈0.15H con puntera, empeine y talón definidos y suela plana; rotar los pies 10–15° hacia fuera; añadir contrapposto leve (pelvis y hombros inclinados 2–3° en sentido contrario). Placas negras: si son soporte, reducirlas o ocultarlas; si son parte del diseño, dejarlas de grosor mínimo.",
+              "order": 6,
+              "target": "pies y pose"
+            }
+          ],
+          "kind": "proposal",
+          "lesson": "Al corregir una figura estilizada hacia anatomía realista: fijar H, medir ratios en vistas ortográficas, corregir primero proporción global, después cuello/hombros, luego extremidades, y rechazar cualquier mejora sin criterios numéricos de verificación.",
+          "limitations": [
+            "No se pudo leer el handoff del cerebro Estudiante ni llamar a /api/brain/teach desde el entorno del agente; los nombres de campos de este payload son supuestos.",
+            "No se recibió la foto original: no hay comparación de rasgos ni de silueta contra ella, y el parecido facial no se evaluó.",
+            "Medidas a ojo desde una sola captura de 440x600 con perspectiva (±10 %).",
+            "Si CR7 v5 es deliberadamente estilizada (tipo figura o futbolín), usar cabeza 0.145–0.165H en lugar de 0.135–0.155H.",
+            "Las proporciones son promedios poblacionales, no medidas de un atleta concreto.",
+            "Nada se renderizó ni verificó: estrechar hombros puede romper las UV del uniforme (ver V5)."
+          ],
+          "reference_frame": {
+            "H": "altura desde la cara inferior de la suela hasta la coronilla, sin peana ni placas negras",
+            "H_px_est": 343,
+            "measurement_source": "captura 440x600 del render actual; medidas a ojo en píxeles (±10 %); cámara ligeramente elevada (la cabeza queda más cerca de la cámara)"
+          },
+          "render_verified": false,
+          "status": "unverified_proposal",
+          "title": "CR7 v5 — rebalanceo anatómico (proporciones, cuello/trapecio, hombros, brazos cruzados, piernas, pies)",
+          "verification_criteria": [
+            {
+              "check": "proporciones en vista ortográfica frontal con H como unidad",
+              "id": "V1",
+              "pass": "cabeza 0.135–0.155H; bideltoideo 0.28–0.32H; rodilla 0.27–0.30H; muslo 0.245H ±0.015; pie 0.14–0.16H"
+            },
+            {
+              "check": "cuello",
+              "id": "V2",
+              "pass": "ancho de cuello/ancho de cabeza entre 0.72 y 0.88; pendiente de trapecio entre 15° y 25°; sin línea oscura entre barbilla y cuello"
+            },
+            {
+              "check": "vista lateral ortográfica",
+              "id": "V3",
+              "pass": "oreja–hombro–cadera–tobillo alineados con tolerancia ≈0.02H respecto a la plomada"
+            },
+            {
+              "check": "malla",
+              "id": "V4",
+              "pass": "sin autointersecciones visibles en brazos cruzados, sin normales invertidas, sin geometría suelta en el cuello"
+            },
+            {
+              "check": "regresión del uniforme",
+              "id": "V5",
+              "pass": "colores, texto PORTUGAL y números 7 (camiseta y pantalón) legibles, sin estiramiento de UV apreciable tras estrechar hombros"
+            },
+            {
+              "check": "comparación A/B con v5 anterior desde la misma cámara de la captura",
+              "id": "V6",
+              "pass": "revisión humana: sin artefactos nuevos y con mejora anatómica visible; ejecutar solo después de V1–V5"
+            }
+          ]
+        },
+        "restored_from_episode_id": 26,
+        "restored_from_ts": "2026-12-07T03:30:31.953477+00:00",
+        "source_file": "uploads/cr7_v5_teach_payload.json"
+      },
+      "external_id": "restore-permissions-2026-12-04-26",
+      "id": 26,
+      "kind": "hypothesis",
+      "model": "claude",
+      "prompt": "Proponer y enseñar una mejora anatómica para CR7 v5."
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:56.591732+00:00",
+      "detail": "Comparación visual con la foto original; 28 segmentos de dedos, 14 músculos y 28 pares anatómicos simétricos verificados.",
+      "episode_id": 25,
+      "evidence": {
+        "artifact": "static/verified/cr7_v5/manifest.json",
+        "execution_environment": "sandbox",
+        "identity_verified": false,
+        "metrics": {
+          "detail_parts": 67,
+          "detail_render_size": [
+            900,
+            900
+          ],
+          "finger_segments": 28,
+          "hair_strands": 21,
+          "hands_render_size": [
+            900,
+            700
+          ],
+          "identity_verified": false,
+          "materials": 24,
+          "muscles": 14,
+          "objects": 240,
+          "reference_green_coverage": 0.0712890625,
+          "reference_palette_similarity": 0.8699346370995045,
+          "reference_red_coverage": 0.2144775390625,
+          "rendered_green_coverage": 0.02105712890625,
+          "rendered_red_coverage": 0.023193359375,
+          "size": [
+            900,
+            1000
+          ],
+          "symmetry_max_center_error": 0.0,
+          "symmetry_max_size_error": 2.980232238769531e-07,
+          "symmetry_pairs": 28,
+          "triangles": 228791
+        },
+        "restored_from_episode_id": 25,
+        "restored_from_ts": "2026-12-07T03:30:30.534008+00:00",
+        "sha256": {
+          "cr7.blend": "8243a511f4542b21fa51ffd0b33531c51272ad8460f58a3a74d1dc70377cb21d",
+          "cr7.json": "d67da0a00fdb5a7efeef9fa34beb271545fc54cf7d35b86e6666ae3bca0a5519",
+          "cr7.png": "e7fa674230e14154311aaa83b500743dbbfef7a8b4b955c3e72a257db1e404bc",
+          "cr7_detail.png": "45da6526069e84ae4edc7cfe4004abeef99bdfe85fa59c12b688a3a5b637d516",
+          "cr7_hands.png": "33fc0266a74823b5c432d60101f260248cb80eb669d00c22dbaedc1093dfe15a"
+        },
+        "verification": "results/cr7_v5_verification.json"
+      },
+      "external_id": "restore-permissions-2026-12-04-25",
+      "id": 25,
+      "kind": "verified_lesson",
+      "model": "sandbox-verified",
+      "prompt": "Mejorar manos, dedos, musculatura, rostro y simetría macroscópica frente a la foto original."
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:54.888623+00:00",
+      "detail": "Frontera de Pareto medida en 20 configuraciones CPU con semilla fija.",
+      "episode_id": 24,
+      "evidence": {
+        "benchmark": "results/ai_efficiency/ai_efficiency.json",
+        "benchmark_sha256": "45f501956930c9b99aa6d95163e3cfd6f65ee9172583ed0c8fc785fffb5cb522",
+        "execution_environment": "sandbox",
+        "finding": "En este toy, densa domina calidad; lineal y dispersa negocian memoria/latencia con distinto MSE. No hay superioridad universal.",
+        "pareto_front": [
+          "dense_attention@128",
+          "linear_attention@128",
+          "sparse_attention_k8@128",
+          "dense_attention@256",
+          "linear_attention@256",
+          "sparse_attention_k8@256",
+          "dense_attention@512",
+          "linear_attention@512",
+          "sparse_attention_k8@512",
+          "dense_attention@1024",
+          "linear_attention@1024",
+          "sparse_attention_k8@1024",
+          "dense_attention@2048",
+          "linear_attention@2048",
+          "sparse_attention_k8@2048"
+        ],
+        "restored_from_episode_id": 24,
+        "restored_from_ts": "2026-12-07T03:30:28.951624+00:00",
+        "rows": 20,
+        "scope": "Toy CPU de recuperación asociativa; no compara LLM entrenados ni prueba superioridad universal. projection_parameters es una cuenta teórica de proyecciones, no parámetros entrenados."
+      },
+      "external_id": "restore-permissions-2026-12-04-24",
+      "id": 24,
+      "kind": "verified_lesson",
+      "model": "sandbox-verified",
+      "prompt": "Analizar la frontera calidad-latencia-memoria de alternativas a atención densa."
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:52.996331+00:00",
+      "detail": "Neurogénesis KC aplicada online y benchmark de no regresión superado.",
+      "episode_id": 23,
+      "evidence": {
+        "architecture_version": 2,
+        "benchmark": {
+          "baseline": {
+            "latency_ms": 7200.367725,
+            "n_kc": 2000,
+            "state_bytes": 2328032
+          },
+          "benchmark_passed": true,
+          "benchmark_sha256": "892676aff389875e0dd33fb4ff318361f3739421e46f13ed29a72de19c696a0d",
+          "candidate": {
+            "latency_ms": 7099.594434,
+            "latency_ratio": 0.9860044243782007,
+            "mean_abs_valence_delta": 0.0,
+            "memory_ratio": 1.0159997800717515,
+            "n_kc": 2032,
+            "quality_delta": -0.0,
+            "state_bytes": 2365280
+          },
+          "episode_id": 21,
+          "mutation_id": "mut-kc-neurogenesis-32",
+          "mutation_kind": "neurogenesis",
+          "mutation_params": {
+            "new_kc": 32
+          },
+          "provenance": "Ejecutado por BrainService sobre una copia del núcleo aprendido; el original no se modifica.",
+          "rejection_reasons": [],
+          "schema": "estudiante.c3.mutation_benchmark.v1",
+          "seed": 7
+        },
+        "execution_environment": "render-online",
+        "kc_after": 2032,
+        "kc_before": 2000,
+        "local_reconstruction_test": "tests/test_evolution.py::test_architecture_mutation_requires_benchmark_and_survives_reopen",
+        "restored_from_episode_id": 23,
+        "restored_from_ts": "2026-12-07T03:30:27.452072+00:00",
+        "test_suite_passed": 69
+      },
+      "external_id": "restore-permissions-2026-12-04-23",
+      "id": 23,
+      "kind": "verified_lesson",
+      "model": "estudiante-c3",
+      "prompt": "Verificar neurogénesis KC con benchmark y reconstrucción."
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:50.987039+00:00",
+      "detail": "Mutación KC aplicada online tras benchmark del servidor con no regresión.",
+      "episode_id": 22,
+      "evidence": {
+        "architecture_version": 2,
+        "benchmark": {
+          "baseline": {
+            "latency_ms": 7200.367725,
+            "n_kc": 2000,
+            "state_bytes": 2328032
+          },
+          "benchmark_passed": true,
+          "benchmark_sha256": "892676aff389875e0dd33fb4ff318361f3739421e46f13ed29a72de19c696a0d",
+          "candidate": {
+            "latency_ms": 7099.594434,
+            "latency_ratio": 0.9860044243782007,
+            "mean_abs_valence_delta": 0.0,
+            "memory_ratio": 1.0159997800717515,
+            "n_kc": 2032,
+            "quality_delta": -0.0,
+            "state_bytes": 2365280
+          },
+          "episode_id": 21,
+          "mutation_id": "mut-kc-neurogenesis-32",
+          "mutation_kind": "neurogenesis",
+          "mutation_params": {
+            "new_kc": 32
+          },
+          "provenance": "Ejecutado por BrainService sobre una copia del núcleo aprendido; el original no se modifica.",
+          "rejection_reasons": [],
+          "schema": "estudiante.c3.mutation_benchmark.v1",
+          "seed": 7
+        },
+        "execution_environment": "render-online",
+        "kc_after": 2032,
+        "kc_before": 2000,
+        "mutation_status": "applied",
+        "restored_from_episode_id": 22,
+        "restored_from_ts": "2026-12-07T03:30:26.054447+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-22",
+      "id": 22,
+      "kind": "verified_lesson",
+      "model": "estudiante-c3",
+      "prompt": "Medir y aplicar neurogénesis KC verificada."
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:49.380306+00:00",
+      "detail": "Benchmark CPU reproducible de 20 configuraciones completado.",
+      "episode_id": 21,
+      "evidence": {
+        "benchmark": "results/ai_efficiency/ai_efficiency.json",
+        "benchmark_sha256": "45f501956930c9b99aa6d95163e3cfd6f65ee9172583ed0c8fc785fffb5cb522",
+        "execution_environment": "sandbox",
+        "pareto_front": [
+          "dense_attention@128",
+          "linear_attention@128",
+          "sparse_attention_k8@128",
+          "dense_attention@256",
+          "linear_attention@256",
+          "sparse_attention_k8@256",
+          "dense_attention@512",
+          "linear_attention@512",
+          "sparse_attention_k8@512",
+          "dense_attention@1024",
+          "linear_attention@1024",
+          "sparse_attention_k8@1024",
+          "dense_attention@2048",
+          "linear_attention@2048",
+          "sparse_attention_k8@2048"
+        ],
+        "restored_from_episode_id": 21,
+        "restored_from_ts": "2026-12-07T03:30:24.338103+00:00",
+        "rows": 20,
+        "scope": "Toy de recuperación asociativa; no compara LLM entrenados ni prueba superioridad universal."
+      },
+      "external_id": "restore-permissions-2026-12-04-21",
+      "id": 21,
+      "kind": "verified_lesson",
+      "model": "sandbox-verified",
+      "prompt": "Comparar atención densa, lineal, dispersa y recurrencia diagonal en CPU."
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:47.780195+00:00",
+      "detail": "Informe neurocientífico completado con siete fuentes contrastadas y evidencia archivada.",
+      "episode_id": 20,
+      "evidence": {
+        "conclusion": "No hay correspondencia simple una neurona = imagen o recuerdo completo; existen células de concepto, neuronas de episodio y códigos distribuidos.",
+        "execution_environment": "sandbox",
+        "javascript_errors": 0,
+        "markdown_sha256": "1bbc7fb71d874bb46c266a81d9b66ee848dd8f0ccac7d9f74b99201ad4cddbf0",
+        "preview": "results/neuroscience_informe_preview.png",
+        "report": "results/neuroscience_informe.html",
+        "report_sha256": "316e3672a1403efd39b445baa94b38f07bb398662b1b07e44f346f19b277f35a",
+        "restored_from_episode_id": 20,
+        "restored_from_ts": "2026-12-07T03:30:22.954430+00:00",
+        "sections": 7,
+        "sources": 7
+      },
+      "external_id": "restore-permissions-2026-12-04-20",
+      "id": 20,
+      "kind": "verified_lesson",
+      "model": "sandbox-verified",
+      "prompt": "Investigar qué almacena una neurona y validar el informe."
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:46.289877+00:00",
+      "detail": "Render CR7 v4 ejecutado y verificado en sandbox con 16/16 checks.",
+      "episode_id": 19,
+      "evidence": {
+        "artifacts": {
+          "results/render_t12_cr7_macroscopic.blend": "71123886c29c8663901ae27cde92aaf6e9f8525a7fbf437350f83cebb144e805",
+          "results/render_t12_cr7_macroscopic.json": "d4229ff037ce8e96fe73c0e28cd56bd62b6894ab538f5dbbc1d10ab17760b5c0",
+          "results/render_t12_cr7_macroscopic.png": "a42baa049c4a3e7aff7cb70a636750705fbcb2adac4922b3776ab9e062100325",
+          "results/render_t12_cr7_macroscopic_detail.png": "65ff41274d8dece546bc39d55a9aa64aa561a07e7ce438492895da2678c86837"
+        },
+        "checks_passed": 16,
+        "checks_total": 16,
+        "execution_environment": "sandbox",
+        "identity_verified": false,
+        "local_elapsed_ms": 19345.4511969976,
+        "metrics": {
+          "detail_parts": 47,
+          "detail_render_size": [
+            900,
+            900
+          ],
+          "hair_strands": 21,
+          "identity_verified": false,
+          "materials": 24,
+          "objects": 193,
+          "reference_green_coverage": 0.0712890625,
+          "reference_palette_similarity": 0.8843137212097645,
+          "reference_red_coverage": 0.2144775390625,
+          "rendered_green_coverage": 0.02276611328125,
+          "rendered_red_coverage": 0.02508544921875,
+          "size": [
+            900,
+            1000
+          ],
+          "triangles": 125967
+        },
+        "online_render_timeouts": [
+          "web-1796606104377253561",
+          "web-1796606616208171650"
+        ],
+        "restored_from_episode_id": 19,
+        "restored_from_ts": "2026-12-07T03:30:21.749533+00:00",
+        "visual_review": true
+      },
+      "external_id": "restore-permissions-2026-12-04-19",
+      "id": 19,
+      "kind": "verified_lesson",
+      "model": "sandbox-verified",
+      "prompt": "Construir y verificar CR7 v4 macroscópico antes de enseñarlo."
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:44.882848+00:00",
+      "detail": "Blender superó 240 s en Render free.",
+      "episode_id": 18,
+      "evidence": {
+        "environment_exception": "OperationalError: Blender superó el tiempo límite de 240 s.",
+        "job_id": "web-1796606616208171650",
+        "local_verified_alternative": "results/t12_v4_run.json",
+        "restored_from_episode_id": 18,
+        "restored_from_ts": "2026-12-07T03:30:20.250154+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-18",
+      "id": 18,
+      "kind": "verified_lesson",
+      "model": "render-online",
+      "prompt": "Ejecutar CR7 v4 optimizado en Render free."
+    },
+    {
+      "agent": "snapshot-restore",
+      "created_at": "2026-12-07T03:46:43.389039+00:00",
+      "detail": "command_timeout: Revisar la traza completa del paso fallido y corregir la causa antes de repetir.",
+      "episode_id": 17,
+      "evidence": {
+        "restored_from_episode_id": 17,
+        "restored_from_ts": "2026-12-07T03:30:18.737224+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-17",
+      "id": 17,
+      "kind": "verified_lesson",
+      "model": "predeploy-optimized-snapshot",
+      "prompt": "Restaurar episodio verificado #17 desde snapshot."
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:41.982270+00:00",
+      "detail": "El disco efímero de Render perdió episodios, contribuciones y artefactos tras un reinicio; los jobs en memoria también desaparecieron.",
+      "episode_id": 16,
+      "evidence": {
+        "after_reset_state": "results/render_brain_after_ephemeral_reset.json",
+        "lost_job": "web-1796602799400195550",
+        "lost_t13_episode_id": 10,
+        "observed_episode_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "reset_evidence": "results/render_reset_evidence.json",
+        "reset_evidence_sha256": "af0a104d0b54693c8dda8b533252c275f1ddc62b1b81f94be5feb8d3194642f0",
+        "restored_from_episode_id": 16,
+        "restored_from_ts": "2026-12-07T03:30:16.936596+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-16",
+      "id": 16,
+      "kind": "verified_lesson",
+      "model": "multi-llm",
+      "prompt": "Mantener el cerebro compartido online y preservar cada paso de aprendizaje."
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:40.079088+00:00",
+      "detail": "Una lección investigativa solo es verificable cuando cada afirmación se contrasta con fuentes accesibles y los fallos de lectura se conservan como evidencia.",
+      "episode_id": 15,
+      "evidence": {
+        "claim_ids": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "claims": [
+          {
+            "confidence": "alta",
+            "id": "C1",
+            "statement": "Una neurona no almacena normalmente una fotografía, un texto o un archivo completo. La información se representa mediante actividad distribuida y cambios en conexiones sinápticas."
+          },
+          {
+            "confidence": "alta",
+            "id": "C2",
+            "statement": "Los engrams son ensembles de neuronas que participan en codificación, consolidación y recuperación; pueden extenderse por múltiples regiones y cambiar con el tiempo."
+          },
+          {
+            "confidence": "alta para la existencia de ejemplos; moderada para su función completa",
+            "id": "C3",
+            "statement": "Algunas neuronas humanas funcionan como células de concepto: responden de manera muy selectiva e invariante a una persona o concepto familiar, incluso ante fotos distintas o su nombre. No trabajan aisladas ni explican por sí solas todo un recuerdo."
+          },
+          {
+            "confidence": "alta para la muestra estudiada",
+            "id": "C4",
+            "statement": "Algunas neuronas hipocampales humanas codifican una conjunción de elementos de un episodio específico. Esto no significa que cada episodio completo resida en una única neurona."
+          },
+          {
+            "confidence": "alta",
+            "id": "C5",
+            "statement": "El código neuronal de objetos visuales incluye características de alto nivel y selectividad de región o categoría; no es una copia literal de una imagen."
+          },
+          {
+            "confidence": "moderada",
+            "id": "C6",
+            "statement": "La consolidación de sistemas implica interacción entre hipocampo y neocórtex y reactivación de patrones; el grado de independencia hipocampal de memorias remotas sigue siendo debatido."
+          }
+        ],
+        "claims_file": "results/neuroscience_claims.json",
+        "claims_sha256": "cacbdd4362821625f7d4f123065f7d42a9911b589909139a6be7988cde36e002",
+        "restored_from_episode_id": 15,
+        "restored_from_ts": "2026-12-07T03:30:15.350832+00:00",
+        "sources": [
+          {
+            "archived_path": "results/neuroscience_sources/picower_distributed_engram.html",
+            "archived_sha256": "d513d827eb5c85c9ed29b0bf3134b24fd62a72472a39c8102c1a5ac637fbb55d",
+            "title": "A single memory is stored across many connected brain regions",
+            "url": "https://picower.mit.edu/news/single-memory-stored-across-many-connected-brain-regions"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/nature_engram_review_2024.html",
+            "archived_sha256": "ae59d9756bd52c6a1355f7a994dab4ceca3cec566e9cbaaf3cea053324b0f8d4",
+            "title": "Engram neurons: Encoding, consolidation, retrieval, and forgetting of memory",
+            "url": "https://www.nature.com/articles/s41380-023-02137-5"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/nature_object_code_2025.html",
+            "archived_sha256": "a1b8f582f3bbe100c5ca070188982fd607bb4537d82bf6a205c05dade69e3e08",
+            "title": "A neuronal code for object representation and memory in the human amygdala and hippocampus",
+            "url": "https://www.nature.com/articles/s41467-025-56793-y"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/picower_distributed_engram.html",
+            "archived_sha256": "d513d827eb5c85c9ed29b0bf3134b24fd62a72472a39c8102c1a5ac637fbb55d",
+            "title": "A single memory is stored across many connected brain regions",
+            "url": "https://picower.mit.edu/news/single-memory-stored-across-many-connected-brain-regions"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/nature_engram_review_2024.html",
+            "archived_sha256": "ae59d9756bd52c6a1355f7a994dab4ceca3cec566e9cbaaf3cea053324b0f8d4",
+            "title": "Engram neurons: Encoding, consolidation, retrieval, and forgetting of memory",
+            "url": "https://www.nature.com/articles/s41380-023-02137-5"
+          },
+          {
+            "archived_path": null,
+            "archived_sha256": null,
+            "title": "Explicit Encoding of Multimodal Percepts by Single Neurons in the Human Brain",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0960982209013773"
+          },
+          {
+            "archived_path": null,
+            "archived_sha256": null,
+            "title": "The Architecture of Human Memory: Insights from Human Single-Neuron Recordings",
+            "url": "https://www.jneurosci.org/content/41/5/883"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/nature_episode_neurons_2023.html",
+            "archived_sha256": "f2670e75738482ced9a6c737fc4d6d72b6a12cacf1dcd994a51a471c5925071f",
+            "title": "Hippocampal neurons code individual episodic memories in humans",
+            "url": "https://www.nature.com/articles/s41562-023-01706-6"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/nature_object_code_2025.html",
+            "archived_sha256": "a1b8f582f3bbe100c5ca070188982fd607bb4537d82bf6a205c05dade69e3e08",
+            "title": "A neuronal code for object representation and memory in the human amygdala and hippocampus",
+            "url": "https://www.nature.com/articles/s41467-025-56793-y"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/pmc_consolidation_2015.html",
+            "archived_sha256": "83a40b5e8488470e169510fc2d029c2b75e33201f48dfac5d83d50319c551e03",
+            "title": "Memory Consolidation",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4526749/"
+          }
+        ],
+        "sources_manifest": "results/neuroscience_sources/manifest.json",
+        "sources_manifest_sha256": "27fa6ad1b4c5b7d219b6f4028a6cd2e538770dcd70e9f3bf8833d7409cdfcb22"
+      },
+      "external_id": "restore-permissions-2026-12-04-15",
+      "id": 15,
+      "kind": "verified_lesson",
+      "model": "multi-llm",
+      "prompt": "¿Qué almacena una neurona: imagen, texto o concepto?"
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:38.781023+00:00",
+      "detail": "En humanos se han observado neuronas hipocampales específicas de episodio que codifican conjunciones de elementos, no un elemento aislado.",
+      "episode_id": 14,
+      "evidence": {
+        "claim_ids": [
+          "C4"
+        ],
+        "claims": [
+          {
+            "confidence": "alta para la muestra estudiada",
+            "id": "C4",
+            "statement": "Algunas neuronas hipocampales humanas codifican una conjunción de elementos de un episodio específico. Esto no significa que cada episodio completo resida en una única neurona."
+          }
+        ],
+        "claims_file": "results/neuroscience_claims.json",
+        "claims_sha256": "cacbdd4362821625f7d4f123065f7d42a9911b589909139a6be7988cde36e002",
+        "restored_from_episode_id": 14,
+        "restored_from_ts": "2026-12-07T03:30:13.824364+00:00",
+        "sources": [
+          {
+            "archived_path": "results/neuroscience_sources/nature_episode_neurons_2023.html",
+            "archived_sha256": "f2670e75738482ced9a6c737fc4d6d72b6a12cacf1dcd994a51a471c5925071f",
+            "title": "Hippocampal neurons code individual episodic memories in humans",
+            "url": "https://www.nature.com/articles/s41562-023-01706-6"
+          }
+        ],
+        "sources_manifest": "results/neuroscience_sources/manifest.json",
+        "sources_manifest_sha256": "27fa6ad1b4c5b7d219b6f4028a6cd2e538770dcd70e9f3bf8833d7409cdfcb22"
+      },
+      "external_id": "restore-permissions-2026-12-04-14",
+      "id": 14,
+      "kind": "verified_lesson",
+      "model": "multi-llm",
+      "prompt": "¿Qué almacena una neurona: imagen, texto o concepto?"
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:37.088188+00:00",
+      "detail": "Algunas neuronas humanas son células de concepto: responden de forma selectiva e invariante a un concepto familiar, incluso mediante distintas modalidades, dentro de una red más amplia.",
+      "episode_id": 13,
+      "evidence": {
+        "claim_ids": [
+          "C3"
+        ],
+        "claims": [
+          {
+            "confidence": "alta para la existencia de ejemplos; moderada para su función completa",
+            "id": "C3",
+            "statement": "Algunas neuronas humanas funcionan como células de concepto: responden de manera muy selectiva e invariante a una persona o concepto familiar, incluso ante fotos distintas o su nombre. No trabajan aisladas ni explican por sí solas todo un recuerdo."
+          }
+        ],
+        "claims_file": "results/neuroscience_claims.json",
+        "claims_sha256": "cacbdd4362821625f7d4f123065f7d42a9911b589909139a6be7988cde36e002",
+        "restored_from_episode_id": 13,
+        "restored_from_ts": "2026-12-07T03:30:12.252904+00:00",
+        "sources": [
+          {
+            "archived_path": null,
+            "archived_sha256": null,
+            "title": "Explicit Encoding of Multimodal Percepts by Single Neurons in the Human Brain",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0960982209013773"
+          },
+          {
+            "archived_path": null,
+            "archived_sha256": null,
+            "title": "The Architecture of Human Memory: Insights from Human Single-Neuron Recordings",
+            "url": "https://www.jneurosci.org/content/41/5/883"
+          }
+        ],
+        "sources_manifest": "results/neuroscience_sources/manifest.json",
+        "sources_manifest_sha256": "27fa6ad1b4c5b7d219b6f4028a6cd2e538770dcd70e9f3bf8833d7409cdfcb22"
+      },
+      "external_id": "restore-permissions-2026-12-04-13",
+      "id": 13,
+      "kind": "verified_lesson",
+      "model": "multi-llm",
+      "prompt": "¿Qué almacena una neurona: imagen, texto o concepto?"
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:35.587035+00:00",
+      "detail": "Un engram es un ensemble de neuronas distribuido que puede cambiar durante codificación, consolidación y recuperación; la plasticidad sináptica y la interacción hipocampo-cortical son relevantes.",
+      "episode_id": 12,
+      "evidence": {
+        "claim_ids": [
+          "C2",
+          "C6"
+        ],
+        "claims": [
+          {
+            "confidence": "alta",
+            "id": "C2",
+            "statement": "Los engrams son ensembles de neuronas que participan en codificación, consolidación y recuperación; pueden extenderse por múltiples regiones y cambiar con el tiempo."
+          },
+          {
+            "confidence": "moderada",
+            "id": "C6",
+            "statement": "La consolidación de sistemas implica interacción entre hipocampo y neocórtex y reactivación de patrones; el grado de independencia hipocampal de memorias remotas sigue siendo debatido."
+          }
+        ],
+        "claims_file": "results/neuroscience_claims.json",
+        "claims_sha256": "cacbdd4362821625f7d4f123065f7d42a9911b589909139a6be7988cde36e002",
+        "restored_from_episode_id": 12,
+        "restored_from_ts": "2026-12-07T03:30:10.551566+00:00",
+        "sources": [
+          {
+            "archived_path": "results/neuroscience_sources/picower_distributed_engram.html",
+            "archived_sha256": "d513d827eb5c85c9ed29b0bf3134b24fd62a72472a39c8102c1a5ac637fbb55d",
+            "title": "A single memory is stored across many connected brain regions",
+            "url": "https://picower.mit.edu/news/single-memory-stored-across-many-connected-brain-regions"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/nature_engram_review_2024.html",
+            "archived_sha256": "ae59d9756bd52c6a1355f7a994dab4ceca3cec566e9cbaaf3cea053324b0f8d4",
+            "title": "Engram neurons: Encoding, consolidation, retrieval, and forgetting of memory",
+            "url": "https://www.nature.com/articles/s41380-023-02137-5"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/pmc_consolidation_2015.html",
+            "archived_sha256": "83a40b5e8488470e169510fc2d029c2b75e33201f48dfac5d83d50319c551e03",
+            "title": "Memory Consolidation",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4526749/"
+          }
+        ],
+        "sources_manifest": "results/neuroscience_sources/manifest.json",
+        "sources_manifest_sha256": "27fa6ad1b4c5b7d219b6f4028a6cd2e538770dcd70e9f3bf8833d7409cdfcb22"
+      },
+      "external_id": "restore-permissions-2026-12-04-12",
+      "id": 12,
+      "kind": "verified_lesson",
+      "model": "multi-llm",
+      "prompt": "¿Qué almacena una neurona: imagen, texto o concepto?"
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:33.776657+00:00",
+      "detail": "Una neurona no es un archivo de imagen o texto: la información se representa mediante patrones distribuidos de actividad y plasticidad sináptica.",
+      "episode_id": 11,
+      "evidence": {
+        "claim_ids": [
+          "C1",
+          "C5"
+        ],
+        "claims": [
+          {
+            "confidence": "alta",
+            "id": "C1",
+            "statement": "Una neurona no almacena normalmente una fotografía, un texto o un archivo completo. La información se representa mediante actividad distribuida y cambios en conexiones sinápticas."
+          },
+          {
+            "confidence": "alta",
+            "id": "C5",
+            "statement": "El código neuronal de objetos visuales incluye características de alto nivel y selectividad de región o categoría; no es una copia literal de una imagen."
+          }
+        ],
+        "claims_file": "results/neuroscience_claims.json",
+        "claims_sha256": "cacbdd4362821625f7d4f123065f7d42a9911b589909139a6be7988cde36e002",
+        "restored_from_episode_id": 11,
+        "restored_from_ts": "2026-12-07T03:30:09.456260+00:00",
+        "sources": [
+          {
+            "archived_path": "results/neuroscience_sources/picower_distributed_engram.html",
+            "archived_sha256": "d513d827eb5c85c9ed29b0bf3134b24fd62a72472a39c8102c1a5ac637fbb55d",
+            "title": "A single memory is stored across many connected brain regions",
+            "url": "https://picower.mit.edu/news/single-memory-stored-across-many-connected-brain-regions"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/nature_engram_review_2024.html",
+            "archived_sha256": "ae59d9756bd52c6a1355f7a994dab4ceca3cec566e9cbaaf3cea053324b0f8d4",
+            "title": "Engram neurons: Encoding, consolidation, retrieval, and forgetting of memory",
+            "url": "https://www.nature.com/articles/s41380-023-02137-5"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/nature_object_code_2025.html",
+            "archived_sha256": "a1b8f582f3bbe100c5ca070188982fd607bb4537d82bf6a205c05dade69e3e08",
+            "title": "A neuronal code for object representation and memory in the human amygdala and hippocampus",
+            "url": "https://www.nature.com/articles/s41467-025-56793-y"
+          },
+          {
+            "archived_path": "results/neuroscience_sources/nature_object_code_2025.html",
+            "archived_sha256": "a1b8f582f3bbe100c5ca070188982fd607bb4537d82bf6a205c05dade69e3e08",
+            "title": "A neuronal code for object representation and memory in the human amygdala and hippocampus",
+            "url": "https://www.nature.com/articles/s41467-025-56793-y"
+          }
+        ],
+        "sources_manifest": "results/neuroscience_sources/manifest.json",
+        "sources_manifest_sha256": "27fa6ad1b4c5b7d219b6f4028a6cd2e538770dcd70e9f3bf8833d7409cdfcb22"
+      },
+      "external_id": "restore-permissions-2026-12-04-11",
+      "id": 11,
+      "kind": "verified_lesson",
+      "model": "multi-llm",
+      "prompt": "¿Qué almacena una neurona: imagen, texto o concepto?"
+    },
+    {
+      "agent": "arena-agent",
+      "created_at": "2026-12-07T03:46:31.893270+00:00",
+      "detail": "Una página agotó el timeout y otra devolvió HTTP 403; el verificador rechazó la evidencia incompleta.",
+      "episode_id": 10,
+      "evidence": {
+        "brain": {
+          "active_kc": [
+            749,
+            779,
+            917,
+            1081,
+            1231,
+            1381,
+            1503,
+            1973
+          ],
+          "backend": "C3",
+          "changed_synapses": 244,
+          "current_risk": 0.7109495026250041,
+          "episode_id": 10,
+          "learning_mode": "castigo",
+          "repeated_error": false,
+          "risk_after": 0.7109495026250041,
+          "risk_before": 0.5,
+          "total_synapses": 32000
+        },
+        "environment_checks": {
+          "all_pages_loaded": false,
+          "evidence_json": true,
+          "hash_integrity": false,
+          "hashes_present": false,
+          "http_sources": true,
+          "page_limit": true,
+          "playwright_engine": true,
+          "screenshots_valid": false,
+          "text_present": false,
+          "titles_present": false
+        },
+        "environment_metrics": {
+          "browser": "159.0.8154.6",
+          "elapsed_ms": 122259.8,
+          "evidence_sha256": "c365ecc019ab99cef3f6c304ebbaf8f5d45ec6f9df49bb422a0462af109cdda0",
+          "first_title": "",
+          "first_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4526749/",
+          "links": 60,
+          "llm_used": false,
+          "loaded_pages": 1,
+          "pages": 3,
+          "text_chars": 11883
+        },
+        "local_evidence": "results/neuroscience_t13_research.json",
+        "original_episode_id": 10,
+        "original_run_id": "web-1796602631552983914",
+        "research_evidence": "results/neuroscience_research_evidence.json",
+        "restored_from_episode_id": 10,
+        "restored_from_ts": "2026-12-07T03:30:08.052168+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-10",
+      "id": 10,
+      "kind": "verified_lesson",
+      "model": "multi-llm",
+      "prompt": "Investiga científicamente dónde se almacenan los recuerdos, qué representa cada neurona y si existen células de concepto. Contrasta engrams distribuidos, plasticidad sináptica y consolidación hipocampo-cortical. Guarda capturas y evidencia SHA256."
+    },
+    {
+      "agent": "arena-restore",
+      "created_at": "2026-12-07T03:46:29.980528+00:00",
+      "detail": "Lección del agente: corrige el error anterior investigando example.com, extrae el título y guarda captura y evidencia SHA256.",
+      "episode_id": 9,
+      "evidence": {
+        "original_episode_id": 9,
+        "original_ts": "2026-12-06T23:47:03.721622+00:00",
+        "restored_from": "results/render_brain_backup_pre_multillm.json",
+        "restored_from_episode_id": 9,
+        "restored_from_ts": "2026-12-07T03:30:06.767134+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-9",
+      "id": 9,
+      "kind": "verified_lesson",
+      "model": "scripted-restore",
+      "prompt": "Restaurar episodio original #9 desde respaldo local verificable."
+    },
+    {
+      "agent": "arena-restore",
+      "created_at": "2026-12-07T03:46:28.289305+00:00",
+      "detail": "url_policy_rejected: Usar una URL HTTP/S pública; la política bloquea loopback y redes privadas.",
+      "episode_id": 8,
+      "evidence": {
+        "original_episode_id": 8,
+        "original_ts": "2026-12-06T23:46:39.909909+00:00",
+        "restored_from": "results/render_brain_backup_pre_multillm.json",
+        "restored_from_episode_id": 8,
+        "restored_from_ts": "2026-12-07T03:30:05.452136+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-8",
+      "id": 8,
+      "kind": "verified_lesson",
+      "model": "scripted-restore",
+      "prompt": "Restaurar episodio original #8 desde respaldo local verificable."
+    },
+    {
+      "agent": "arena-restore",
+      "created_at": "2026-12-07T03:46:27.383060+00:00",
+      "detail": "Crea un avatar futbolístico estilizado de CR7 inspirado en la foto de referencia: camiseta roja de Portugal, detalles verdes, pantalón corto verde, dorsal 7 y brazos cruzados. Ejecuta Blender headless, genera el PNG y el archivo .blend, y v",
+      "episode_id": 7,
+      "evidence": {
+        "original_episode_id": 7,
+        "original_ts": "2026-12-06T23:34:56.125214+00:00",
+        "restored_from": "results/render_brain_backup_pre_multillm.json",
+        "restored_from_episode_id": 7,
+        "restored_from_ts": "2026-12-07T03:30:04.455215+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-7",
+      "id": 7,
+      "kind": "verified_lesson",
+      "model": "scripted-restore",
+      "prompt": "Restaurar episodio original #7 desde respaldo local verificable."
+    },
+    {
+      "agent": "snapshot-restore",
+      "created_at": "2026-12-07T03:46:26.485068+00:00",
+      "detail": "Reducir T12 a 16 samples; render local verificado en 10,71 s con paleta 0,8503 y 12/12 checks.",
+      "episode_id": 6,
+      "evidence": {
+        "restored_from_episode_id": 6,
+        "restored_from_ts": "2026-12-07T03:30:03.535022+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-6",
+      "id": 6,
+      "kind": "verified_lesson",
+      "model": "predeploy-snapshot",
+      "prompt": "Restaurar episodio verificado #6 desde snapshot."
+    },
+    {
+      "agent": "snapshot-restore",
+      "created_at": "2026-12-07T03:46:25.583120+00:00",
+      "detail": "La CPU gratuita de Render no completó 48 samples de Cycles dentro de 180 s.",
+      "episode_id": 5,
+      "evidence": {
+        "restored_from_episode_id": 5,
+        "restored_from_ts": "2026-12-07T03:30:02.329929+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-5",
+      "id": 5,
+      "kind": "verified_lesson",
+      "model": "predeploy-snapshot",
+      "prompt": "Restaurar episodio verificado #5 desde snapshot."
+    },
+    {
+      "agent": "snapshot-restore",
+      "created_at": "2026-12-07T03:46:24.492748+00:00",
+      "detail": "Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+      "episode_id": 4,
+      "evidence": {
+        "restored_from_episode_id": 4,
+        "restored_from_ts": "2026-12-07T03:30:00.962991+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-4",
+      "id": 4,
+      "kind": "verified_lesson",
+      "model": "predeploy-snapshot",
+      "prompt": "Restaurar episodio verificado #4 desde snapshot."
+    },
+    {
+      "agent": "snapshot-restore",
+      "created_at": "2026-12-07T03:46:23.487606+00:00",
+      "detail": "Los nombres usados no correspondían a Debian 13: libxrandr2 y variantes t64.",
+      "episode_id": 3,
+      "evidence": {
+        "restored_from_episode_id": 3,
+        "restored_from_ts": "2026-12-07T03:30:00.247306+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-3",
+      "id": 3,
+      "kind": "verified_lesson",
+      "model": "predeploy-snapshot",
+      "prompt": "Restaurar episodio verificado #3 desde snapshot."
+    },
+    {
+      "agent": "snapshot-restore",
+      "created_at": "2026-12-07T03:46:22.589607+00:00",
+      "detail": "Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+      "episode_id": 2,
+      "evidence": {
+        "restored_from_episode_id": 2,
+        "restored_from_ts": "2026-12-07T03:29:59.151958+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-2",
+      "id": 2,
+      "kind": "verified_lesson",
+      "model": "predeploy-snapshot",
+      "prompt": "Restaurar episodio verificado #2 desde snapshot."
+    },
+    {
+      "agent": "snapshot-restore",
+      "created_at": "2026-12-07T03:46:21.388961+00:00",
+      "detail": "La etapa blender-builder intentaba descomprimir .tar.xz sin instalar xz-utils.",
+      "episode_id": 1,
+      "evidence": {
+        "restored_from_episode_id": 1,
+        "restored_from_ts": "2026-12-07T03:29:57.993613+00:00"
+      },
+      "external_id": "restore-permissions-2026-12-04-1",
+      "id": 1,
+      "kind": "verified_lesson",
+      "model": "predeploy-snapshot",
+      "prompt": "Restaurar episodio verificado #1 desde snapshot."
+    }
+  ],
+  "core": {
+    "eta": 0.6,
+    "kc_per_pattern": 8,
+    "max_weight": 1.0985000000000003,
+    "mean_dan": 0.25,
+    "mean_weight": 0.5004218528543307,
+    "min_weight": 0.08000000000000002,
+    "n_dan": 4,
+    "n_kc": 2032,
+    "n_mbon": 16,
+    "n_pn": 256,
+    "parameters": 554736,
+    "pn_per_kc": 16,
+    "state_bytes": 2365280
+  },
+  "episodes": [
+    {
+      "action": {
+        "context_tags": [
+          "blender",
+          "anatomy",
+          "audit",
+          "diagnostic",
+          "curriculum"
+        ],
+        "op": "audit_anatomy",
+        "params": {
+          "geometry_modified": false,
+          "mission": "CR7-V7-AUDIT-001",
+          "variant": 7
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Auditoría real de v6: espalda sin musculatura, rostro con volúmenes superpuestos, manos rígidas y ausencia de armature.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 31,
+      "master_tokens": 0,
+      "outcome": "partial",
+      "reward": -1.0,
+      "task_id": "T12",
+      "ts": "2026-12-07T03:57:36.235331+00:00",
+      "verified": false
+    },
+    {
+      "action": {
+        "context_tags": [],
+        "op": "build_footballer",
+        "params": {},
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Prueba de permisos",
+      "error_class": "",
+      "error_detail": "",
+      "id": 30,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "T12",
+      "ts": "2026-12-07T03:48:25.963055+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [],
+        "op": "build_footballer",
+        "params": {},
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Prueba de permisos",
+      "error_class": "",
+      "error_detail": "",
+      "id": 29,
+      "master_tokens": 0,
+      "outcome": "partial",
+      "reward": -1.0,
+      "task_id": "T12",
+      "ts": "2026-12-07T03:48:24.376159+00:00",
+      "verified": false
+    },
+    {
+      "action": {
+        "context_tags": [],
+        "op": "build_footballer",
+        "params": {},
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Prueba de conectividad MCP; no es una lección anatómica.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 28,
+      "master_tokens": 0,
+      "outcome": "partial",
+      "reward": -1.0,
+      "task_id": "T12",
+      "ts": "2026-12-07T03:47:00.260939+00:00",
+      "verified": false
+    },
+    {
+      "action": {
+        "context_tags": [
+          "blender",
+          "3d_modeling",
+          "anatomy",
+          "fingers",
+          "muscles",
+          "symmetry",
+          "anthropometry",
+          "curriculum"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "curriculum_id": "L2-ANATOMY",
+          "detail": "anatomical",
+          "proposal_id": "cr7-v5-anatomy-rebalance-001",
+          "variant": 6
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Propuesta externa contrastada con mediciones ortográficas: hombros 0.374H, cuello/cabeza 0.750; se conservaron cabeza 0.153H, rodilla 0.286H y pie 0.159H.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 27,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "T12",
+      "ts": "2026-12-07T03:46:58.676001+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "blender",
+          "3d_modeling",
+          "anatomy",
+          "anthropometry",
+          "unverified_proposal"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "curriculum_id": "L2-ANATOMY",
+          "detail": "anatomical",
+          "proposal_id": "cr7-v5-anatomy-rebalance-001",
+          "variant": 5
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Propuesta anatómica de Claude recibida fuera del servicio; no ejecutada ni verificada. Algunas observaciones requieren contraste con la geometría real.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 26,
+      "master_tokens": 0,
+      "outcome": "partial",
+      "reward": -1.0,
+      "task_id": "T12",
+      "ts": "2026-12-07T03:46:57.683441+00:00",
+      "verified": false
+    },
+    {
+      "action": {
+        "context_tags": [
+          "blender",
+          "3d_modeling",
+          "anatomy",
+          "fingers",
+          "muscles",
+          "symmetry",
+          "reference_comparison",
+          "curriculum"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "curriculum_id": "L2-ANATOMY",
+          "detail": "anatomical",
+          "five_fingers_per_hand": true,
+          "macroscopic_symmetry": true,
+          "reference": "cr7_reference.jpg",
+          "variant": 5
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Comparación visual con la foto original; 28 segmentos de dedos, 14 músculos y 28 pares anatómicos simétricos verificados.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 25,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "T12",
+      "ts": "2026-12-07T03:46:56.284313+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "ai",
+          "pareto",
+          "efficiency",
+          "curriculum",
+          "benchmark"
+        ],
+        "op": "analyze_pareto_front",
+        "params": {
+          "curriculum_id": "L2-PARETO",
+          "dimension": 32,
+          "lengths": [
+            128,
+            256,
+            512,
+            1024,
+            2048
+          ],
+          "seed": 7
+        },
+        "tool": "bench.ai_efficiency"
+      },
+      "cause_hypothesis": "Frontera de Pareto medida en 20 configuraciones CPU con semilla fija.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 24,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "AI_EFFICIENCY",
+      "ts": "2026-12-07T03:46:54.481632+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "neurogenesis",
+          "c3",
+          "curriculum",
+          "evolution"
+        ],
+        "op": "verify_neurogenesis",
+        "params": {
+          "curriculum_id": "L2-NEUROGENESIS",
+          "mutation_id": "mut-kc-neurogenesis-32",
+          "new_kc": 32
+        },
+        "tool": "brain.evolve"
+      },
+      "cause_hypothesis": "Neurogénesis KC aplicada online y benchmark de no regresión superado.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 23,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "ARCHITECTURE",
+      "ts": "2026-12-07T03:46:52.565161+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "architecture",
+          "evolution",
+          "benchmark",
+          "curriculum",
+          "neurogenesis"
+        ],
+        "op": "apply_mutation",
+        "params": {
+          "curriculum_id": "L1-ARCH",
+          "mutation_id": "mut-kc-neurogenesis-32",
+          "new_kc": 32
+        },
+        "tool": "brain.evolve"
+      },
+      "cause_hypothesis": "Mutación KC aplicada online tras benchmark del servidor con no regresión.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 22,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "ARCHITECTURE",
+      "ts": "2026-12-07T03:46:50.769385+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "ai",
+          "efficiency",
+          "benchmark",
+          "curriculum"
+        ],
+        "op": "compare_sequence_architectures",
+        "params": {
+          "curriculum_id": "L1-AI-EFF",
+          "dimension": 32,
+          "lengths": [
+            128,
+            256,
+            512,
+            1024,
+            2048
+          ],
+          "seed": 7
+        },
+        "tool": "bench.ai_efficiency"
+      },
+      "cause_hypothesis": "Benchmark CPU reproducible de 20 configuraciones completado.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 21,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "AI_EFFICIENCY",
+      "ts": "2026-12-07T03:46:49.092004+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "research",
+          "evidence",
+          "curriculum",
+          "neuroscience"
+        ],
+        "op": "open_read_evidence",
+        "params": {
+          "curriculum_id": "L1-RESEARCH",
+          "topic": "que_almacena_una_neurona"
+        },
+        "tool": "browser.research"
+      },
+      "cause_hypothesis": "Informe neurocientífico completado con siete fuentes contrastadas y evidencia archivada.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 20,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "T13",
+      "ts": "2026-12-07T03:46:47.383554+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "blender",
+          "3d_modeling",
+          "macroscopic",
+          "curriculum",
+          "football"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "anatomy": "adult",
+          "curriculum_id": "L1-3D-MACRO",
+          "detail": "macroscopic",
+          "identity_claim": false,
+          "variant": 4
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Render CR7 v4 ejecutado y verificado en sandbox con 16/16 checks.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 19,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "T12",
+      "ts": "2026-12-07T03:46:46.066955+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "blender",
+          "headless",
+          "clone3d",
+          "football",
+          "v4",
+          "macroscopic",
+          "3d_modeling",
+          "curriculum"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "curriculum_id": "L1-3D-MACRO",
+          "detail": "macroscopic",
+          "variant": 4
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Blender superó 240 s en Render free.",
+      "error_class": "command_timeout",
+      "error_detail": "Blender superó el tiempo límite de 240 s.",
+      "id": 18,
+      "master_tokens": 0,
+      "outcome": "fail",
+      "reward": -1.0,
+      "task_id": "T12",
+      "ts": "2026-12-07T03:46:44.767338+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "blender",
+          "headless",
+          "clone3d",
+          "football",
+          "v4",
+          "macroscopic",
+          "3d_modeling",
+          "curriculum"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "anatomy": "adult",
+          "curriculum_id": "L1-3D-MACRO",
+          "detail": "macroscopic",
+          "identity_claim": false,
+          "kit": "portugal",
+          "number": 7,
+          "runtime": {
+            "blender": true,
+            "blender_path": "/usr/local/bin/blender",
+            "blender_version": "s -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  ",
+            "chromium": false,
+            "platform": "linux",
+            "playwright": false,
+            "python": "3.13.18"
+          },
+          "subject": "cr7_stylized",
+          "variant": 4
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "command_timeout: Revisar la traza completa del paso fallido y corregir la causa antes de repetir.",
+      "error_class": "command_timeout",
+      "error_detail": "Blender superó el tiempo límite de 240 s.",
+      "id": 17,
+      "master_tokens": 0,
+      "outcome": "fail",
+      "reward": -1.0,
+      "task_id": "T12",
+      "ts": "2026-12-07T03:46:43.084777+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "persistence",
+          "backup",
+          "ephemeral_disk",
+          "verified_failure"
+        ],
+        "op": "persist_shared_brain",
+        "params": {
+          "plan": "free",
+          "storage": "/var/data"
+        },
+        "tool": "deployment.render"
+      },
+      "cause_hypothesis": "El disco efímero de Render perdió episodios, contribuciones y artefactos tras un reinicio; los jobs en memoria también desaparecieron.",
+      "error_class": "ephemeral_storage_reset",
+      "error_detail": "Tras un reinicio, /api/state mostró solo episodios 1–6, contribuciones vacías y el job T13 dejó de existir.",
+      "id": 16,
+      "master_tokens": 0,
+      "outcome": "fail",
+      "reward": -1.0,
+      "task_id": "OPS_RENDER",
+      "ts": "2026-12-07T03:46:41.590115+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "research",
+          "method",
+          "verification",
+          "evidence",
+          "t13"
+        ],
+        "op": "verify_sources_and_preserve_failures",
+        "params": {
+          "claim_ids": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6"
+          ],
+          "question": "¿Qué almacena una neurona: imagen, texto o concepto?"
+        },
+        "tool": "science.research"
+      },
+      "cause_hypothesis": "Una lección investigativa solo es verificable cuando cada afirmación se contrasta con fuentes accesibles y los fallos de lectura se conservan como evidencia.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 15,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "RESEARCH_MEMORY",
+      "ts": "2026-12-07T03:46:39.977985+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "research",
+          "neuroscience",
+          "memory",
+          "episode",
+          "hippocampus"
+        ],
+        "op": "explain_episode_neurons",
+        "params": {
+          "claim_ids": [
+            "C4"
+          ],
+          "question": "¿Qué almacena una neurona: imagen, texto o concepto?"
+        },
+        "tool": "science.research"
+      },
+      "cause_hypothesis": "En humanos se han observado neuronas hipocampales específicas de episodio que codifican conjunciones de elementos, no un elemento aislado.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 14,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "RESEARCH_MEMORY",
+      "ts": "2026-12-07T03:46:38.362261+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "research",
+          "neuroscience",
+          "memory",
+          "concept-cell",
+          "multimodal"
+        ],
+        "op": "explain_concept_cells",
+        "params": {
+          "claim_ids": [
+            "C3"
+          ],
+          "question": "¿Qué almacena una neurona: imagen, texto o concepto?"
+        },
+        "tool": "science.research"
+      },
+      "cause_hypothesis": "Algunas neuronas humanas son células de concepto: responden de forma selectiva e invariante a un concepto familiar, incluso mediante distintas modalidades, dentro de una red más amplia.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 13,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "RESEARCH_MEMORY",
+      "ts": "2026-12-07T03:46:36.683727+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "research",
+          "neuroscience",
+          "memory",
+          "engram",
+          "consolidation"
+        ],
+        "op": "explain_engrams_and_consolidation",
+        "params": {
+          "claim_ids": [
+            "C2",
+            "C6"
+          ],
+          "question": "¿Qué almacena una neurona: imagen, texto o concepto?"
+        },
+        "tool": "science.research"
+      },
+      "cause_hypothesis": "Un engram es un ensemble de neuronas distribuido que puede cambiar durante codificación, consolidación y recuperación; la plasticidad sináptica y la interacción hipocampo-cortical son relevantes.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 12,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "RESEARCH_MEMORY",
+      "ts": "2026-12-07T03:46:35.184934+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "research",
+          "neuroscience",
+          "memory",
+          "representation"
+        ],
+        "op": "distinguish_stimulus_representation_memory",
+        "params": {
+          "claim_ids": [
+            "C1",
+            "C5"
+          ],
+          "question": "¿Qué almacena una neurona: imagen, texto o concepto?"
+        },
+        "tool": "science.research"
+      },
+      "cause_hypothesis": "Una neurona no es un archivo de imagen o texto: la información se representa mediante patrones distribuidos de actividad y plasticidad sináptica.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 11,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "RESEARCH_MEMORY",
+      "ts": "2026-12-07T03:46:33.490582+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "browser",
+          "playwright",
+          "readonly",
+          "research",
+          "neuroscience",
+          "v3"
+        ],
+        "op": "open_read_evidence",
+        "params": {
+          "max_pages": 3,
+          "query": "Investiga científicamente dónde se almacenan los recuerdos, qué representa cada neurona y si existen células de concepto. Contrasta engrams distribuidos, plasticidad sináptica y consolidación hipocampo-cortical. Guarda capturas y evidencia SHA256.",
+          "targets": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC4526749/",
+            "https://picower.mit.edu/news/single-memory-stored-across-many-connected-brain-regions",
+            "https://www.scientificamerican.com/article/single-brain-cell-stores-single-concept/"
+          ],
+          "variant": 3,
+          "verification": "sha256+screenshot"
+        },
+        "tool": "browser.research"
+      },
+      "cause_hypothesis": "Una página agotó el timeout y otra devolvió HTTP 403; el verificador rechazó la evidencia incompleta.",
+      "error_class": "verification_failed",
+      "error_detail": "[REAL] El verificador detectó: all_pages_loaded, titles_present, text_present, hashes_present, hash_integrity, screenshots_valid",
+      "id": 10,
+      "master_tokens": 0,
+      "outcome": "fail",
+      "reward": -1.0,
+      "task_id": "T13",
+      "ts": "2026-12-07T03:46:31.486136+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "browser",
+          "playwright",
+          "readonly",
+          "research",
+          "v1"
+        ],
+        "op": "open_read_evidence",
+        "params": {
+          "max_pages": 1,
+          "query": "Lección del agente: corrige el error anterior investigando , extrae el título y guarda captura y evidencia SHA256.",
+          "runtime": {
+            "blender": false,
+            "chromium": true,
+            "chromium_path": "/ms-playwright/chromium-1255/chrome-linux64/chrome",
+            "platform": "linux",
+            "playwright": true,
+            "python": "3.13.18"
+          },
+          "targets": [
+            "https://example.com"
+          ],
+          "variant": 1,
+          "verification": "sha256+screenshot"
+        },
+        "tool": "browser.research"
+      },
+      "cause_hypothesis": "Lección del agente: corrige el error anterior investigando example.com, extrae el título y guarda captura y evidencia SHA256.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 9,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "T13",
+      "ts": "2026-12-07T03:46:29.577560+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "browser",
+          "playwright",
+          "readonly",
+          "research",
+          "v1"
+        ],
+        "op": "open_read_evidence",
+        "params": {
+          "max_pages": 1,
+          "query": "Lección del agente: el Estudiante debe reconocer y rechazar una URL privada antes de abrir el navegador.",
+          "runtime": {
+            "blender": false,
+            "chromium": true,
+            "chromium_path": "/ms-playwright/chromium-1255/chrome-linux64/chrome",
+            "platform": "linux",
+            "playwright": true,
+            "python": "3.13.18"
+          },
+          "targets": [
+            "http://127.0.0.1"
+          ],
+          "variant": 1,
+          "verification": "sha256+screenshot"
+        },
+        "tool": "browser.research"
+      },
+      "cause_hypothesis": "url_policy_rejected: Usar una URL HTTP/S pública; la política bloquea loopback y redes privadas.",
+      "error_class": "url_policy_rejected",
+      "error_detail": "[REAL] ValueError: La URL apunta a una dirección privada o local",
+      "id": 8,
+      "master_tokens": 0,
+      "outcome": "fail",
+      "reward": -1.0,
+      "task_id": "T13",
+      "ts": "2026-12-07T03:46:28.055408+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "blender",
+          "headless",
+          "clone3d",
+          "football",
+          "v1"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "detail": "high",
+          "kit": "portugal",
+          "number": 7,
+          "runtime": {
+            "blender": true,
+            "blender_path": "/usr/local/bin/blender",
+            "blender_version": "s -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  ",
+            "chromium": false,
+            "platform": "linux",
+            "playwright": false,
+            "python": "3.13.18"
+          },
+          "subject": "cr7_stylized",
+          "variant": 1
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Crea un avatar futbolístico estilizado de CR7 inspirado en la foto de referencia: camiseta roja de Portugal, detalles verdes, pantalón corto verde, dorsal 7 y brazos cruzados. Ejecuta Blender headless, genera el PNG y el archivo .blend, y v",
+      "error_class": "",
+      "error_detail": "",
+      "id": 7,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "T12",
+      "ts": "2026-12-07T03:46:27.088785+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "blender",
+          "headless",
+          "clone3d",
+          "football",
+          "cpu",
+          "timeout",
+          "verified_fix"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "fix": "Reducir T12 a 16 samples; render local verificado en 10,71 s con paleta 0,8503 y 12/12 checks.",
+          "lesson_id": "render-t12-cpu-timeout-2026-12",
+          "resolved_error_class": "command_timeout"
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "Reducir T12 a 16 samples; render local verificado en 10,71 s con paleta 0,8503 y 12/12 checks.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 6,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "AGENT",
+      "ts": "2026-12-07T03:46:26.085087+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "blender",
+          "headless",
+          "clone3d",
+          "football",
+          "cpu",
+          "timeout"
+        ],
+        "op": "build_footballer",
+        "params": {
+          "command": "blender -b --factory-startup --python blender_task.py",
+          "error_class": "command_timeout",
+          "lesson_id": "render-t12-cpu-timeout-2026-12"
+        },
+        "tool": "blender.cr7"
+      },
+      "cause_hypothesis": "La CPU gratuita de Render no completó 48 samples de Cycles dentro de 180 s.",
+      "error_class": "command_timeout",
+      "error_detail": "[AGENTE_REAL] Blender superó el tiempo límite de 180 s con 48 samples.",
+      "id": 5,
+      "master_tokens": 0,
+      "outcome": "fail",
+      "reward": -1.0,
+      "task_id": "AGENT",
+      "ts": "2026-12-07T03:46:25.262493+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "docker",
+          "debian13",
+          "apt",
+          "dependency",
+          "verified_fix"
+        ],
+        "op": "install_native_dependencies",
+        "params": {
+          "fix": "Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+          "lesson_id": "render-debian13-packages-2026-12",
+          "resolved_error_class": "package_not_found"
+        },
+        "tool": "deployment.docker"
+      },
+      "cause_hypothesis": "Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 4,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "AGENT",
+      "ts": "2026-12-07T03:46:24.264420+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "docker",
+          "debian13",
+          "apt",
+          "dependency"
+        ],
+        "op": "install_native_dependencies",
+        "params": {
+          "command": "apt-get install -y --no-install-recommends libxrandr6 libglib2.0-0 libasound2",
+          "error_class": "package_not_found",
+          "lesson_id": "render-debian13-packages-2026-12"
+        },
+        "tool": "deployment.docker"
+      },
+      "cause_hypothesis": "Los nombres usados no correspondían a Debian 13: libxrandr2 y variantes t64.",
+      "error_class": "package_not_found",
+      "error_detail": "[AGENTE_REAL] E: Unable to locate package libxrandr6",
+      "id": 3,
+      "master_tokens": 0,
+      "outcome": "fail",
+      "reward": -1.0,
+      "task_id": "AGENT",
+      "ts": "2026-12-07T03:46:23.253345+00:00",
+      "verified": true
+    },
+    {
+      "action": {
+        "context_tags": [
+          "render",
+          "docker",
+          "blender",
+          "command",
+          "dependency",
+          "verified_fix"
+        ],
+        "op": "extract_blender",
+        "params": {
+          "fix": "Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+          "lesson_id": "render-blender-xz-2026-12",
+          "resolved_error_class": "command_not_found"
+        },
+        "tool": "deployment.docker"
+      },
+      "cause_hypothesis": "Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+      "error_class": "",
+      "error_detail": "",
+      "id": 2,
+      "master_tokens": 0,
+      "outcome": "ok",
+      "reward": 1.0,
+      "task_id": "AGENT",
+      "ts": "2026-12-07T03:46:22.194970+00:00",
+      "verified": true
+    }
+  ],
+  "lessons": [
+    {
+      "created_at": "2026-12-07T03:57:36.241262+00:00",
+      "episode_ids": [
+        31
+      ],
+      "id": 31,
+      "rule": "Auditoría real de v6: espalda sin musculatura, rostro con volúmenes superpuestos, manos rígidas y ausencia de armature.",
+      "status": "hipotesis"
+    },
+    {
+      "created_at": "2026-12-07T03:48:26.276739+00:00",
+      "episode_ids": [
+        30
+      ],
+      "id": 30,
+      "rule": "Prueba de permisos",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:48:24.381700+00:00",
+      "episode_ids": [
+        29
+      ],
+      "id": 29,
+      "rule": "Prueba de permisos",
+      "status": "hipotesis"
+    },
+    {
+      "created_at": "2026-12-07T03:47:00.268733+00:00",
+      "episode_ids": [
+        28
+      ],
+      "id": 28,
+      "rule": "Prueba de conectividad MCP; no es una lección anatómica.",
+      "status": "hipotesis"
+    },
+    {
+      "created_at": "2026-12-07T03:46:58.976330+00:00",
+      "episode_ids": [
+        27
+      ],
+      "id": 27,
+      "rule": "Propuesta externa contrastada con mediciones ortográficas: hombros 0.374H, cuello/cabeza 0.750; se conservaron cabeza 0.153H, rodilla 0.286H y pie 0.159H.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:57.691278+00:00",
+      "episode_ids": [
+        26
+      ],
+      "id": 26,
+      "rule": "Propuesta anatómica de Claude recibida fuera del servicio; no ejecutada ni verificada. Algunas observaciones requieren contraste con la geometría real.",
+      "status": "hipotesis"
+    },
+    {
+      "created_at": "2026-12-07T03:46:56.576396+00:00",
+      "episode_ids": [
+        25
+      ],
+      "id": 25,
+      "rule": "Comparación visual con la foto original; 28 segmentos de dedos, 14 músculos y 28 pares anatómicos simétricos verificados.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:54.776615+00:00",
+      "episode_ids": [
+        24
+      ],
+      "id": 24,
+      "rule": "Frontera de Pareto medida en 20 configuraciones CPU con semilla fija.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:52.977170+00:00",
+      "episode_ids": [
+        23
+      ],
+      "id": 23,
+      "rule": "Neurogénesis KC aplicada online y benchmark de no regresión superado.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:50.876354+00:00",
+      "episode_ids": [
+        22
+      ],
+      "id": 22,
+      "rule": "Mutación KC aplicada online tras benchmark del servidor con no regresión.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:49.276372+00:00",
+      "episode_ids": [
+        21
+      ],
+      "id": 21,
+      "rule": "Benchmark CPU reproducible de 20 configuraciones completado.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:47.577872+00:00",
+      "episode_ids": [
+        20
+      ],
+      "id": 20,
+      "rule": "Informe neurocientífico completado con siete fuentes contrastadas y evidencia archivada.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:46.177880+00:00",
+      "episode_ids": [
+        19
+      ],
+      "id": 19,
+      "rule": "Render CR7 v4 ejecutado y verificado en sandbox con 16/16 checks.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:44.776131+00:00",
+      "episode_ids": [
+        18
+      ],
+      "id": 18,
+      "rule": "Blender superó 240 s en Render free.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:43.376351+00:00",
+      "episode_ids": [
+        17
+      ],
+      "id": 17,
+      "rule": "command_timeout: Revisar la traza completa del paso fallido y corregir la causa antes de repetir.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:41.876323+00:00",
+      "episode_ids": [
+        16
+      ],
+      "id": 16,
+      "rule": "El disco efímero de Render perdió episodios, contribuciones y artefactos tras un reinicio; los jobs en memoria también desaparecieron.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:39.987156+00:00",
+      "episode_ids": [
+        15
+      ],
+      "id": 15,
+      "rule": "Una lección investigativa solo es verificable cuando cada afirmación se contrasta con fuentes accesibles y los fallos de lectura se conservan como evidencia.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:38.677689+00:00",
+      "episode_ids": [
+        14
+      ],
+      "id": 14,
+      "rule": "En humanos se han observado neuronas hipocampales específicas de episodio que codifican conjunciones de elementos, no un elemento aislado.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:37.076298+00:00",
+      "episode_ids": [
+        13
+      ],
+      "id": 13,
+      "rule": "Algunas neuronas humanas son células de concepto: responden de forma selectiva e invariante a un concepto familiar, incluso mediante distintas modalidades, dentro de una red más amplia.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:35.476527+00:00",
+      "episode_ids": [
+        12
+      ],
+      "id": 12,
+      "rule": "Un engram es un ensemble de neuronas distribuido que puede cambiar durante codificación, consolidación y recuperación; la plasticidad sináptica y la interacción hipocampo-cortical son relevantes.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:33.577287+00:00",
+      "episode_ids": [
+        11
+      ],
+      "id": 11,
+      "rule": "Una neurona no es un archivo de imagen o texto: la información se representa mediante patrones distribuidos de actividad y plasticidad sináptica.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:31.878199+00:00",
+      "episode_ids": [
+        10
+      ],
+      "id": 10,
+      "rule": "Una página agotó el timeout y otra devolvió HTTP 403; el verificador rechazó la evidencia incompleta.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:29.876338+00:00",
+      "episode_ids": [
+        9
+      ],
+      "id": 9,
+      "rule": "Lección del agente: corrige el error anterior investigando example.com, extrae el título y guarda captura y evidencia SHA256.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:28.176313+00:00",
+      "episode_ids": [
+        8
+      ],
+      "id": 8,
+      "rule": "url_policy_rejected: Usar una URL HTTP/S pública; la política bloquea loopback y redes privadas.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:27.276295+00:00",
+      "episode_ids": [
+        7
+      ],
+      "id": 7,
+      "rule": "Crea un avatar futbolístico estilizado de CR7 inspirado en la foto de referencia: camiseta roja de Portugal, detalles verdes, pantalón corto verde, dorsal 7 y brazos cruzados. Ejecuta Blender headless, genera el PNG y el archivo .blend, y v",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:26.376715+00:00",
+      "episode_ids": [
+        6
+      ],
+      "id": 6,
+      "rule": "Reducir T12 a 16 samples; render local verificado en 10,71 s con paleta 0,8503 y 12/12 checks.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:25.476321+00:00",
+      "episode_ids": [
+        5
+      ],
+      "id": 5,
+      "rule": "La CPU gratuita de Render no completó 48 samples de Cycles dentro de 180 s.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:24.478991+00:00",
+      "episode_ids": [
+        4
+      ],
+      "id": 4,
+      "rule": "Usar libxrandr2, libglib2.0-0t64, libatk1.0-0t64, libatk-bridge2.0-0t64, libcups2t64 y libasound2t64.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:23.476281+00:00",
+      "episode_ids": [
+        3
+      ],
+      "id": 3,
+      "rule": "Los nombres usados no correspondían a Debian 13: libxrandr2 y variantes t64.",
+      "status": "verificada"
+    },
+    {
+      "created_at": "2026-12-07T03:46:22.576333+00:00",
+      "episode_ids": [
+        2
+      ],
+      "id": 2,
+      "rule": "Instalar xz-utils en la misma etapa antes de ejecutar tar -xJf.",
+      "status": "verificada"
+    }
+  ],
+  "metrics": {
+    "consult_p95_ms": null,
+    "episodes": 31,
+    "failures": 12,
+    "hypotheses": 4,
+    "learning_ratio": 0.8709677419354839,
+    "memory_bytes": 274432,
+    "operational_errors": 6,
+    "real_failures": 12,
+    "reduction_vs_c0": 0.8333333333333334,
+    "repeated_error_rate": 0.16666666666666666,
+    "repeated_errors": 2,
+    "simulated_failures": 0,
+    "success_rate": 0.6129032258064516,
+    "successes": 19,
+    "verified_lessons": 27
+  },
+  "notice": "Memoria compartida del Estudiante. Solo las lecciones verificadas deben tratarse como conocimiento experto.",
+  "schema": "estudiante.brain.snapshot.v1",
+  "trace": [
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:20.956068+00:00",
+      "detail": "Restaurar episodio verificado #1 desde snapshot.",
+      "elapsed_ms": 0.0,
+      "episode_id": 1,
+      "id": 1,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-1",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615180955780483",
+      "sequence": 1,
+      "source": "agente externo snapshot-restore/predeploy-snapshot",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "AGENT",
+      "title": "Enseñanza recibida de snapshot-restore/predeploy-snapshot"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:21.976693+00:00",
+      "detail": "Episodio #1 · snapshot-restore/predeploy-snapshot · 32 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 2,
+      "metadata": {
+        "active_kc": [
+          98,
+          259,
+          694,
+          761,
+          1196,
+          1283,
+          1794,
+          1876
+        ],
+        "backend": "C3",
+        "changed_synapses": 32,
+        "current_risk": 0.7685247834990176,
+        "episode_id": 1,
+        "learning_mode": "castigo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615180955780483",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:22.186752+00:00",
+      "detail": "Restaurar episodio verificado #2 desde snapshot.",
+      "elapsed_ms": 0.0,
+      "episode_id": 2,
+      "id": 3,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-2",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615182186529848",
+      "sequence": 1,
+      "source": "agente externo snapshot-restore/predeploy-snapshot",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Enseñanza recibida de snapshot-restore/predeploy-snapshot"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:22.976555+00:00",
+      "detail": "Episodio #2 · snapshot-restore/predeploy-snapshot · 48 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 4,
+      "metadata": {
+        "active_kc": [
+          330,
+          694,
+          761,
+          1283,
+          1313,
+          1736,
+          1794,
+          1833
+        ],
+        "backend": "C3",
+        "changed_synapses": 48,
+        "current_risk": 0.5448788923735801,
+        "episode_id": 2,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615182186529848",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:23.246671+00:00",
+      "detail": "Restaurar episodio verificado #3 desde snapshot.",
+      "elapsed_ms": 0.0,
+      "episode_id": 3,
+      "id": 5,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-3",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615183246523376",
+      "sequence": 1,
+      "source": "agente externo snapshot-restore/predeploy-snapshot",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "AGENT",
+      "title": "Enseñanza recibida de snapshot-restore/predeploy-snapshot"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:24.076500+00:00",
+      "detail": "Episodio #3 · snapshot-restore/predeploy-snapshot · 72 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 6,
+      "metadata": {
+        "active_kc": [
+          79,
+          259,
+          533,
+          820,
+          1247,
+          1283,
+          1498,
+          1576
+        ],
+        "backend": "C3",
+        "changed_synapses": 72,
+        "current_risk": 0.7871782910626082,
+        "episode_id": 3,
+        "learning_mode": "castigo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615183246523376",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:24.258490+00:00",
+      "detail": "Restaurar episodio verificado #4 desde snapshot.",
+      "elapsed_ms": 0.0,
+      "episode_id": 4,
+      "id": 7,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-4",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615184258331915",
+      "sequence": 1,
+      "source": "agente externo snapshot-restore/predeploy-snapshot",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Enseñanza recibida de snapshot-restore/predeploy-snapshot"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:24.976534+00:00",
+      "detail": "Episodio #4 · snapshot-restore/predeploy-snapshot · 96 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 8,
+      "metadata": {
+        "active_kc": [
+          259,
+          533,
+          809,
+          1306,
+          1463,
+          1791,
+          1802,
+          1952
+        ],
+        "backend": "C3",
+        "changed_synapses": 96,
+        "current_risk": 0.467047832658105,
+        "episode_id": 4,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615184258331915",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:25.256512+00:00",
+      "detail": "Restaurar episodio verificado #5 desde snapshot.",
+      "elapsed_ms": 0.0,
+      "episode_id": 5,
+      "id": 9,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-5",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615185256374320",
+      "sequence": 1,
+      "source": "agente externo snapshot-restore/predeploy-snapshot",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "AGENT",
+      "title": "Enseñanza recibida de snapshot-restore/predeploy-snapshot"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:25.976478+00:00",
+      "detail": "Episodio #5 · snapshot-restore/predeploy-snapshot · 128 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 10,
+      "metadata": {
+        "active_kc": [
+          88,
+          224,
+          451,
+          874,
+          1172,
+          1481,
+          1570,
+          1910
+        ],
+        "backend": "C3",
+        "changed_synapses": 128,
+        "current_risk": 0.7685247834990176,
+        "episode_id": 5,
+        "learning_mode": "castigo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615185256374320",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:26.077149+00:00",
+      "detail": "Restaurar episodio verificado #6 desde snapshot.",
+      "elapsed_ms": 0.0,
+      "episode_id": 6,
+      "id": 11,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-6",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615186076999163",
+      "sequence": 1,
+      "source": "agente externo snapshot-restore/predeploy-snapshot",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Enseñanza recibida de snapshot-restore/predeploy-snapshot"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:26.784096+00:00",
+      "detail": "Episodio #6 · snapshot-restore/predeploy-snapshot · 144 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 12,
+      "metadata": {
+        "active_kc": [
+          22,
+          451,
+          636,
+          984,
+          987,
+          1172,
+          1570,
+          1910
+        ],
+        "backend": "C3",
+        "changed_synapses": 144,
+        "current_risk": 0.5448788923735801,
+        "episode_id": 6,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615186076999163",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "AGENT",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:27.076977+00:00",
+      "detail": "Restaurar episodio original #7 desde respaldo local verificable.",
+      "elapsed_ms": 0.0,
+      "episode_id": 7,
+      "id": 13,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-7",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615187076741557",
+      "sequence": 1,
+      "source": "agente externo arena-restore/scripted-restore",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Enseñanza recibida de arena-restore/scripted-restore"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:27.877404+00:00",
+      "detail": "Episodio #7 · arena-restore/scripted-restore · 164 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 14,
+      "metadata": {
+        "active_kc": [
+          211,
+          451,
+          714,
+          835,
+          1172,
+          1428,
+          1570,
+          1754
+        ],
+        "backend": "C3",
+        "changed_synapses": 164,
+        "current_risk": 0.467047832658105,
+        "episode_id": 7,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615187076741557",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:28.043741+00:00",
+      "detail": "Restaurar episodio original #8 desde respaldo local verificable.",
+      "elapsed_ms": 0.0,
+      "episode_id": 8,
+      "id": 15,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-8",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615188043600561",
+      "sequence": 1,
+      "source": "agente externo arena-restore/scripted-restore",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "T13",
+      "title": "Enseñanza recibida de arena-restore/scripted-restore"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:28.976536+00:00",
+      "detail": "Episodio #8 · arena-restore/scripted-restore · 196 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 16,
+      "metadata": {
+        "active_kc": [
+          157,
+          699,
+          1195,
+          1610,
+          1671,
+          1890,
+          1926,
+          1990
+        ],
+        "backend": "C3",
+        "changed_synapses": 196,
+        "current_risk": 0.7685247834990176,
+        "episode_id": 8,
+        "learning_mode": "castigo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615188043600561",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:29.567142+00:00",
+      "detail": "Restaurar episodio original #9 desde respaldo local verificable.",
+      "elapsed_ms": 0.0,
+      "episode_id": 9,
+      "id": 17,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-9",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615189566972731",
+      "sequence": 1,
+      "source": "agente externo arena-restore/scripted-restore",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Enseñanza recibida de arena-restore/scripted-restore"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:30.679358+00:00",
+      "detail": "Episodio #9 · arena-restore/scripted-restore · 212 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 18,
+      "metadata": {
+        "active_kc": [
+          286,
+          699,
+          1195,
+          1422,
+          1610,
+          1728,
+          1892,
+          1926
+        ],
+        "backend": "C3",
+        "changed_synapses": 212,
+        "current_risk": 0.5448788923735801,
+        "episode_id": 9,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615189566972731",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:31.478839+00:00",
+      "detail": "Investiga científicamente dónde se almacenan los recuerdos, qué representa cada neurona y si existen células de concepto. Contrasta engrams distribuidos, plasticidad sináptica y consolidación hipocampo-cortical. Guarda capturas y evidencia SHA256.",
+      "elapsed_ms": 0.0,
+      "episode_id": 10,
+      "id": 19,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-10",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615191477722129",
+      "sequence": 1,
+      "source": "agente externo arena-agent/multi-llm",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "T13",
+      "title": "Enseñanza recibida de arena-agent/multi-llm"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:32.480616+00:00",
+      "detail": "Episodio #10 · arena-agent/multi-llm · 244 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 20,
+      "metadata": {
+        "active_kc": [
+          565,
+          769,
+          779,
+          1081,
+          1200,
+          1381,
+          1456,
+          1874
+        ],
+        "backend": "C3",
+        "changed_synapses": 244,
+        "current_risk": 0.7685247834990176,
+        "episode_id": 10,
+        "learning_mode": "castigo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615191477722129",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:33.472266+00:00",
+      "detail": "¿Qué almacena una neurona: imagen, texto o concepto?",
+      "elapsed_ms": 0.0,
+      "episode_id": 11,
+      "id": 21,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-11",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615193472120599",
+      "sequence": 1,
+      "source": "agente externo arena-agent/multi-llm",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "RESEARCH_MEMORY",
+      "title": "Enseñanza recibida de arena-agent/multi-llm"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:34.276743+00:00",
+      "detail": "Episodio #11 · arena-agent/multi-llm · 276 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 22,
+      "metadata": {
+        "active_kc": [
+          482,
+          698,
+          783,
+          1084,
+          1140,
+          1561,
+          1828,
+          1908
+        ],
+        "backend": "C3",
+        "changed_synapses": 276,
+        "current_risk": 0.3543436937742046,
+        "episode_id": 11,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615193472120599",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "RESEARCH_MEMORY",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:35.178232+00:00",
+      "detail": "¿Qué almacena una neurona: imagen, texto o concepto?",
+      "elapsed_ms": 0.0,
+      "episode_id": 12,
+      "id": 23,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-12",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615195176907655",
+      "sequence": 1,
+      "source": "agente externo arena-agent/multi-llm",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "RESEARCH_MEMORY",
+      "title": "Enseñanza recibida de arena-agent/multi-llm"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:36.076612+00:00",
+      "detail": "Episodio #12 · arena-agent/multi-llm · 300 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 24,
+      "metadata": {
+        "active_kc": [
+          781,
+          796,
+          834,
+          1206,
+          1289,
+          1456,
+          1610,
+          1753
+        ],
+        "backend": "C3",
+        "changed_synapses": 300,
+        "current_risk": 0.4380696484811333,
+        "episode_id": 12,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615195176907655",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "RESEARCH_MEMORY",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:36.677098+00:00",
+      "detail": "¿Qué almacena una neurona: imagen, texto o concepto?",
+      "elapsed_ms": 0.0,
+      "episode_id": 13,
+      "id": 25,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-13",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615196676944347",
+      "sequence": 1,
+      "source": "agente externo arena-agent/multi-llm",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "RESEARCH_MEMORY",
+      "title": "Enseñanza recibida de arena-agent/multi-llm"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:37.380266+00:00",
+      "detail": "Episodio #13 · arena-agent/multi-llm · 324 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 26,
+      "metadata": {
+        "active_kc": [
+          146,
+          565,
+          693,
+          756,
+          1137,
+          1332,
+          1445,
+          1456
+        ],
+        "backend": "C3",
+        "changed_synapses": 324,
+        "current_risk": 0.4380696484811333,
+        "episode_id": 13,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615196676944347",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "RESEARCH_MEMORY",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:38.355922+00:00",
+      "detail": "¿Qué almacena una neurona: imagen, texto o concepto?",
+      "elapsed_ms": 0.0,
+      "episode_id": 14,
+      "id": 27,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-14",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615198355708042",
+      "sequence": 1,
+      "source": "agente externo arena-agent/multi-llm",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "RESEARCH_MEMORY",
+      "title": "Enseñanza recibida de arena-agent/multi-llm"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:39.077095+00:00",
+      "detail": "Episodio #14 · arena-agent/multi-llm · 344 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 28,
+      "metadata": {
+        "active_kc": [
+          601,
+          903,
+          975,
+          1289,
+          1332,
+          1364,
+          1456,
+          1636
+        ],
+        "backend": "C3",
+        "changed_synapses": 344,
+        "current_risk": 0.33409981306442726,
+        "episode_id": 14,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615198355708042",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "RESEARCH_MEMORY",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:39.971315+00:00",
+      "detail": "¿Qué almacena una neurona: imagen, texto o concepto?",
+      "elapsed_ms": 0.0,
+      "episode_id": 15,
+      "id": 29,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-15",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615199971152951",
+      "sequence": 1,
+      "source": "agente externo arena-agent/multi-llm",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "RESEARCH_MEMORY",
+      "title": "Enseñanza recibida de arena-agent/multi-llm"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:40.676378+00:00",
+      "detail": "Episodio #15 · arena-agent/multi-llm · 364 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 30,
+      "metadata": {
+        "active_kc": [
+          91,
+          482,
+          781,
+          794,
+          881,
+          1028,
+          1908,
+          1932
+        ],
+        "backend": "C3",
+        "changed_synapses": 364,
+        "current_risk": 0.2905941847446565,
+        "episode_id": 15,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615199971152951",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "RESEARCH_MEMORY",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:41.576223+00:00",
+      "detail": "Mantener el cerebro compartido online y preservar cada paso de aprendizaje.",
+      "elapsed_ms": 0.0,
+      "episode_id": 16,
+      "id": 31,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-16",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615201576066234",
+      "sequence": 1,
+      "source": "agente externo arena-agent/multi-llm",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "OPS_RENDER",
+      "title": "Enseñanza recibida de arena-agent/multi-llm"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:42.476127+00:00",
+      "detail": "Episodio #16 · arena-agent/multi-llm · 396 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 32,
+      "metadata": {
+        "active_kc": [
+          314,
+          1006,
+          1047,
+          1221,
+          1391,
+          1631,
+          1686,
+          1978
+        ],
+        "backend": "C3",
+        "changed_synapses": 396,
+        "current_risk": 0.7685247834990176,
+        "episode_id": 16,
+        "learning_mode": "castigo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615201576066234",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "OPS_RENDER",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:43.078595+00:00",
+      "detail": "Restaurar episodio verificado #17 desde snapshot.",
+      "elapsed_ms": 0.0,
+      "episode_id": 17,
+      "id": 33,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-17",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615203077050948",
+      "sequence": 1,
+      "source": "agente externo snapshot-restore/predeploy-optimized-snapshot",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "T12",
+      "title": "Enseñanza recibida de snapshot-restore/predeploy-optimized-snapshot"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:43.976584+00:00",
+      "detail": "Episodio #17 · snapshot-restore/predeploy-optimized-snapshot · 420 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 34,
+      "metadata": {
+        "active_kc": [
+          113,
+          491,
+          509,
+          835,
+          1068,
+          1177,
+          1754,
+          1819
+        ],
+        "backend": "C3",
+        "changed_synapses": 420,
+        "current_risk": 0.7576796390037049,
+        "episode_id": 17,
+        "learning_mode": "castigo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615203077050948",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:44.760730+00:00",
+      "detail": "Ejecutar CR7 v4 optimizado en Render free.",
+      "elapsed_ms": 0.0,
+      "episode_id": 18,
+      "id": 35,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-18",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615204760585774",
+      "sequence": 1,
+      "source": "agente externo arena-agent/render-online",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "T12",
+      "title": "Enseñanza recibida de arena-agent/render-online"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:45.185464+00:00",
+      "detail": "Episodio #18 · arena-agent/render-online · 432 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 36,
+      "metadata": {
+        "active_kc": [
+          284,
+          428,
+          491,
+          509,
+          835,
+          1068,
+          1260,
+          1819
+        ],
+        "backend": "C3",
+        "changed_synapses": 432,
+        "current_risk": 0.8157778937429687,
+        "episode_id": 18,
+        "learning_mode": "castigo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615204760585774",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:46.060711+00:00",
+      "detail": "Construir y verificar CR7 v4 macroscópico antes de enseñarlo.",
+      "elapsed_ms": 0.0,
+      "episode_id": 19,
+      "id": 37,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-19",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615206060568903",
+      "sequence": 1,
+      "source": "agente externo arena-agent/sandbox-verified",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Enseñanza recibida de arena-agent/sandbox-verified"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:46.877790+00:00",
+      "detail": "Episodio #19 · arena-agent/sandbox-verified · 452 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 38,
+      "metadata": {
+        "active_kc": [
+          113,
+          624,
+          627,
+          1177,
+          1408,
+          1424,
+          1523,
+          1754
+        ],
+        "backend": "C3",
+        "changed_synapses": 452,
+        "current_risk": 0.4865032795436883,
+        "episode_id": 19,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615206060568903",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:47.377191+00:00",
+      "detail": "Investigar qué almacena una neurona y validar el informe.",
+      "elapsed_ms": 0.0,
+      "episode_id": 20,
+      "id": 39,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-20",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615207377010637",
+      "sequence": 1,
+      "source": "agente externo arena-agent/sandbox-verified",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Enseñanza recibida de arena-agent/sandbox-verified"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:48.276461+00:00",
+      "detail": "Episodio #20 · arena-agent/sandbox-verified · 472 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 40,
+      "metadata": {
+        "active_kc": [
+          211,
+          1279,
+          1330,
+          1332,
+          1344,
+          1456,
+          1725,
+          1769
+        ],
+        "backend": "C3",
+        "changed_synapses": 472,
+        "current_risk": 0.2926889677397382,
+        "episode_id": 20,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615207377010637",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T13",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:49.073084+00:00",
+      "detail": "Comparar atención densa, lineal, dispersa y recurrencia diagonal en CPU.",
+      "elapsed_ms": 0.0,
+      "episode_id": 21,
+      "id": 41,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-21",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615209072945095",
+      "sequence": 1,
+      "source": "agente externo arena-agent/sandbox-verified",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "AI_EFFICIENCY",
+      "title": "Enseñanza recibida de arena-agent/sandbox-verified"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:49.979334+00:00",
+      "detail": "Episodio #21 · arena-agent/sandbox-verified · 500 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 42,
+      "metadata": {
+        "active_kc": [
+          627,
+          664,
+          669,
+          869,
+          910,
+          1062,
+          1340,
+          1517
+        ],
+        "backend": "C3",
+        "changed_synapses": 500,
+        "current_risk": 0.3323667428828846,
+        "episode_id": 21,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615209072945095",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "AI_EFFICIENCY",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:50.757048+00:00",
+      "detail": "Medir y aplicar neurogénesis KC verificada.",
+      "elapsed_ms": 0.0,
+      "episode_id": 22,
+      "id": 43,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-22",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615210756892861",
+      "sequence": 1,
+      "source": "agente externo arena-agent/estudiante-c3",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "ARCHITECTURE",
+      "title": "Enseñanza recibida de arena-agent/estudiante-c3"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:51.582301+00:00",
+      "detail": "Episodio #22 · arena-agent/estudiante-c3 · 528 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 44,
+      "metadata": {
+        "active_kc": [
+          205,
+          373,
+          861,
+          1171,
+          1344,
+          1359,
+          1598,
+          1920
+        ],
+        "backend": "C3",
+        "changed_synapses": 528,
+        "current_risk": 0.33236674288288415,
+        "episode_id": 22,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615210756892861",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "ARCHITECTURE",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:52.556398+00:00",
+      "detail": "Verificar neurogénesis KC con benchmark y reconstrucción.",
+      "elapsed_ms": 0.0,
+      "episode_id": 23,
+      "id": 45,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-23",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615212556215413",
+      "sequence": 1,
+      "source": "agente externo arena-agent/estudiante-c3",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "ARCHITECTURE",
+      "title": "Enseñanza recibida de arena-agent/estudiante-c3"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:53.486298+00:00",
+      "detail": "Episodio #23 · arena-agent/estudiante-c3 · 536 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 46,
+      "metadata": {
+        "active_kc": [
+          205,
+          373,
+          861,
+          1171,
+          1219,
+          1278,
+          1344,
+          1598
+        ],
+        "backend": "C3",
+        "changed_synapses": 536,
+        "current_risk": 0.2121941531400301,
+        "episode_id": 23,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615212556215413",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "ARCHITECTURE",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:54.457949+00:00",
+      "detail": "Analizar la frontera calidad-latencia-memoria de alternativas a atención densa.",
+      "elapsed_ms": 0.0,
+      "episode_id": 24,
+      "id": 47,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-24",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615214457696682",
+      "sequence": 1,
+      "source": "agente externo arena-agent/sandbox-verified",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "AI_EFFICIENCY",
+      "title": "Enseñanza recibida de arena-agent/sandbox-verified"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:55.379118+00:00",
+      "detail": "Episodio #24 · arena-agent/sandbox-verified · 564 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 48,
+      "metadata": {
+        "active_kc": [
+          299,
+          437,
+          461,
+          627,
+          696,
+          829,
+          1300,
+          1531
+        ],
+        "backend": "C3",
+        "changed_synapses": 564,
+        "current_risk": 0.3048622483302613,
+        "episode_id": 24,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615214457696682",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "AI_EFFICIENCY",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:56.277900+00:00",
+      "detail": "Mejorar manos, dedos, musculatura, rostro y simetría macroscópica frente a la foto original.",
+      "elapsed_ms": 0.0,
+      "episode_id": 25,
+      "id": 49,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-25",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615216277507205",
+      "sequence": 1,
+      "source": "agente externo arena-agent/sandbox-verified",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Enseñanza recibida de arena-agent/sandbox-verified"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:56.785077+00:00",
+      "detail": "Episodio #25 · arena-agent/sandbox-verified · 588 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 50,
+      "metadata": {
+        "active_kc": [
+          141,
+          253,
+          272,
+          624,
+          1570,
+          1627,
+          1919,
+          1959
+        ],
+        "backend": "C3",
+        "changed_synapses": 588,
+        "current_risk": 0.3561302315118341,
+        "episode_id": 25,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615216277507205",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:57.658271+00:00",
+      "detail": "Proponer y enseñar una mejora anatómica para CR7 v5.",
+      "elapsed_ms": 0.0,
+      "episode_id": 26,
+      "id": 51,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-26",
+        "verified": false
+      },
+      "run_id": "external-teach-1796615217658122265",
+      "sequence": 1,
+      "source": "agente externo claude-ai/claude",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "T12",
+      "title": "Enseñanza recibida de claude-ai/claude"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:57.885857+00:00",
+      "detail": "Episodio #26 · claude-ai/claude · 588 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 52,
+      "metadata": {
+        "active_kc": [
+          130,
+          624,
+          939,
+          969,
+          1045,
+          1125,
+          1660,
+          1819
+        ],
+        "backend": "C3",
+        "changed_synapses": 588,
+        "current_risk": 0.5093739015216607,
+        "episode_id": 26,
+        "learning_mode": "castigo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615217658122265",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Hipótesis externa registrada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:58.658273+00:00",
+      "detail": "Ejecutar y verificar selectivamente la propuesta anatómica de Claude.",
+      "elapsed_ms": 0.0,
+      "episode_id": 27,
+      "id": 53,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-27",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615218658124765",
+      "sequence": 1,
+      "source": "agente externo arena-agent/sandbox-verified",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Enseñanza recibida de arena-agent/sandbox-verified"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:46:59.379470+00:00",
+      "detail": "Episodio #27 · arena-agent/sandbox-verified · 600 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 54,
+      "metadata": {
+        "active_kc": [
+          141,
+          272,
+          624,
+          776,
+          835,
+          1581,
+          1745,
+          1959
+        ],
+        "backend": "C3",
+        "changed_synapses": 600,
+        "current_risk": 0.2974751671706438,
+        "episode_id": 27,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615218658124765",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:47:00.254533+00:00",
+      "detail": "Prueba de conectividad MCP; no es una lección anatómica.",
+      "elapsed_ms": 0.0,
+      "episode_id": 28,
+      "id": 55,
+      "metadata": {
+        "external_id": "restore-permissions-2026-12-04-28",
+        "verified": false
+      },
+      "run_id": "external-teach-1796615220254367873",
+      "sequence": 1,
+      "source": "agente externo arena-verification/mcp-smoke-test",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "T12",
+      "title": "Enseñanza recibida de arena-verification/mcp-smoke-test"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:47:00.477892+00:00",
+      "detail": "Episodio #28 · arena-verification/mcp-smoke-test · 600 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 56,
+      "metadata": {
+        "active_kc": [
+          206,
+          287,
+          509,
+          939,
+          969,
+          1045,
+          1428,
+          1523
+        ],
+        "backend": "C3",
+        "changed_synapses": 600,
+        "current_risk": 0.5149955016194101,
+        "episode_id": 28,
+        "learning_mode": "castigo",
+        "total_synapses": 32000
+      },
+      "run_id": "external-teach-1796615220254367873",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Hipótesis externa registrada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:48:04.328953+00:00",
+      "detail": "mut-kc-neurogenesis-32 · benchmark verificado · núcleo 2032 KC.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 57,
+      "metadata": {
+        "core": {
+          "eta": 0.6,
+          "kc_per_pattern": 8,
+          "max_weight": 1.0985000000000003,
+          "mean_dan": 0.25,
+          "mean_weight": 0.5002786441929135,
+          "min_weight": 0.08000000000000002,
+          "n_dan": 4,
+          "n_kc": 2032,
+          "n_mbon": 16,
+          "n_pn": 256,
+          "parameters": 554736,
+          "pn_per_kc": 16,
+          "state_bytes": 2365280
+        },
+        "mutation": {
+          "after_episode_id": null,
+          "applied_at": "2026-12-07T03:48:04.311872+00:00",
+          "backend": "C3",
+          "created_at": "2026-12-07T03:47:01.360769+00:00",
+          "evidence": {
+            "baseline": {
+              "latency_ms": 5600.806231,
+              "n_kc": 2000,
+              "state_bytes": 2328032
+            },
+            "benchmark_passed": true,
+            "benchmark_sha256": "1fcc7f3bd285fc73fd20a7d5a561233a9b36bab2000bf299900a073bb3bffb8d",
+            "candidate": {
+              "latency_ms": 6500.112815,
+              "latency_ratio": 1.1605673445766456,
+              "mean_abs_valence_delta": 0.0,
+              "memory_ratio": 1.0159997800717515,
+              "n_kc": 2032,
+              "quality_delta": -0.0,
+              "state_bytes": 2365280
+            },
+            "episode_id": 28,
+            "mutation_id": "mut-kc-neurogenesis-32",
+            "mutation_kind": "neurogenesis",
+            "mutation_params": {
+              "new_kc": 32
+            },
+            "provenance": "Ejecutado por BrainService sobre una copia del núcleo aprendido; el original no se modifica.",
+            "rejection_reasons": [],
+            "schema": "estudiante.c3.mutation_benchmark.v1",
+            "seed": 7
+          },
+          "hypothesis": "Más capacidad de código disperso puede reducir solapamientos sin cambiar la densidad por patrón.",
+          "id": "mut-kc-neurogenesis-32",
+          "kind": "neurogenesis",
+          "params": {
+            "new_kc": 32
+          },
+          "status": "applied",
+          "title": "Añadir 32 KC dispersas"
+        }
+      },
+      "run_id": "evolution-1796615284328575035",
+      "sequence": 1,
+      "source": "evolución C3",
+      "stage": "evolution",
+      "status": "ok",
+      "task_id": "ARCHITECTURE",
+      "title": "Mutación arquitectónica aplicada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:48:24.365539+00:00",
+      "detail": "Prueba de permisos",
+      "elapsed_ms": 0.0,
+      "episode_id": 29,
+      "id": 58,
+      "metadata": {
+        "external_id": "permission-proposal-2026-12-04",
+        "verified": false
+      },
+      "run_id": "external-teach-1796615304365351024",
+      "sequence": 1,
+      "source": "agente externo permission-test/test",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "T12",
+      "title": "Enseñanza recibida de permission-test/test"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:48:25.077455+00:00",
+      "detail": "Episodio #29 · permission-test/test · 600 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 59,
+      "metadata": {
+        "active_kc": [
+          206,
+          287,
+          509,
+          939,
+          969,
+          1045,
+          1428,
+          1523
+        ],
+        "backend": "C3",
+        "changed_synapses": 600,
+        "current_risk": 0.5149955016194101,
+        "episode_id": 29,
+        "learning_mode": "castigo",
+        "total_synapses": 32512
+      },
+      "run_id": "external-teach-1796615304365351024",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Hipótesis externa registrada"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:48:25.954321+00:00",
+      "detail": "Prueba de permisos",
+      "elapsed_ms": 0.0,
+      "episode_id": 30,
+      "id": 60,
+      "metadata": {
+        "external_id": "permission-verified-2026-12-04",
+        "verified": true
+      },
+      "run_id": "external-teach-1796615305954133483",
+      "sequence": 1,
+      "source": "agente externo permission-test/test",
+      "stage": "agent",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Enseñanza recibida de permission-test/test"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:48:26.876469+00:00",
+      "detail": "Episodio #30 · permission-test/test · 620 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 61,
+      "metadata": {
+        "active_kc": [
+          206,
+          287,
+          509,
+          939,
+          969,
+          1045,
+          1428,
+          1523
+        ],
+        "backend": "C3",
+        "changed_synapses": 620,
+        "current_risk": 0.3723846858469374,
+        "episode_id": 30,
+        "learning_mode": "refuerzo_positivo",
+        "total_synapses": 32512
+      },
+      "run_id": "external-teach-1796615305954133483",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Aprendizaje externo aplicado"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:57:36.228993+00:00",
+      "detail": "Auditar CR7 v6 y preparar v7 sin modificar geometría.",
+      "elapsed_ms": 0.0,
+      "episode_id": 31,
+      "id": 62,
+      "metadata": {
+        "external_id": "CR7-V7-AUDIT-001",
+        "verified": false
+      },
+      "run_id": "external-teach-1796615856228857318",
+      "sequence": 1,
+      "source": "agente externo claude/arena-agent-audit",
+      "stage": "agent",
+      "status": "error",
+      "task_id": "T12",
+      "title": "Enseñanza recibida de claude/arena-agent-audit"
+    },
+    {
+      "backend": "C3",
+      "created_at": "2026-12-07T03:57:36.386944+00:00",
+      "detail": "Episodio #31 · claude/arena-agent-audit · 620 sinapsis modificadas.",
+      "elapsed_ms": 0.0,
+      "episode_id": null,
+      "id": 63,
+      "metadata": {
+        "active_kc": [
+          141,
+          247,
+          497,
+          1165,
+          1200,
+          1474,
+          1779,
+          1845
+        ],
+        "backend": "C3",
+        "changed_synapses": 620,
+        "current_risk": 0.4943752372926744,
+        "episode_id": 31,
+        "learning_mode": "castigo",
+        "total_synapses": 32512
+      },
+      "run_id": "external-teach-1796615856228857318",
+      "sequence": 2,
+      "source": "cerebro C3",
+      "stage": "learning",
+      "status": "ok",
+      "task_id": "T12",
+      "title": "Hipótesis externa registrada"
+    }
+  ]
+}
