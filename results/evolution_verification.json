@@ -34,9 +34,9 @@
         1000
       ],
       "materials": 24,
-      "reference_palette_similarity": 0.8823529370129108,
+      "reference_palette_similarity": 0.8843137212097645,
       "reference_red_coverage": 0.2144775390625,
-      "rendered_red_coverage": 0.02496337890625,
+      "rendered_red_coverage": 0.02508544921875,
       "reference_green_coverage": 0.0712890625,
       "rendered_green_coverage": 0.02276611328125,
       "identity_verified": false,
@@ -49,7 +49,13 @@
       ]
     },
     "identity_verified": false,
-    "visual_note": "Estilizado procedural; no es una reproducción fotográfica ni verificación biométrica."
+    "visual_note": "Estilizado procedural; no es una reproducción fotográfica ni verificación biométrica.",
+    "local_elapsed_ms": 19345.4511969976,
+    "render_samples": [
+      12,
+      12
+    ],
+    "max_bounces": 4
   },
   "ai_efficiency": {
     "scope": "Toy CPU de recuperación asociativa; no compara LLM entrenados ni prueba superioridad universal. projection_parameters es una cuenta teórica de proyecciones, no parámetros entrenados.",
@@ -94,10 +100,10 @@
     "js_errors": []
   },
   "sha256": {
-    "results/cr7_evolucion_macro.png": "9a19c7d2bd895b2f17f364b21029087ae2a9d818c035d55e1828fa4d4ba89914",
-    "results/render_t12_cr7_macroscopic.png": "53d27a1cefd833c444344356df426bfa78ce504fae76877c85f27e80816892de",
-    "results/render_t12_cr7_macroscopic_detail.png": "98ac4d3d12488ed95c4e34f8e236001634e4e0f402fcc584a17b6bf2b94e10cc",
-    "results/render_t12_cr7_macroscopic.blend": "220b3efe3763333e7cb4f11a2a1f40c0b2ef960ff5590dbffa102a2ff4ba0c95",
+    "results/cr7_evolucion_macro.png": "214e2c111a2dccf26ba835d9229b086fb1ab3cc7ec5546c38909e88c96a91f1c",
+    "results/render_t12_cr7_macroscopic.png": "a42baa049c4a3e7aff7cb70a636750705fbcb2adac4922b3776ab9e062100325",
+    "results/render_t12_cr7_macroscopic_detail.png": "65ff41274d8dece546bc39d55a9aa64aa561a07e7ce438492895da2678c86837",
+    "results/render_t12_cr7_macroscopic.blend": "71123886c29c8663901ae27cde92aaf6e9f8525a7fbf437350f83cebb144e805",
     "results/ai_efficiency/ai_efficiency.json": "45f501956930c9b99aa6d95163e3cfd6f65ee9172583ed0c8fc785fffb5cb522",
     "results/c3_server_benchmark.json": "cd36df117b179cc3916cb683a73b055f92d397bfee55b21ed540868e44e9b3b2"
   }
