@@ -999,16 +999,22 @@ class BrainService:
     def brain_snapshot(self, backend: str = "C3", limit: int = 100) -> dict[str, Any]:
         backend = backend.upper()
         state = self.state(backend)
+        limit = min(1000, max(1, int(limit)))
         with self._lock:
-            contributions = self.get(backend).memory.list_contributions(limit=limit)
+            memory = self.get(backend).memory
+            contributions = memory.list_contributions(limit=limit)
+            episodes = [self._episode_dict(episode) for episode in memory.list_episodes(limit=limit)]
+            lessons = [{"id": lesson.id, "episode_ids": lesson.episode_ids, "rule": lesson.rule,
+                        "status": lesson.status, "created_at": lesson.created_at}
+                       for lesson in memory.list_lessons()[:limit]]
         return {
             "schema": "estudiante.brain.snapshot.v1",
             "backend": backend,
             "capabilities": self.brain_capabilities(backend),
             "metrics": state["metrics"],
             "core": state["core"],
-            "episodes": state["episodes"],
-            "lessons": state["lessons"],
+            "episodes": episodes,
+            "lessons": lessons,
             "trace": state["trace"],
             "contributions": [item.to_dict() for item in contributions],
             "artifacts": self._workspace_artifacts(backend, limit=limit),
