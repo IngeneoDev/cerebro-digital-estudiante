@@ -54,8 +54,10 @@ def export_c3(client, output):
                   'excludes':['other_backends','workspace_artifacts','jobs','credentials']}
         temp=Path(tmp)/'checkpoint.zip'
         with zipfile.ZipFile(temp,'w',compression=zipfile.ZIP_DEFLATED) as z:
-            for name,data in files.items(): z.writestr(name,data)
-            z.writestr('manifest.json',json.dumps(manifest,sort_keys=True).encode())
+            for name,data in [*files.items(), ('manifest.json', json.dumps(manifest,sort_keys=True).encode())]:
+                info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                z.writestr(info, data)
         # no replace: por seguridad jamás sobrescribir un checkpoint previo
         os.link(temp, output)
     return manifest

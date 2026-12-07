@@ -33,3 +33,13 @@ Se guardó una copia y se comprobó lectura/hash e idempotencia en PostgreSQL **
 2. Diseñar integración transaccional de memoria, estado del núcleo y object storage, o un mecanismo duradero equivalente, con límites de tamaño, protección de secretos y control de acceso.
 3. Configurar credenciales directamente como secretos del servidor y verificar un backup remoto y una restauración real en otro entorno. No activar un despliegue destructivo hasta tener una copia y rollback verificables.
 4. Integrar la evidencia entre API/MCP y PostgreSQL. Ninguna de las piezas de prueba de este documento hace que los agentes externos vean automáticamente los checkpoints o propuestas de staging.
+
+## Ronda posterior: ensayo integral local
+
+Se consultó Estudiante antes de actuar. Riesgo heurístico devuelto: `0.5374298453`; no es una probabilidad calibrada ni una verificación.
+
+Se añadió `postgres_c3.py` y se probó en un PostgreSQL local real: capturar C3, almacenar el archivo en tabla staging, cerrar la instancia local y restaurar a otra raíz vacía. Se compararon bit a bit las seis matrices, además de episodio, configuración, neuromodulación y último riesgo. Se rechazaron copia parcial como checkpoint exacto y restauración sobre una base existente. Los archivos ZIP ahora tienen fecha fija para que un reintento sin cambios mantenga el mismo hash incluso después de más de 2 segundos. No es replicación continua ni un respaldo del proceso online.
+
+El conjunto completo ejecutado localmente: **83 pruebas aprobadas**; los avisos de Brian2 sobre objetos sin incluir en red fueron advertencias, no fallos. Se registró en Estudiante el episodio #35 `C3-PG-CHECKPOINT-LOCAL-ROUNDTRIP-001`, como hipótesis/no verificado; su evidencia se refiere al ensayo local, no a producción. El respaldo remoto inicial de 34 registros no lo incluye; se guardó una copia separada del registro #35 en `estudante_staging.experiment_events`. No es un snapshot transaccional ni backup completo de la base.
+
+**Pendiente:** proporcionar al proceso de producción un canal seguro de captura y al futuro proceso credenciales privadas de PostgreSQL, con un plan de continuidad. El servicio desplegado aún no incorpora este código; desplegar ahora destruiría el estado efímero del proceso actual. No es posible afirmar que se haya capturado sus pesos exactos.
