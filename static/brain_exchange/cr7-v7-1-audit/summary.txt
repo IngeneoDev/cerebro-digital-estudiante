@@ -1,0 +1,11 @@
+AUDITORIA CR7 v7.1 - SOLO LECTURA
+Blender: 4.3.2
+Objetos: 236 | Mallas: 113
+Vertices evaluados: 98107
+Poligonos evaluados: 98324
+Triangulos evaluados: 192591
+Materiales: 24
+Armatures: NINGUNO
+Dimensiones mundiales XYZ: 1.3360, 0.7419, 3.1777
+
+No se ha guardado ni modificado el archivo .blend original.

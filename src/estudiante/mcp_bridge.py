@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
 TOOLS = [
     {"name": "brain_capabilities", "description": "Descubre habilidades, endpoints y autenticación del cerebro.", "inputSchema": {"type": "object", "properties": {"backend": {"type": "string", "default": "C3"}}}},
+    {"name": "brain_exchange", "description": "Lista informes, renders, inventarios y paquetes compartidos por todos los agentes.", "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "brain_read_artifact", "description": "Lee un informe o inventario textual del intercambio usando su path relativo.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}},
     {"name": "brain_snapshot", "description": "Lee episodios, lecciones, contribuciones y métricas.", "inputSchema": {"type": "object", "properties": {"backend": {"type": "string", "default": "C3"}, "limit": {"type": "integer", "default": 100, "minimum": 1, "maximum": 1000}}}},
     {"name": "brain_handoff", "description": "Obtiene la transferencia Markdown para otro agente.", "inputSchema": {"type": "object", "properties": {"backend": {"type": "string", "default": "C3"}, "skill": {"type": "string"}}}},
     {"name": "brain_consult", "description": "Consulta riesgo y evidencia antes de ejecutar una acción.", "inputSchema": {"type": "object", "properties": {"backend": {"type": "string", "default": "C3"}, "task_id": {"type": "string", "default": "T12"}, "tool": {"type": "string", "default": "blender.cr7"}, "op": {"type": "string", "default": "build_footballer"}, "params": {"type": "object"}, "context_tags": {"type": "array", "items": {"type": "string"}}, "agent": {"type": "string"}, "model": {"type": "string"}}, "required": ["task_id", "tool", "op"]}},
@@ -33,6 +36,15 @@ def dispatch(service, method: str, params: dict) -> dict:
     backend = str(args.get("backend", "C3"))
     if name == "brain_capabilities":
         return mcp_result(service.brain_capabilities(backend))
+    if name == "brain_exchange":
+        return mcp_result(service.brain_exchange())
+    if name == "brain_read_artifact":
+        path = str(args.get("path", ""))
+        target = (Path(__file__).resolve().parents[2] / "static" / "brain_exchange" / path).resolve()
+        root = (Path(__file__).resolve().parents[2] / "static" / "brain_exchange").resolve()
+        if root not in target.parents or target.suffix.lower() not in {".md", ".txt", ".json"} or not target.is_file():
+            raise ValueError("Artefacto textual no permitido o inexistente")
+        return mcp_result({"path": path, "content": target.read_text(encoding="utf-8")})
     if name == "brain_snapshot":
         limit = min(1000, max(1, int(args.get("limit", 100))))
         return mcp_result(service.brain_snapshot(backend, limit=limit))

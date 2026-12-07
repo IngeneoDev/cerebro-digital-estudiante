@@ -1,0 +1,1475 @@
+{
+  "method": "Evaluar MESH y CURVE mediante depsgraph y to_mesh en ambas versiones",
+  "previous": {
+    "objects": 248,
+    "vertices": 123415,
+    "triangles": 240859
+  },
+  "current": {
+    "objects": 236,
+    "vertices": 120577,
+    "triangles": 235151
+  },
+  "removed": {
+    "objects": 23,
+    "vertices": 23978,
+    "triangles": 47784
+  },
+  "added": {
+    "objects": 11,
+    "vertices": 15876,
+    "triangles": 31548
+  },
+  "removed_names": [
+    "AlaNariz_-1",
+    "AlaNariz_1",
+    "AnguloMandibular_-1",
+    "AnguloMandibular_1",
+    "Brillo_-1",
+    "Brillo_1",
+    "Columela",
+    "FosaNasal_-1",
+    "FosaNasal_1",
+    "Head",
+    "LabioInferiorVolumen",
+    "LabioSuperior",
+    "LobuloOreja_-1",
+    "LobuloOreja_1",
+    "Menton",
+    "NarizPuente",
+    "NarizPunta",
+    "Philtrum",
+    "PliegueOjo_-1",
+    "PliegueOjo_1",
+    "Pomulo_-1",
+    "Pomulo_1",
+    "Sonrisa"
+  ],
+  "added_names": [
+    "Esternocleidomastoideo_-1",
+    "Esternocleidomastoideo_-1.001",
+    "Esternocleidomastoideo_-1.002",
+    "Esternocleidomastoideo_1",
+    "Esternocleidomastoideo_1.001",
+    "Esternocleidomastoideo_1.002",
+    "HeadIntegrated",
+    "SurcoBucal",
+    "SurcoBucal.001",
+    "SurcoBucal.002",
+    "SurcoBucal.003"
+  ],
+  "shared_deltas": {
+    "vertices": 5264,
+    "triangles": 10528
+  },
+  "rows": [
+    {
+      "name": "Ground",
+      "type": "MESH",
+      "evaluated_vertices": 96,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "Podio",
+      "type": "MESH",
+      "evaluated_vertices": 192,
+      "evaluated_triangles": 380
+    },
+    {
+      "name": "Muslo_-1",
+      "type": "MESH",
+      "evaluated_vertices": 3522,
+      "evaluated_triangles": 7040
+    },
+    {
+      "name": "Rodilla_-1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Musculo_Cuadriceps_-1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonRotuliano_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "Pantorrilla_-1",
+      "type": "MESH",
+      "evaluated_vertices": 3522,
+      "evaluated_triangles": 7040
+    },
+    {
+      "name": "Musculo_Gemelo_-1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonAquiles_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "Calceta_-1",
+      "type": "MESH",
+      "evaluated_vertices": 2242,
+      "evaluated_triangles": 4480
+    },
+    {
+      "name": "BandaCalceta_-1",
+      "type": "MESH",
+      "evaluated_vertices": 64,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "BandaCalcetaVerde_-1",
+      "type": "MESH",
+      "evaluated_vertices": 64,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "Bota_-1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "PunteraBota_-1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "TalonBota_-1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Suela_-1",
+      "type": "MESH",
+      "evaluated_vertices": 96,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "Tacon_-1",
+      "type": "MESH",
+      "evaluated_vertices": 96,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "BandaBota_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "LenguaBota_-1_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "LenguaBota_-1_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "LenguaBota_-1_2",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "LenguaBota_-1_3",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "LenguaBota_-1_4",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "LenguaBota_-1_5",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Estudiante_-1_-0.085_-0.17",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_-1_-0.085_0.02",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_-1_-0.085_0.17",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_-1_0.085_-0.17",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_-1_0.085_0.02",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_-1_0.085_0.17",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Muslo_1",
+      "type": "MESH",
+      "evaluated_vertices": 3522,
+      "evaluated_triangles": 7040
+    },
+    {
+      "name": "Rodilla_1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Musculo_Cuadriceps_1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonRotuliano_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "Pantorrilla_1",
+      "type": "MESH",
+      "evaluated_vertices": 3522,
+      "evaluated_triangles": 7040
+    },
+    {
+      "name": "Musculo_Gemelo_1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonAquiles_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "Calceta_1",
+      "type": "MESH",
+      "evaluated_vertices": 2242,
+      "evaluated_triangles": 4480
+    },
+    {
+      "name": "BandaCalceta_1",
+      "type": "MESH",
+      "evaluated_vertices": 64,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "BandaCalcetaVerde_1",
+      "type": "MESH",
+      "evaluated_vertices": 64,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "Bota_1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "PunteraBota_1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "TalonBota_1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Suela_1",
+      "type": "MESH",
+      "evaluated_vertices": 96,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "Tacon_1",
+      "type": "MESH",
+      "evaluated_vertices": 96,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "BandaBota_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "LenguaBota_1_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "LenguaBota_1_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "LenguaBota_1_2",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "LenguaBota_1_3",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "LenguaBota_1_4",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "LenguaBota_1_5",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Estudiante_1_-0.085_-0.17",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_1_-0.085_0.02",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_1_-0.085_0.17",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_1_0.085_-0.17",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_1_0.085_0.02",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_1_0.085_0.17",
+      "type": "MESH",
+      "evaluated_vertices": 20,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Cintura",
+      "type": "MESH",
+      "evaluated_vertices": 482,
+      "evaluated_triangles": 960
+    },
+    {
+      "name": "PantalonCorto_-1",
+      "type": "MESH",
+      "evaluated_vertices": 64,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "PantalonCorto_-1_a",
+      "type": "MESH",
+      "evaluated_vertices": 362,
+      "evaluated_triangles": 720
+    },
+    {
+      "name": "PantalonCorto_-1_b",
+      "type": "MESH",
+      "evaluated_vertices": 362,
+      "evaluated_triangles": 720
+    },
+    {
+      "name": "FranjaPantalon_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "CosturaPantalon_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "PantalonCorto_1",
+      "type": "MESH",
+      "evaluated_vertices": 64,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "PantalonCorto_1_a",
+      "type": "MESH",
+      "evaluated_vertices": 362,
+      "evaluated_triangles": 720
+    },
+    {
+      "name": "PantalonCorto_1_b",
+      "type": "MESH",
+      "evaluated_vertices": 362,
+      "evaluated_triangles": 720
+    },
+    {
+      "name": "FranjaPantalon_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "CosturaPantalon_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "ShortsNumber7",
+      "type": "MESH",
+      "evaluated_vertices": 24,
+      "evaluated_triangles": 20
+    },
+    {
+      "name": "Torso",
+      "type": "MESH",
+      "evaluated_vertices": 5826,
+      "evaluated_triangles": 11648
+    },
+    {
+      "name": "Cuello",
+      "type": "MESH",
+      "evaluated_vertices": 1602,
+      "evaluated_triangles": 3200
+    },
+    {
+      "name": "Trapecio_-1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Trapecio_1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Cuerello",
+      "type": "CURVE",
+      "evaluated_vertices": 410,
+      "evaluated_triangles": 800
+    },
+    {
+      "name": "CuerelloVerde",
+      "type": "CURVE",
+      "evaluated_vertices": 410,
+      "evaluated_triangles": 800
+    },
+    {
+      "name": "CuelloV",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "CosturaLateral_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "PliegueTorso_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "PlieguePecho_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "CosturaLateral_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "PliegueTorso_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "PlieguePecho_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "Manga_-1",
+      "type": "MESH",
+      "evaluated_vertices": 2242,
+      "evaluated_triangles": 4480
+    },
+    {
+      "name": "Puño_-1",
+      "type": "MESH",
+      "evaluated_vertices": 64,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "PuñoVerde_-1",
+      "type": "MESH",
+      "evaluated_vertices": 64,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "Brazo_-1",
+      "type": "MESH",
+      "evaluated_vertices": 2882,
+      "evaluated_triangles": 5760
+    },
+    {
+      "name": "Musculo_Biceps_-1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Musculo_Triceps_-1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonCodo_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "Antebrazo_-1",
+      "type": "MESH",
+      "evaluated_vertices": 2882,
+      "evaluated_triangles": 5760
+    },
+    {
+      "name": "Musculo_Flexor_-1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonMuneca_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "Mano_-1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Musculo_Thenar_-1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Musculo_Hipotenar_-1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Dedo_-1_0_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_-1_0_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_-1_0_2",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Nudillo_-1_0",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_-1_0",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_-1_1_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_-1_1_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_-1_1_2",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Nudillo_-1_1",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_-1_1",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_-1_2_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_-1_2_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_-1_2_2",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Nudillo_-1_2",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_-1_2",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_-1_3_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_-1_3_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_-1_3_2",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Nudillo_-1_3",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_-1_3",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Pulgar_-1_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Pulgar_-1_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "UnaPulgar_-1",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Manga_1",
+      "type": "MESH",
+      "evaluated_vertices": 2242,
+      "evaluated_triangles": 4480
+    },
+    {
+      "name": "Puño_1",
+      "type": "MESH",
+      "evaluated_vertices": 64,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "PuñoVerde_1",
+      "type": "MESH",
+      "evaluated_vertices": 64,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "Brazo_1",
+      "type": "MESH",
+      "evaluated_vertices": 2882,
+      "evaluated_triangles": 5760
+    },
+    {
+      "name": "Musculo_Biceps_1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Musculo_Triceps_1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonCodo_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "Antebrazo_1",
+      "type": "MESH",
+      "evaluated_vertices": 2882,
+      "evaluated_triangles": 5760
+    },
+    {
+      "name": "Musculo_Flexor_1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonMuneca_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "Mano_1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Musculo_Thenar_1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Musculo_Hipotenar_1",
+      "type": "MESH",
+      "evaluated_vertices": 610,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Dedo_1_0_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_1_0_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_1_0_2",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Nudillo_1_0",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_1_0",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_1_1_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_1_1_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_1_1_2",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Nudillo_1_1",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_1_1",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_1_2_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_1_2_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_1_2_2",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Nudillo_1_2",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_1_2",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_1_3_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_1_3_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Dedo_1_3_2",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Nudillo_1_3",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_1_3",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Pulgar_1_0",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "Pulgar_1_1",
+      "type": "CURVE",
+      "evaluated_vertices": 110,
+      "evaluated_triangles": 200
+    },
+    {
+      "name": "UnaPulgar_1",
+      "type": "MESH",
+      "evaluated_vertices": 146,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Hair",
+      "type": "MESH",
+      "evaluated_vertices": 1298,
+      "evaluated_triangles": 2592
+    },
+    {
+      "name": "Patilla_-1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Degradado_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "Patilla_1",
+      "type": "MESH",
+      "evaluated_vertices": 922,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Degradado_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonFrontal_0",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonFrontal_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonFrontal_2",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonFrontal_3",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonFrontal_4",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonFrontal_5",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonFrontal_6",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonFrontal_7",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonFrontal_8",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_0",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_1",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_2",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_3",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_4",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_5",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_6",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_7",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_8",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_9",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_10",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "MechonSuperior_11",
+      "type": "CURVE",
+      "evaluated_vertices": 210,
+      "evaluated_triangles": 400
+    },
+    {
+      "name": "PortugalCrest",
+      "type": "MESH",
+      "evaluated_vertices": 10,
+      "evaluated_triangles": 16
+    },
+    {
+      "name": "PortugalCrestInner",
+      "type": "MESH",
+      "evaluated_vertices": 5,
+      "evaluated_triangles": 3
+    },
+    {
+      "name": "PortugalCrestPunto_0",
+      "type": "MESH",
+      "evaluated_vertices": 96,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "PortugalCrestPunto_1",
+      "type": "MESH",
+      "evaluated_vertices": 96,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "PortugalCrestPunto_2",
+      "type": "MESH",
+      "evaluated_vertices": 96,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "PortugalCrestCruz",
+      "type": "MESH",
+      "evaluated_vertices": 96,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "JerseyNumber7",
+      "type": "MESH",
+      "evaluated_vertices": 24,
+      "evaluated_triangles": 20
+    },
+    {
+      "name": "JerseyLabel",
+      "type": "MESH",
+      "evaluated_vertices": 1804,
+      "evaluated_triangles": 1788
+    },
+    {
+      "name": "JerseyMaker",
+      "type": "MESH",
+      "evaluated_vertices": 1276,
+      "evaluated_triangles": 1244
+    },
+    {
+      "name": "Camera",
+      "type": "CAMERA"
+    },
+    {
+      "name": "KeyLight",
+      "type": "LIGHT"
+    },
+    {
+      "name": "FillLight",
+      "type": "LIGHT"
+    },
+    {
+      "name": "RimLight",
+      "type": "LIGHT"
+    },
+    {
+      "name": "Esternocleidomastoideo_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "Esternocleidomastoideo_1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "Esternocleidomastoideo_-1.001",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "Esternocleidomastoideo_1.001",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "Esternocleidomastoideo_-1.002",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "Esternocleidomastoideo_1.002",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "SurcoBucal",
+      "type": "CURVE",
+      "evaluated_vertices": 490,
+      "evaluated_triangles": 960
+    },
+    {
+      "name": "SurcoBucal.001",
+      "type": "CURVE",
+      "evaluated_vertices": 490,
+      "evaluated_triangles": 960
+    },
+    {
+      "name": "SurcoBucal.002",
+      "type": "CURVE",
+      "evaluated_vertices": 490,
+      "evaluated_triangles": 960
+    },
+    {
+      "name": "HeadIntegrated",
+      "type": "MESH",
+      "evaluated_vertices": 12416,
+      "evaluated_triangles": 24828
+    },
+    {
+      "name": "OjoBlanco_-1",
+      "type": "MESH",
+      "evaluated_vertices": 1490,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Iris_-1",
+      "type": "MESH",
+      "evaluated_vertices": 1490,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Pupila_-1",
+      "type": "MESH",
+      "evaluated_vertices": 1490,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "ParpadoSuperior_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "ParpadoInferior_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "Ceja_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "CejaHebra_-1_0",
+      "type": "CURVE",
+      "evaluated_vertices": 130,
+      "evaluated_triangles": 240
+    },
+    {
+      "name": "CejaHebra_-1_1",
+      "type": "CURVE",
+      "evaluated_vertices": 130,
+      "evaluated_triangles": 240
+    },
+    {
+      "name": "CejaHebra_-1_2",
+      "type": "CURVE",
+      "evaluated_vertices": 130,
+      "evaluated_triangles": 240
+    },
+    {
+      "name": "CejaHebra_-1_3",
+      "type": "CURVE",
+      "evaluated_vertices": 130,
+      "evaluated_triangles": 240
+    },
+    {
+      "name": "CejaHebra_-1_4",
+      "type": "CURVE",
+      "evaluated_vertices": 130,
+      "evaluated_triangles": 240
+    },
+    {
+      "name": "Oreja_-1",
+      "type": "MESH",
+      "evaluated_vertices": 1490,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Helix_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "Antihelix_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "SurcoNasolabial_-1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "OjoBlanco_1",
+      "type": "MESH",
+      "evaluated_vertices": 1490,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Iris_1",
+      "type": "MESH",
+      "evaluated_vertices": 1490,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Pupila_1",
+      "type": "MESH",
+      "evaluated_vertices": 1490,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "ParpadoSuperior_1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "ParpadoInferior_1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "Ceja_1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "CejaHebra_1_0",
+      "type": "CURVE",
+      "evaluated_vertices": 130,
+      "evaluated_triangles": 240
+    },
+    {
+      "name": "CejaHebra_1_1",
+      "type": "CURVE",
+      "evaluated_vertices": 130,
+      "evaluated_triangles": 240
+    },
+    {
+      "name": "CejaHebra_1_2",
+      "type": "CURVE",
+      "evaluated_vertices": 130,
+      "evaluated_triangles": 240
+    },
+    {
+      "name": "CejaHebra_1_3",
+      "type": "CURVE",
+      "evaluated_vertices": 130,
+      "evaluated_triangles": 240
+    },
+    {
+      "name": "CejaHebra_1_4",
+      "type": "CURVE",
+      "evaluated_vertices": 130,
+      "evaluated_triangles": 240
+    },
+    {
+      "name": "Oreja_1",
+      "type": "MESH",
+      "evaluated_vertices": 1490,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Helix_1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "Antihelix_1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "SurcoNasolabial_1",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    },
+    {
+      "name": "SurcoBucal.003",
+      "type": "CURVE",
+      "evaluated_vertices": 490,
+      "evaluated_triangles": 960
+    },
+    {
+      "name": "LabioInferior",
+      "type": "CURVE",
+      "evaluated_vertices": 250,
+      "evaluated_triangles": 480
+    }
+  ]
+}

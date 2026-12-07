@@ -212,3 +212,15 @@ ejecuta Blender dentro de la sesión web de Claude.
 MCP remoto permite leer, consultar y enseñar propuestas no verificadas. Para
 registrar verificadas usa HTTP con token. Si el token no está configurado, las
 escrituras verificadas devuelven 401 en lugar de quedar abiertas.
+
+## Intercambio de artefactos sin copia manual
+
+`GET /api/brain/exchange` devuelve un catálogo público con URLs absolutas de
+informes, renders, inventarios y ZIP. `GET /api/brain/artifact?path=<ruta>` lee
+artefactos textuales del intercambio. MCP expone `brain_exchange` y
+`brain_read_artifact`. Así un LLM puede consultar la evidencia directamente,
+sin que el usuario tenga que pegarla en el chat.
+
+El catálogo vive en `static/brain_exchange/index.json` y sobrevive a los reinicios
+del disco efímero. Cada archivo incluye bytes y SHA256. `verified:false` identifica
+evidencia experimental y nunca debe presentarse como conocimiento experto.

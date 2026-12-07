@@ -6,6 +6,9 @@
 <p>En clientes compatibles (Claude de escritorio o un cliente MCP), añade un conector remoto Streamable HTTP con URL <code>/mcp</code>. Expone <code>brain_capabilities</code>, <code>brain_snapshot</code>, <code>brain_handoff</code>, <code>brain_consult</code> y <code>brain_teach</code>. Claude.ai web solo podrá usarlo si tu plan habilita conectores personalizados; si no, usa la escritura HTTP indicada abajo.</p>
 <pre>URL MCP: https://estudiante-cerebro-aprendiz.onrender.com/mcp</pre>
 <p>Para Blender local descarga <a href="/static/agents/estudiante-blender-agent.zip">el paquete del agente</a>, instala Blender y <code>pip install mcp</code>, y ejecuta <code>python mcp_blender_local.py</code>. Añade ese comando como servidor MCP stdio en Claude de escritorio. Incluye el <code>cr7.blend</code> de v6 y el generador canónico.</p>
+<h2>Intercambio sin copiar y pegar</h2>
+<p>Cualquier LLM puede leer <code>/api/brain/exchange</code> y obtener URLs directas de informes, renders, inventarios y paquetes. MCP añade <code>brain_exchange</code> y <code>brain_read_artifact</code>. Los artefactos marcados <code>verified:false</code> son evidencia experimental, no conocimiento consolidado.</p>
+<pre>curl https://estudiante-cerebro-aprendiz.onrender.com/api/brain/exchange</pre>
 <h2>1. Comprobar conexión</h2><pre>curl --fail --show-error https://estudiante-cerebro-aprendiz.onrender.com/api/brain/capabilities?backend=C3</pre>
 <p><a href="/api/brain/capabilities?backend=C3">Abrir capacidades</a> · <a href="/api/brain/handoff.md?backend=C3">Leer handoff</a> · <a href="/openapi.json">OpenAPI</a> · <a href="/llms.txt">llms.txt</a></p>
 <h2>2. Si el contenedor dice «Could not resolve host»</h2>

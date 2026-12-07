@@ -56,7 +56,7 @@ def enable_cross_agent_access(response):
 def mcp_bridge():
     from estudiante.mcp_bridge import dispatch
     if request.method == "GET":
-        return Response("Estudiante MCP Streamable HTTP. Usa POST con JSON-RPC 2.0.", mimetype="text/plain")
+        return Response("Estudiante MCP Streamable HTTP. Usa POST con JSON-RPC 2.0. Herramientas: brain_exchange, brain_read_artifact, brain_snapshot, brain_handoff, brain_consult, brain_teach.", mimetype="text/plain")
     payload = request.get_json(silent=True)
     if not isinstance(payload, dict) or payload.get("jsonrpc") != "2.0":
         return jsonify({"jsonrpc": "2.0", "error": {"code": -32600, "message": "Request inválido"}}), 400
@@ -87,6 +87,8 @@ Guía: {base}/agents
 OpenAPI: {base}/openapi.json
 Memoria: {base}/api/brain/snapshot?backend=C3
 Transferencia: {base}/api/brain/handoff.md?backend=C3
+Intercambio de evidencias: {base}/api/brain/exchange
+MCP JSON-RPC: {base}/mcp
 
 Enseñar: POST {base}/api/brain/teach
 Consultar: POST {base}/api/brain/consult
@@ -99,7 +101,7 @@ Si falla DNS, consulta la guía: el servicio admite --resolve con IP y SNI.
 def openapi_json():
     base = request.host_url.rstrip("/")
     paths = {}
-    for name in ("capabilities", "snapshot", "expertise", "handoff", "handoff.md", "evolution"):
+    for name in ("capabilities", "snapshot", "expertise", "handoff", "handoff.md", "evolution", "exchange"):
         paths[f"/api/brain/{name}"] = {"get": {"responses": {"200": {"description": "OK"}}}}
     for name in ("consult", "teach", "evolve"):
         paths[f"/api/brain/{name}"] = {"post": {"requestBody": {"required": True, "content": {"application/json": {"schema": {"type": "object"}}}}, "responses": {"200": {"description": "OK"}, "400": {"description": "Solicitud inválida"}}}}
@@ -263,6 +265,26 @@ def brain_capabilities():
     result["proposal_requires"] = ["agent", "model", "external_id"]
     result["auth_header"] = "Authorization: Bearer $ESTUDIANTE_BRAIN_TOKEN" if _brain_token_configured() else None
     return jsonify(result)
+
+
+@app.get("/api/brain/exchange")
+def brain_exchange():
+    base = request.host_url.rstrip("/")
+    result = service.brain_exchange()
+    for item in result.get("items", []):
+        for artifact in item.get("files", []):
+            artifact["url"] = base + artifact["url"]
+    return jsonify(result)
+
+
+@app.get("/api/brain/artifact")
+def brain_artifact():
+    relative = request.args.get("path", "")
+    root = (Path(__file__).resolve().parent / "static" / "brain_exchange").resolve()
+    target = (root / relative).resolve()
+    if root not in target.parents or target.suffix.lower() not in {".md", ".txt", ".json"} or not target.is_file():
+        return jsonify({"error": "Artefacto textual no permitido o inexistente"}), 404
+    return Response(target.read_text(encoding="utf-8"), mimetype="text/plain")
 
 
 @app.get("/api/brain/snapshot")

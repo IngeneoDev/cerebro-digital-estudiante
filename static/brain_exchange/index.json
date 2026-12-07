@@ -1,0 +1,118 @@
+{
+  "schema": "estudiante.brain_exchange.v1",
+  "description": "Intercambio público de evidencias para cualquier LLM. Los artefactos no verificados no son conocimiento experto.",
+  "items": [
+    {
+      "id": "cr7-v7-1-audit",
+      "title": "Auditoría CR7 v7.1",
+      "verified": false,
+      "files": [
+        {
+          "name": "01_front.png",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/01_front.png",
+          "bytes": 1774206,
+          "sha256": "b727f5d716ecc81ca9b5973c83439f34a551696c22c1da1c6000cd59ef598531",
+          "kind": "png"
+        },
+        {
+          "name": "02_back.png",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/02_back.png",
+          "bytes": 1732624,
+          "sha256": "afa24e62b71b57dae939c980adfb5e2bd9e4ffca59dadf959d2abb68f2a3ba69",
+          "kind": "png"
+        },
+        {
+          "name": "03_left.png",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/03_left.png",
+          "bytes": 1664859,
+          "sha256": "07633682b03c5662bb9c6eb5f675416cea382f885ec696ef590c3f3610e242b6",
+          "kind": "png"
+        },
+        {
+          "name": "04_right.png",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/04_right.png",
+          "bytes": 1594316,
+          "sha256": "0e737edeed85cace6a04edc5a80d7038b9d2b2346c2d7c2e57746b80a5e4578f",
+          "kind": "png"
+        },
+        {
+          "name": "05_three_quarter.png",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/05_three_quarter.png",
+          "bytes": 1869808,
+          "sha256": "e0b94a114d7595a935f1d25a2f88ce30d34db999fdaba177f18bac592f28ddeb",
+          "kind": "png"
+        },
+        {
+          "name": "06_face_front.png",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/06_face_front.png",
+          "bytes": 2252174,
+          "sha256": "df18308620228ab49f0b4161fc5686f6014ed98e1931f7cd67de6748836d805a",
+          "kind": "png"
+        },
+        {
+          "name": "07_face_three_quarter.png",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/07_face_three_quarter.png",
+          "bytes": 2072825,
+          "sha256": "98bdd2235393b390fc46bde79b00457dfd8c67a9daaaaafac7a2a9af16bb2f3e",
+          "kind": "png"
+        },
+        {
+          "name": "CR7_v7_1_audit_results.zip",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/CR7_v7_1_audit_results.zip",
+          "bytes": 12970529,
+          "sha256": "e56f1c2c64437c0c80991fec22794b407dad0ebb966bcd96c4dfa3083380c809",
+          "kind": "zip"
+        },
+        {
+          "name": "audit_report.json",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/audit_report.json",
+          "bytes": 747,
+          "sha256": "a46a0685f12219cea10d955191a86ffbe4740f8e9b6199ebf9c3b0f4f3567d30",
+          "kind": "json"
+        },
+        {
+          "name": "comparacion_inventarios.md",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/comparacion_inventarios.md",
+          "bytes": 1909,
+          "sha256": "adddacc17fa4751a1e53636daece5672d234c3efcfc879e8ab49819bb53b7697",
+          "kind": "md"
+        },
+        {
+          "name": "head_evaluation.md",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/head_evaluation.md",
+          "bytes": 2777,
+          "sha256": "0515384c93cbcd41dcd03f34f11d5264760fab24b866d678efc3927a451b1bb0",
+          "kind": "md"
+        },
+        {
+          "name": "inventory.json",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/inventory.json",
+          "bytes": 68825,
+          "sha256": "675d553aaf9f01d291c7ca9640c23d5afafa8b111ec5e17c24595bd54dfeaefe",
+          "kind": "json"
+        },
+        {
+          "name": "inventory_previous_v7.json",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/inventory_previous_v7.json",
+          "bytes": 96581,
+          "sha256": "6bbc89f60053bfcf761c71a19311358432d9d374cafdf274f7e068181cf97a88",
+          "kind": "json"
+        },
+        {
+          "name": "normalized_comparison.json",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/normalized_comparison.json",
+          "bytes": 32464,
+          "sha256": "62d9744475d61f144b65421267bea7924787e04ba33aa7270feac138a04769a0",
+          "kind": "json"
+        },
+        {
+          "name": "summary.txt",
+          "url": "/static/brain_exchange/cr7-v7-1-audit/summary.txt",
+          "bytes": 303,
+          "sha256": "e5176d86a867156cf367a98300e63dfd124685e45525338d5610fcc927f7bbef",
+          "kind": "txt"
+        }
+      ]
+    }
+  ]
+}

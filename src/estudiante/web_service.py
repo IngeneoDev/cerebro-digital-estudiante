@@ -1209,6 +1209,13 @@ class BrainService:
             ),
         }
 
+    def brain_exchange(self) -> dict[str, Any]:
+        """Catálogo público de evidencias compartidas, independiente del disco efímero."""
+        path = PROJECT_ROOT / "static" / "brain_exchange" / "index.json"
+        if not path.is_file():
+            return {"schema": "estudiante.brain_exchange.v1", "items": []}
+        return json.loads(path.read_text(encoding="utf-8"))
+
     def brain_handoff(self, backend: str = "C3", skill: str = "") -> dict[str, Any]:
         expertise = self.brain_expertise(backend, skill=skill, limit=50)
         snapshot = self.brain_snapshot(backend, limit=50)
@@ -1228,6 +1235,7 @@ class BrainService:
             "3. Ejecuta la tarea y conserva evidencia.",
             "4. Enseña el resultado con `/api/brain/teach`, indicando agente, modelo y `external_id`.",
             "5. No presentes episodios no verificados como conocimiento experto.",
+            "6. Lee `/api/brain/exchange` para obtener informes, renders e inventarios compartidos sin copiar y pegar.",
             "",
             "## Lecciones transferibles",
             "",
@@ -1241,7 +1249,7 @@ class BrainService:
         for artifact in snapshot["artifacts"][:20]:
             lines.append(f"- {artifact['name']} · {artifact['url']}")
         markdown = "\n".join(lines) + "\n"
-        return {**expertise, "handoff_markdown": markdown, "artifacts": snapshot["artifacts"], "metrics": snapshot["metrics"]}
+        return {**expertise, "handoff_markdown": markdown, "artifacts": snapshot["artifacts"], "exchange": self.brain_exchange(), "metrics": snapshot["metrics"]}
 
     def sync_status(self, backend: str) -> dict[str, Any]:
         with self._lock:

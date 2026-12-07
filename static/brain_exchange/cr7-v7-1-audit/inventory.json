@@ -1,0 +1,3719 @@
+{
+  "file": "/home/user/estudiante/results/cr7_v7_1_audit/CR7_v7_1_audit_copy.blend",
+  "blender_version": "4.3.2",
+  "scene": "Scene",
+  "objects_total": 236,
+  "object_types": {
+    "MESH": 113,
+    "CURVE": 119,
+    "CAMERA": 1,
+    "LIGHT": 3
+  },
+  "mesh_objects": 113,
+  "evaluated_vertices_total": 98107,
+  "evaluated_polygons_total": 98324,
+  "evaluated_triangles_total": 192591,
+  "materials_total": 24,
+  "armatures": [],
+  "dimensions_world": {
+    "x": 1.336017370223999,
+    "y": 0.7419290542602539,
+    "z": 3.177727222442627
+  },
+  "objects": [
+    {
+      "name": "Ground",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        12.0,
+        10.0,
+        0.14
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "materials": [
+        "Suelo"
+      ],
+      "evaluated_vertices": 96,
+      "evaluated_polygons": 98,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "Podio",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        2.36,
+        2.36,
+        0.1
+      ],
+      "modifiers": [],
+      "materials": [
+        "Podio"
+      ],
+      "evaluated_vertices": 192,
+      "evaluated_polygons": 98,
+      "evaluated_triangles": 380
+    },
+    {
+      "name": "Muslo_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.36545,
+        0.34544,
+        0.60858
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 3522,
+      "evaluated_polygons": 3520,
+      "evaluated_triangles": 7040
+    },
+    {
+      "name": "Rodilla_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.244,
+        0.232,
+        0.256
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Musculo_Cuadriceps_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.144,
+        0.08,
+        0.44
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonRotuliano_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.02794,
+        0.03601,
+        0.20248
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Pantorrilla_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.25807,
+        0.2482,
+        0.66634
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 3522,
+      "evaluated_polygons": 3520,
+      "evaluated_triangles": 7040
+    },
+    {
+      "name": "Musculo_Gemelo_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.16,
+        0.11,
+        0.31
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonAquiles_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.02,
+        0.05366,
+        0.28293
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Calceta_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.20824,
+        0.20399,
+        0.56469
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Calceta blanca"
+      ],
+      "evaluated_vertices": 2242,
+      "evaluated_polygons": 2240,
+      "evaluated_triangles": 4480
+    },
+    {
+      "name": "BandaCalceta_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.224,
+        0.224,
+        0.06001
+      ],
+      "modifiers": [],
+      "materials": [
+        "Rojo detalle"
+      ],
+      "evaluated_vertices": 64,
+      "evaluated_polygons": 34,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "BandaCalcetaVerde_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.22,
+        0.22,
+        0.04005
+      ],
+      "modifiers": [],
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "evaluated_vertices": 64,
+      "evaluated_polygons": 34,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "Bota_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.25,
+        0.43,
+        0.21
+      ],
+      "modifiers": [],
+      "materials": [
+        "Botas"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "PunteraBota_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.256,
+        0.23,
+        0.15
+      ],
+      "modifiers": [],
+      "materials": [
+        "Botas"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "TalonBota_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.224,
+        0.19,
+        0.21
+      ],
+      "modifiers": [],
+      "materials": [
+        "Botas"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Suela_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.27,
+        0.5,
+        0.055
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 96,
+      "evaluated_polygons": 98,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "Tacon_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.22,
+        0.16,
+        0.08
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 96,
+      "evaluated_polygons": 98,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "BandaBota_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.21515,
+        0.0822,
+        0.07711
+      ],
+      "modifiers": [],
+      "materials": [
+        "Bota acento"
+      ]
+    },
+    {
+      "name": "LenguaBota_-1_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "LenguaBota_-1_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "LenguaBota_-1_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "LenguaBota_-1_3",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "LenguaBota_-1_4",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "LenguaBota_-1_5",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "Estudiante_-1_-0.085_-0.17",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_-1_-0.085_0.02",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_-1_-0.085_0.17",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_-1_0.085_-0.17",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_-1_0.085_0.02",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_-1_0.085_0.17",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Muslo_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.36545,
+        0.34544,
+        0.60858
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 3522,
+      "evaluated_polygons": 3520,
+      "evaluated_triangles": 7040
+    },
+    {
+      "name": "Rodilla_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.244,
+        0.232,
+        0.256
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Musculo_Cuadriceps_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.144,
+        0.08,
+        0.44
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonRotuliano_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.02794,
+        0.03601,
+        0.20248
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Pantorrilla_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.25807,
+        0.2482,
+        0.66634
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 3522,
+      "evaluated_polygons": 3520,
+      "evaluated_triangles": 7040
+    },
+    {
+      "name": "Musculo_Gemelo_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.16,
+        0.11,
+        0.31
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonAquiles_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.02,
+        0.05366,
+        0.28293
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Calceta_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.20824,
+        0.20399,
+        0.56469
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Calceta blanca"
+      ],
+      "evaluated_vertices": 2242,
+      "evaluated_polygons": 2240,
+      "evaluated_triangles": 4480
+    },
+    {
+      "name": "BandaCalceta_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.224,
+        0.224,
+        0.06001
+      ],
+      "modifiers": [],
+      "materials": [
+        "Rojo detalle"
+      ],
+      "evaluated_vertices": 64,
+      "evaluated_polygons": 34,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "BandaCalcetaVerde_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.22,
+        0.22,
+        0.04005
+      ],
+      "modifiers": [],
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "evaluated_vertices": 64,
+      "evaluated_polygons": 34,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "Bota_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.25,
+        0.43,
+        0.21
+      ],
+      "modifiers": [],
+      "materials": [
+        "Botas"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "PunteraBota_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.256,
+        0.23,
+        0.15
+      ],
+      "modifiers": [],
+      "materials": [
+        "Botas"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "TalonBota_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.224,
+        0.19,
+        0.21
+      ],
+      "modifiers": [],
+      "materials": [
+        "Botas"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Suela_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.27,
+        0.5,
+        0.055
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 96,
+      "evaluated_polygons": 98,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "Tacon_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.22,
+        0.16,
+        0.08
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 96,
+      "evaluated_polygons": 98,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "BandaBota_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.21515,
+        0.0822,
+        0.07711
+      ],
+      "modifiers": [],
+      "materials": [
+        "Bota acento"
+      ]
+    },
+    {
+      "name": "LenguaBota_1_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "LenguaBota_1_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "LenguaBota_1_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "LenguaBota_1_3",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "LenguaBota_1_4",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "LenguaBota_1_5",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11131,
+        0.02393,
+        0.01541
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ]
+    },
+    {
+      "name": "Estudiante_1_-0.085_-0.17",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_1_-0.085_0.02",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_1_-0.085_0.17",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_1_0.085_-0.17",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_1_0.085_0.02",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Estudiante_1_0.085_0.17",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.03234,
+        0.034,
+        0.033
+      ],
+      "modifiers": [],
+      "materials": [
+        "Suela"
+      ],
+      "evaluated_vertices": 20,
+      "evaluated_polygons": 12,
+      "evaluated_triangles": 36
+    },
+    {
+      "name": "Cintura",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.68138,
+        0.42545,
+        0.25646
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Pantalon"
+      ],
+      "evaluated_vertices": 482,
+      "evaluated_polygons": 480,
+      "evaluated_triangles": 960
+    },
+    {
+      "name": "PantalonCorto_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.39,
+        0.39,
+        0.343
+      ],
+      "modifiers": [],
+      "materials": [
+        "Pantalon"
+      ],
+      "evaluated_vertices": 64,
+      "evaluated_polygons": 34,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "PantalonCorto_-1_a",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.39,
+        0.39,
+        0.39
+      ],
+      "modifiers": [],
+      "materials": [
+        "Pantalon"
+      ],
+      "evaluated_vertices": 362,
+      "evaluated_polygons": 384,
+      "evaluated_triangles": 720
+    },
+    {
+      "name": "PantalonCorto_-1_b",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.36,
+        0.36,
+        0.36
+      ],
+      "modifiers": [],
+      "materials": [
+        "Pantalon"
+      ],
+      "evaluated_vertices": 362,
+      "evaluated_polygons": 384,
+      "evaluated_triangles": 720
+    },
+    {
+      "name": "FranjaPantalon_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.07853,
+        0.03926,
+        0.38601
+      ],
+      "modifiers": [],
+      "materials": [
+        "Rojo detalle"
+      ]
+    },
+    {
+      "name": "CosturaPantalon_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.14715,
+        0.02914,
+        0.32308
+      ],
+      "modifiers": [],
+      "materials": [
+        "Camiseta sombra"
+      ]
+    },
+    {
+      "name": "PantalonCorto_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.39,
+        0.39,
+        0.343
+      ],
+      "modifiers": [],
+      "materials": [
+        "Pantalon"
+      ],
+      "evaluated_vertices": 64,
+      "evaluated_polygons": 34,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "PantalonCorto_1_a",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.39,
+        0.39,
+        0.39
+      ],
+      "modifiers": [],
+      "materials": [
+        "Pantalon"
+      ],
+      "evaluated_vertices": 362,
+      "evaluated_polygons": 384,
+      "evaluated_triangles": 720
+    },
+    {
+      "name": "PantalonCorto_1_b",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.36,
+        0.36,
+        0.36
+      ],
+      "modifiers": [],
+      "materials": [
+        "Pantalon"
+      ],
+      "evaluated_vertices": 362,
+      "evaluated_polygons": 384,
+      "evaluated_triangles": 720
+    },
+    {
+      "name": "FranjaPantalon_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.07853,
+        0.03926,
+        0.38601
+      ],
+      "modifiers": [],
+      "materials": [
+        "Rojo detalle"
+      ]
+    },
+    {
+      "name": "CosturaPantalon_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.14715,
+        0.02914,
+        0.32308
+      ],
+      "modifiers": [],
+      "materials": [
+        "Camiseta sombra"
+      ]
+    },
+    {
+      "name": "ShortsNumber7",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.05072,
+        0.07947,
+        0.008
+      ],
+      "modifiers": [],
+      "materials": [
+        "Blanco"
+      ],
+      "evaluated_vertices": 24,
+      "evaluated_polygons": 14,
+      "evaluated_triangles": 20
+    },
+    {
+      "name": "Torso",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.88315,
+        0.51023,
+        0.84763
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Camiseta"
+      ],
+      "evaluated_vertices": 5826,
+      "evaluated_polygons": 5824,
+      "evaluated_triangles": 11648
+    },
+    {
+      "name": "Cuello",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.27042,
+        0.28958,
+        0.23615
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 1602,
+      "evaluated_polygons": 1600,
+      "evaluated_triangles": 3200
+    },
+    {
+      "name": "Trapecio_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.13,
+        0.09,
+        0.34877
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Trapecio_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.13,
+        0.09,
+        0.34877
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Cuerello",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.40876,
+        0.21008,
+        0.08003
+      ],
+      "modifiers": [],
+      "materials": [
+        "Negro"
+      ]
+    },
+    {
+      "name": "CuerelloVerde",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.33285,
+        0.19376,
+        0.05312
+      ],
+      "modifiers": [],
+      "materials": [
+        "Detalle seleccion"
+      ]
+    },
+    {
+      "name": "CuelloV",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.29901,
+        0.08958,
+        0.17175
+      ],
+      "modifiers": [],
+      "materials": [
+        "Detalle seleccion"
+      ]
+    },
+    {
+      "name": "CosturaLateral_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.10868,
+        0.02381,
+        0.62208
+      ],
+      "modifiers": [],
+      "materials": [
+        "Camiseta sombra"
+      ]
+    },
+    {
+      "name": "PliegueTorso_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.07226,
+        0.03163,
+        0.31327
+      ],
+      "modifiers": [],
+      "materials": [
+        "Camiseta sombra"
+      ]
+    },
+    {
+      "name": "PlieguePecho_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.26315,
+        0.03625,
+        0.08914
+      ],
+      "modifiers": [],
+      "materials": [
+        "Camiseta sombra"
+      ]
+    },
+    {
+      "name": "CosturaLateral_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.10868,
+        0.02381,
+        0.62208
+      ],
+      "modifiers": [],
+      "materials": [
+        "Camiseta sombra"
+      ]
+    },
+    {
+      "name": "PliegueTorso_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.07226,
+        0.03163,
+        0.31327
+      ],
+      "modifiers": [],
+      "materials": [
+        "Camiseta sombra"
+      ]
+    },
+    {
+      "name": "PlieguePecho_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.26315,
+        0.03625,
+        0.08914
+      ],
+      "modifiers": [],
+      "materials": [
+        "Camiseta sombra"
+      ]
+    },
+    {
+      "name": "Manga_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.34147,
+        0.32733,
+        0.30217
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Camiseta"
+      ],
+      "evaluated_vertices": 2242,
+      "evaluated_polygons": 2240,
+      "evaluated_triangles": 4480
+    },
+    {
+      "name": "Puño_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.268,
+        0.268,
+        0.06051
+      ],
+      "modifiers": [],
+      "materials": [
+        "Negro"
+      ],
+      "evaluated_vertices": 64,
+      "evaluated_polygons": 34,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "PuñoVerde_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.274,
+        0.274,
+        0.04036
+      ],
+      "modifiers": [],
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "evaluated_vertices": 64,
+      "evaluated_polygons": 34,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "Brazo_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.23702,
+        0.2229,
+        0.16635
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 2882,
+      "evaluated_polygons": 2880,
+      "evaluated_triangles": 5760
+    },
+    {
+      "name": "Musculo_Biceps_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.112,
+        0.088,
+        0.14076
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Musculo_Triceps_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.104,
+        0.084,
+        0.14076
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonCodo_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05114,
+        0.04272,
+        0.06872
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Antebrazo_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.83582,
+        0.39626,
+        0.22325
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 2882,
+      "evaluated_polygons": 2880,
+      "evaluated_triangles": 5760
+    },
+    {
+      "name": "Musculo_Flexor_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.08,
+        0.064,
+        0.87397
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonMuneca_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.08686,
+        0.05553,
+        0.03183
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Mano_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.17,
+        0.104,
+        0.136
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Musculo_Thenar_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.068,
+        0.036,
+        0.06
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Musculo_Hipotenar_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.056,
+        0.032,
+        0.052
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Dedo_-1_0_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.04051,
+        0.02869,
+        0.02574
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_-1_0_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03953,
+        0.02992,
+        0.03067
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_-1_0_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03563,
+        0.03217,
+        0.03313
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Nudillo_-1_0",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.028,
+        0.026,
+        0.028
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_-1_0",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.022,
+        0.008,
+        0.03
+      ],
+      "modifiers": [],
+      "materials": [
+        "Unas"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_-1_1_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.04051,
+        0.02869,
+        0.02574
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_-1_1_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03953,
+        0.02992,
+        0.03067
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_-1_1_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03563,
+        0.03217,
+        0.03313
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Nudillo_-1_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.028,
+        0.026,
+        0.028
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_-1_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.022,
+        0.008,
+        0.03
+      ],
+      "modifiers": [],
+      "materials": [
+        "Unas"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_-1_2_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.04051,
+        0.02869,
+        0.02574
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_-1_2_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03953,
+        0.02992,
+        0.03067
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_-1_2_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03563,
+        0.03217,
+        0.03313
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Nudillo_-1_2",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.028,
+        0.026,
+        0.028
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_-1_2",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.022,
+        0.008,
+        0.03
+      ],
+      "modifiers": [],
+      "materials": [
+        "Unas"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_-1_3_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.04051,
+        0.02869,
+        0.02574
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_-1_3_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03953,
+        0.02992,
+        0.03067
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_-1_3_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03563,
+        0.03217,
+        0.03313
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Nudillo_-1_3",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.028,
+        0.026,
+        0.028
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_-1_3",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.022,
+        0.008,
+        0.03
+      ],
+      "modifiers": [],
+      "materials": [
+        "Unas"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Pulgar_-1_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05334,
+        0.04778,
+        0.04257
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Pulgar_-1_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.04862,
+        0.04289,
+        0.04777
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "UnaPulgar_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.024,
+        0.008,
+        0.032
+      ],
+      "modifiers": [],
+      "materials": [
+        "Unas"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Manga_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.34147,
+        0.32733,
+        0.30217
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Camiseta"
+      ],
+      "evaluated_vertices": 2242,
+      "evaluated_polygons": 2240,
+      "evaluated_triangles": 4480
+    },
+    {
+      "name": "Puño_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.268,
+        0.268,
+        0.06051
+      ],
+      "modifiers": [],
+      "materials": [
+        "Negro"
+      ],
+      "evaluated_vertices": 64,
+      "evaluated_polygons": 34,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "PuñoVerde_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.274,
+        0.274,
+        0.04036
+      ],
+      "modifiers": [],
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "evaluated_vertices": 64,
+      "evaluated_polygons": 34,
+      "evaluated_triangles": 124
+    },
+    {
+      "name": "Brazo_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.23702,
+        0.2229,
+        0.16635
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 2882,
+      "evaluated_polygons": 2880,
+      "evaluated_triangles": 5760
+    },
+    {
+      "name": "Musculo_Biceps_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.112,
+        0.088,
+        0.14076
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Musculo_Triceps_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.104,
+        0.084,
+        0.14076
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonCodo_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05114,
+        0.04272,
+        0.06872
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Antebrazo_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.83582,
+        0.39626,
+        0.22325
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 2882,
+      "evaluated_polygons": 2880,
+      "evaluated_triangles": 5760
+    },
+    {
+      "name": "Musculo_Flexor_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.08,
+        0.064,
+        0.87397
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "TendonMuneca_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.08686,
+        0.05553,
+        0.03183
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Mano_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.17,
+        0.104,
+        0.136
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Musculo_Thenar_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.068,
+        0.036,
+        0.06
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Musculo_Hipotenar_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.056,
+        0.032,
+        0.052
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 610,
+      "evaluated_polygons": 640,
+      "evaluated_triangles": 1216
+    },
+    {
+      "name": "Dedo_1_0_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.04051,
+        0.02869,
+        0.02574
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_1_0_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03953,
+        0.02992,
+        0.03067
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_1_0_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03563,
+        0.03217,
+        0.03313
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Nudillo_1_0",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.028,
+        0.026,
+        0.028
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_1_0",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.022,
+        0.008,
+        0.03
+      ],
+      "modifiers": [],
+      "materials": [
+        "Unas"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_1_1_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.04051,
+        0.02869,
+        0.02574
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_1_1_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03953,
+        0.02992,
+        0.03067
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_1_1_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03563,
+        0.03217,
+        0.03313
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Nudillo_1_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.028,
+        0.026,
+        0.028
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_1_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.022,
+        0.008,
+        0.03
+      ],
+      "modifiers": [],
+      "materials": [
+        "Unas"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_1_2_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.04051,
+        0.02869,
+        0.02574
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_1_2_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03953,
+        0.02992,
+        0.03067
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_1_2_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03563,
+        0.03217,
+        0.03313
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Nudillo_1_2",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.028,
+        0.026,
+        0.028
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_1_2",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.022,
+        0.008,
+        0.03
+      ],
+      "modifiers": [],
+      "materials": [
+        "Unas"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Dedo_1_3_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.04051,
+        0.02869,
+        0.02574
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_1_3_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03953,
+        0.02992,
+        0.03067
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Dedo_1_3_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03563,
+        0.03217,
+        0.03313
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Nudillo_1_3",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.028,
+        0.026,
+        0.028
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Una_1_3",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.022,
+        0.008,
+        0.03
+      ],
+      "modifiers": [],
+      "materials": [
+        "Unas"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Pulgar_1_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05334,
+        0.04778,
+        0.04257
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "Pulgar_1_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.04862,
+        0.04289,
+        0.04777
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ]
+    },
+    {
+      "name": "UnaPulgar_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.024,
+        0.008,
+        0.032
+      ],
+      "modifiers": [],
+      "materials": [
+        "Unas"
+      ],
+      "evaluated_vertices": 146,
+      "evaluated_polygons": 160,
+      "evaluated_triangles": 288
+    },
+    {
+      "name": "Hair",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.366,
+        0.316,
+        0.21
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ],
+      "evaluated_vertices": 1298,
+      "evaluated_polygons": 1344,
+      "evaluated_triangles": 2592
+    },
+    {
+      "name": "Patilla_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.048,
+        0.072,
+        0.14
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Degradado_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03201,
+        0.02749,
+        0.08432
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "Patilla_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.048,
+        0.072,
+        0.14
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ],
+      "evaluated_vertices": 922,
+      "evaluated_polygons": 960,
+      "evaluated_triangles": 1840
+    },
+    {
+      "name": "Degradado_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03201,
+        0.02749,
+        0.08432
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonFrontal_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05248,
+        0.03814,
+        0.08768
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello luz"
+      ]
+    },
+    {
+      "name": "MechonFrontal_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05248,
+        0.03814,
+        0.08768
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonFrontal_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05248,
+        0.03814,
+        0.08768
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello luz"
+      ]
+    },
+    {
+      "name": "MechonFrontal_3",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05248,
+        0.03814,
+        0.08768
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonFrontal_4",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05248,
+        0.03814,
+        0.08768
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello luz"
+      ]
+    },
+    {
+      "name": "MechonFrontal_5",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05248,
+        0.03814,
+        0.08768
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonFrontal_6",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05248,
+        0.03814,
+        0.08768
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello luz"
+      ]
+    },
+    {
+      "name": "MechonFrontal_7",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05248,
+        0.03814,
+        0.08768
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonFrontal_8",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05248,
+        0.03814,
+        0.08768
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello luz"
+      ]
+    },
+    {
+      "name": "MechonSuperior_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11538,
+        0.03215,
+        0.08666
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello luz"
+      ]
+    },
+    {
+      "name": "MechonSuperior_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.10677,
+        0.04347,
+        0.08655
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonSuperior_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.09453,
+        0.05338,
+        0.08641
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonSuperior_3",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.07955,
+        0.06092,
+        0.08625
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello luz"
+      ]
+    },
+    {
+      "name": "MechonSuperior_4",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.06255,
+        0.06599,
+        0.0861
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonSuperior_5",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.045,
+        0.06837,
+        0.08595
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonSuperior_6",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.02915,
+        0.06781,
+        0.08579
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello luz"
+      ]
+    },
+    {
+      "name": "MechonSuperior_7",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01938,
+        0.06445,
+        0.08574
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonSuperior_8",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.03158,
+        0.0593,
+        0.08587
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonSuperior_9",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.04666,
+        0.05195,
+        0.08608
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello luz"
+      ]
+    },
+    {
+      "name": "MechonSuperior_10",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.05868,
+        0.04267,
+        0.08627
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "MechonSuperior_11",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.06693,
+        0.03183,
+        0.08636
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "PortugalCrest",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.1326,
+        0.01,
+        0.1638
+      ],
+      "modifiers": [
+        "SOLIDIFY"
+      ],
+      "materials": [
+        "Blanco"
+      ],
+      "evaluated_vertices": 10,
+      "evaluated_polygons": 7,
+      "evaluated_triangles": 16
+    },
+    {
+      "name": "PortugalCrestInner",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.10343,
+        0.0,
+        0.12776
+      ],
+      "modifiers": [],
+      "materials": [
+        "Rojo detalle"
+      ],
+      "evaluated_vertices": 5,
+      "evaluated_polygons": 1,
+      "evaluated_triangles": 3
+    },
+    {
+      "name": "PortugalCrestPunto_0",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.01014,
+        0.007,
+        0.01014
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "materials": [
+        "Dorado"
+      ],
+      "evaluated_vertices": 96,
+      "evaluated_polygons": 98,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "PortugalCrestPunto_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.01014,
+        0.007,
+        0.01014
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "materials": [
+        "Dorado"
+      ],
+      "evaluated_vertices": 96,
+      "evaluated_polygons": 98,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "PortugalCrestPunto_2",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.01014,
+        0.007,
+        0.01014
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "materials": [
+        "Dorado"
+      ],
+      "evaluated_vertices": 96,
+      "evaluated_polygons": 98,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "PortugalCrestCruz",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.01326,
+        0.007,
+        0.04056
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "materials": [
+        "Detalle seleccion"
+      ],
+      "evaluated_vertices": 96,
+      "evaluated_polygons": 98,
+      "evaluated_triangles": 188
+    },
+    {
+      "name": "JerseyNumber7",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.11907,
+        0.18657,
+        0.008
+      ],
+      "modifiers": [],
+      "materials": [
+        "Numero 7"
+      ],
+      "evaluated_vertices": 24,
+      "evaluated_polygons": 14,
+      "evaluated_triangles": 20
+    },
+    {
+      "name": "JerseyLabel",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.2533,
+        0.035,
+        0.008
+      ],
+      "modifiers": [],
+      "materials": [
+        "Numero 7"
+      ],
+      "evaluated_vertices": 1804,
+      "evaluated_polygons": 1337,
+      "evaluated_triangles": 1788
+    },
+    {
+      "name": "JerseyMaker",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.19441,
+        0.0238,
+        0.008
+      ],
+      "modifiers": [],
+      "materials": [
+        "Numero 7"
+      ],
+      "evaluated_vertices": 1276,
+      "evaluated_polygons": 925,
+      "evaluated_triangles": 1244
+    },
+    {
+      "name": "Camera",
+      "type": "CAMERA",
+      "visible": true,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "materials": []
+    },
+    {
+      "name": "KeyLight",
+      "type": "LIGHT",
+      "visible": true,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "materials": []
+    },
+    {
+      "name": "FillLight",
+      "type": "LIGHT",
+      "visible": true,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "materials": []
+    },
+    {
+      "name": "RimLight",
+      "type": "LIGHT",
+      "visible": true,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "materials": []
+    },
+    {
+      "name": "Esternocleidomastoideo_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.07124,
+        0.02777,
+        0.21337
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Esternocleidomastoideo_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.07124,
+        0.02777,
+        0.21337
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Esternocleidomastoideo_-1.001",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.07124,
+        0.02777,
+        0.21337
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Esternocleidomastoideo_1.001",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.07124,
+        0.02777,
+        0.21337
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Esternocleidomastoideo_-1.002",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.07124,
+        0.02777,
+        0.21337
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Esternocleidomastoideo_1.002",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.07124,
+        0.02777,
+        0.21337
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "SurcoBucal",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11175,
+        0.02122,
+        0.01021
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel sombra"
+      ]
+    },
+    {
+      "name": "SurcoBucal.001",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11175,
+        0.02122,
+        0.01021
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel sombra"
+      ]
+    },
+    {
+      "name": "SurcoBucal.002",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11175,
+        0.02122,
+        0.01021
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel sombra"
+      ]
+    },
+    {
+      "name": "HeadIntegrated",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.35533,
+        0.40202,
+        0.48994
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 12416,
+      "evaluated_polygons": 12290,
+      "evaluated_triangles": 24828
+    },
+    {
+      "name": "OjoBlanco_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.062,
+        0.048,
+        0.036
+      ],
+      "modifiers": [],
+      "materials": [
+        "Ojo blanco"
+      ],
+      "evaluated_vertices": 1490,
+      "evaluated_polygons": 1536,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Iris_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.026,
+        0.01,
+        0.026
+      ],
+      "modifiers": [],
+      "materials": [
+        "Iris"
+      ],
+      "evaluated_vertices": 1490,
+      "evaluated_polygons": 1536,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Pupila_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.011,
+        0.005,
+        0.012
+      ],
+      "modifiers": [],
+      "materials": [
+        "Negro"
+      ],
+      "evaluated_vertices": 1490,
+      "evaluated_polygons": 1536,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "ParpadoSuperior_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.0696,
+        0.0264,
+        0.0263
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel sombra"
+      ]
+    },
+    {
+      "name": "ParpadoInferior_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.0634,
+        0.02105,
+        0.01798
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Ceja_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.09257,
+        0.02863,
+        0.02434
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "CejaHebra_-1_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01676,
+        0.01182,
+        0.01175
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "CejaHebra_-1_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01676,
+        0.01182,
+        0.01175
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "CejaHebra_-1_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01676,
+        0.01182,
+        0.01175
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "CejaHebra_-1_3",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01676,
+        0.01182,
+        0.01175
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "CejaHebra_-1_4",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01676,
+        0.01182,
+        0.01175
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "Oreja_-1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.06,
+        0.048,
+        0.112
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 1490,
+      "evaluated_polygons": 1536,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Helix_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.02255,
+        0.01675,
+        0.06993
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Antihelix_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01355,
+        0.00994,
+        0.04028
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel sombra"
+      ]
+    },
+    {
+      "name": "SurcoNasolabial_-1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01603,
+        0.01337,
+        0.04537
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel sombra"
+      ]
+    },
+    {
+      "name": "OjoBlanco_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.062,
+        0.048,
+        0.036
+      ],
+      "modifiers": [],
+      "materials": [
+        "Ojo blanco"
+      ],
+      "evaluated_vertices": 1490,
+      "evaluated_polygons": 1536,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Iris_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.026,
+        0.01,
+        0.026
+      ],
+      "modifiers": [],
+      "materials": [
+        "Iris"
+      ],
+      "evaluated_vertices": 1490,
+      "evaluated_polygons": 1536,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Pupila_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.011,
+        0.005,
+        0.012
+      ],
+      "modifiers": [],
+      "materials": [
+        "Negro"
+      ],
+      "evaluated_vertices": 1490,
+      "evaluated_polygons": 1536,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "ParpadoSuperior_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.0696,
+        0.0264,
+        0.0263
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel sombra"
+      ]
+    },
+    {
+      "name": "ParpadoInferior_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.0634,
+        0.02105,
+        0.01798
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Ceja_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.09257,
+        0.02863,
+        0.02434
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "CejaHebra_1_0",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01676,
+        0.01182,
+        0.01175
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "CejaHebra_1_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01676,
+        0.01182,
+        0.01175
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "CejaHebra_1_2",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01676,
+        0.01182,
+        0.01175
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "CejaHebra_1_3",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01676,
+        0.01182,
+        0.01175
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "CejaHebra_1_4",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01676,
+        0.01182,
+        0.01175
+      ],
+      "modifiers": [],
+      "materials": [
+        "Cabello"
+      ]
+    },
+    {
+      "name": "Oreja_1",
+      "type": "MESH",
+      "visible": true,
+      "dimensions": [
+        0.06,
+        0.048,
+        0.112
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel"
+      ],
+      "evaluated_vertices": 1490,
+      "evaluated_polygons": 1536,
+      "evaluated_triangles": 2976
+    },
+    {
+      "name": "Helix_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.02255,
+        0.01675,
+        0.06993
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel luz"
+      ]
+    },
+    {
+      "name": "Antihelix_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01355,
+        0.00994,
+        0.04028
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel sombra"
+      ]
+    },
+    {
+      "name": "SurcoNasolabial_1",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.01603,
+        0.01337,
+        0.04537
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel sombra"
+      ]
+    },
+    {
+      "name": "SurcoBucal.003",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.11175,
+        0.02122,
+        0.01021
+      ],
+      "modifiers": [],
+      "materials": [
+        "Piel sombra"
+      ]
+    },
+    {
+      "name": "LabioInferior",
+      "type": "CURVE",
+      "visible": true,
+      "dimensions": [
+        0.09571,
+        0.01732,
+        0.01307
+      ],
+      "modifiers": [],
+      "materials": [
+        "Labios"
+      ]
+    }
+  ]
+}

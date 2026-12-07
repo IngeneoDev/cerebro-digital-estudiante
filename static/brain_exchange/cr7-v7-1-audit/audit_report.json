@@ -1,0 +1,13 @@
+{
+  "source": "results/cr7_v7_1/CR7_v7_1.blend",
+  "source_sha256": "57d6ed7e3746be59c7a17638fd51307ecc032c019a86e9065b30fca1c8c979c4",
+  "original_unchanged": true,
+  "script_changes": [
+    "Cycles 12 samples en lugar de Eevee Next",
+    "Ground y Podio excluidos del encuadre",
+    "Iluminación temporal reducida para evitar sobreexposición"
+  ],
+  "summary": "AUDITORIA CR7 v7.1 - SOLO LECTURA\nBlender: 4.3.2\nObjetos: 236 | Mallas: 113\nVertices evaluados: 98107\nPoligonos evaluados: 98324\nTriangulos evaluados: 192591\nMateriales: 24\nArmatures: NINGUNO\nDimensiones mundiales XYZ: 1.3360, 0.7419, 3.1777\n\nNo se ha guardado ni modificado el archivo .blend original.\n",
+  "identity_verified": false,
+  "photorealism_verified": false
+}
